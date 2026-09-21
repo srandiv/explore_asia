@@ -5,6 +5,10 @@ import backgroundImage from "../assets/images/sri-lanka-unsplash-sigiriya.jpg";
 
 const testimonials = (await getCollection("testimonials")).sort((a, b) => a.data.order - b.data.order);
 
+// Duplicate slides so Swiper loop works with slidesPerView: 3
+const testimonialSlides =
+  testimonials.length > 0 ? [...testimonials, ...testimonials] : testimonials;
+
 const truncateWords = (text: string, limit: number) => {
   const words = text.trim().split(/\s+/);
   if (words.length <= limit) return text;
@@ -51,14 +55,14 @@ const truncateWords = (text: string, limit: number) => {
       </button>
 
       <div class="swiper testimonials-swiper overflow-visible px-1 pb-2 sm:px-10 lg:px-14">
-        <div class="swiper-wrapper items-stretch">
+        <div class="swiper-wrapper">
           {
-            testimonials.map((testimonial, index) => (
-              <div class="swiper-slide h-auto">
+            testimonialSlides.map((testimonial, index) => (
+              <div class="swiper-slide">
                 <article
                   class="testimonial-card"
                   data-animate="fade-up"
-                  data-animate-delay={`${Math.min(index, 2) * 0.1}`}
+                  data-animate-delay={`${Math.min(index % testimonials.length, 2) * 0.1}`}
                 >
                   <div class="flex items-center gap-1 text-[#f2c94c]">
                     {
@@ -97,34 +101,49 @@ const truncateWords = (text: string, limit: number) => {
 
   if (testimonialsSwiper && testimonialsNext && testimonialsPrev) {
     new Swiper(testimonialsSwiper, {
-    modules: [Navigation],
-    loop: true,
-    speed: 700,
-    spaceBetween: 18,
-    navigation: {
-      nextEl: testimonialsNext,
-      prevEl: testimonialsPrev,
-    },
-    breakpoints: {
-      0: {
-        slidesPerView: 1.08,
+      modules: [Navigation],
+      loop: true,
+      loopAdditionalSlides: 3,
+      speed: 700,
+      spaceBetween: 18,
+      watchOverflow: false,
+      navigation: {
+        nextEl: testimonialsNext,
+        prevEl: testimonialsPrev,
       },
-      640: {
-        slidesPerView: 1.6,
+      breakpoints: {
+        0: {
+          slidesPerView: 1.08,
+        },
+        640: {
+          slidesPerView: 1.6,
+        },
+        900: {
+          slidesPerView: 2.2,
+        },
+        1200: {
+          slidesPerView: 3,
+        },
       },
-      900: {
-        slidesPerView: 2.2,
-      },
-      1200: {
-        slidesPerView: 3,
-      },
-    },
-  });
+    });
   }
 </script>
 
 <style>
   .testimonials-section {
     isolation: isolate;
+  }
+
+  .testimonials-swiper :global(.swiper-wrapper) {
+    align-items: stretch;
+  }
+
+  .testimonials-swiper :global(.swiper-slide) {
+    height: auto;
+    display: flex;
+  }
+
+  .testimonials-swiper :global(.testimonial-card) {
+    width: 100%;
   }
 </style>

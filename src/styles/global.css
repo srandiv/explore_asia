@@ -1147,15 +1147,15 @@
   }
 
   .testimonial-card {
-    @apply flex flex-col rounded-lg border border-slate-200 bg-white p-6 text-slate-700 shadow-[0_18px_40px_rgba(15,23,42,0.14)];
+    @apply flex h-full min-h-[17.5rem] flex-col rounded-lg border border-slate-200 bg-white p-6 text-slate-700 shadow-[0_18px_40px_rgba(15,23,42,0.14)];
   }
 
   .testimonial-card > p {
-    @apply mt-4 line-clamp-4 text-[0.96rem] leading-7 text-slate-700 sm:text-base;
+    @apply mt-4 line-clamp-4 flex-1 text-[0.96rem] leading-7 text-slate-700 sm:text-base;
   }
 
   .testimonial-author {
-    @apply mt-5 border-t border-slate-200 pt-4;
+    @apply mt-auto border-t border-slate-200 pt-4;
   }
 
   .testimonial-author h3 {
