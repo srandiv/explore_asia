@@ -1,4 +1,6 @@
 ---
+import {primaryEmail, primaryPhone} from "../lib/seo";
+import {Image} from "astro:assets";
 import logo from "../assets/logo.png";
 import { Clock } from "@lucide/astro";
 import { destinationLinks, footerQuickLinks, packageLinks, servicesLinks } from "../lib/navigation";
@@ -6,18 +8,22 @@ import { destinationLinks, footerQuickLinks, packageLinks, servicesLinks } from 
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative overflow-hidden bg-[#0d1b2a] text-white">
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(201,168,76,0.16),transparent_35%),radial-gradient(circle_at_top_right,rgba(255,255,255,0.08),transparent_28%)]"></div>
+<footer class="relative overflow-hidden bg-brand-dark text-white">
 
-  <div class="relative mx-auto max-w-7xl px-6 py-16 md:px-16 lg:px-24">
-    <div class="grid gap-10 lg:grid-cols-[1.2fr_3.2fr] lg:gap-12">
+  <div class="section-container relative py-20">
+    <div class="grid gap-10 xl:grid-cols-[1.2fr_3.2fr] lg:gap-12">
       <div class="footer-copy space-y-5">
         <a href="/" class="inline-flex items-center" aria-label="Explore Asia home">
-          <img src={logo.src} alt="Explore Asia" class="h-20 w-auto object-contain sm:h-24" />
+          <Image src={logo} width={220} alt="Explore Asia" class="h-20 w-auto object-contain sm:h-24" />
         </a>
         <p>
           Curated Sri Lanka journeys, trusted local guidance, and flexible trip planning for holidays that feel effortless.
         </p>
+        <div class="grid gap-2 text-sm">
+          <a href={'tel:'+primaryPhone}>+94 703 27 27 00</a>
+          <a href={'mailto:'+primaryEmail}>{primaryEmail}</a>
+          <a class="underline underline-offset-4" href="/contact">Contact our team ↗</a>
+        </div>
         <div class="footer-clock" data-sri-lanka-clock>
           <span class="footer-clock__icon" aria-hidden="true">
             <Clock size={18} stroke-width={1.8} />
@@ -37,7 +43,7 @@ const year = new Date().getFullYear();
             {
               footerQuickLinks.map((link) => (
                 <li>
-                  <a href={link.href} class="transition-colors hover:text-brand-gold">
+                  <a href={link.href} class="transition-colors hover:underline underline-offset-4">
                     {link.label}
                   </a>
                 </li>
@@ -52,7 +58,7 @@ const year = new Date().getFullYear();
             {
               servicesLinks.map((link) => (
                 <li>
-                  <a href={link.href} class="transition-colors hover:text-brand-gold">
+                  <a href={link.href} class="transition-colors hover:underline underline-offset-4">
                     {link.label}
                   </a>
                 </li>
@@ -67,7 +73,7 @@ const year = new Date().getFullYear();
             {
               packageLinks.map((link) => (
                 <li>
-                  <a href={link.href} class="transition-colors hover:text-brand-gold">
+                  <a href={link.href} class="transition-colors hover:underline underline-offset-4">
                     {link.label}
                   </a>
                 </li>
@@ -82,7 +88,7 @@ const year = new Date().getFullYear();
             {
               destinationLinks.map((link) => (
                 <li>
-                  <a href={link.href} class="transition-colors hover:text-brand-gold">
+                  <a href={link.href} class="transition-colors hover:underline underline-offset-4">
                     {link.label}
                   </a>
                 </li>
@@ -95,12 +101,12 @@ const year = new Date().getFullYear();
           <h2>Legal</h2>
           <ul class="mt-5 space-y-3 text-sm text-white/82">
             <li>
-              <a href="/terms-and-conditions" class="transition-colors hover:text-brand-gold">
+              <a href="/terms-and-conditions" class="transition-colors hover:underline underline-offset-4">
                 Terms and Conditions
               </a>
             </li>
             <li>
-              <a href="/privacy-policy" class="transition-colors hover:text-brand-gold">
+              <a href="/privacy-policy" class="transition-colors hover:underline underline-offset-4">
                 Privacy Policy
               </a>
             </li>
@@ -179,25 +185,12 @@ const year = new Date().getFullYear();
     width: min(100%, 18rem);
     align-items: center;
     gap: 0.8rem;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 0.9rem;
-    background: rgba(255, 255, 255, 0.08);
-    padding: 0.85rem 0.95rem;
-    color: #fff;
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+    border-top:1px solid #ffffff30;
+    padding-top:20px;
+    color:white;
   }
 
-  .footer-clock__icon {
-    display: inline-flex;
-    height: 2.35rem;
-    width: 2.35rem;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    background: rgba(201, 168, 76, 0.16);
-    color: #d8b65a;
-  }
+  .footer-clock__icon {color:white}
 
   .footer-clock__label,
   .footer-clock__date {

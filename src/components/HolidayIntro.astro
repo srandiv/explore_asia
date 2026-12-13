@@ -1,51 +1,161 @@
 ---
-import { ArrowRight, ArrowUpRight } from "@lucide/astro";
+import { Image } from "astro:assets";
+import { ArrowUpRight } from "@lucide/astro";
+import elephant from "../assets/images/ hero/paul-kapischka-43fxbr3mqoy-unsplash.webp";
+import coast from "../assets/images/ hero/chathura-indika-laj-xlhp6rs-unsplash.webp";
 ---
 
-<section class="welcome-section bg-white">
-  <div
-    class="section-container grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center"
-  >
-    <div class="intro-copy" data-animate="fade-right">
-      <div class="section-heading" data-align="left">
-        <p>Welcome to Explore Asia Travels Pvt Ltd</p>
-        <h2 id="holiday-intro-title">Discover Asia, Your Way</h2>
-        <p>
-          Personalized travel experiences across Sri Lanka and Asia with
-          professional planning, dependable service, and exceptional value.
-        </p>
-      </div>
-
-      <div class="intro-body">
-        <p data-animate="fade-up" data-animate-delay="0.08">
-          At Explore Asia Travels Pvt Ltd, we create unforgettable travel
-          experiences across Sri Lanka and Asia with personalized service,
-          professional planning, and exceptional value. As a trusted Destination
-          Management Company, we deliver seamless journeys for travel partners
-          and travelers from around the world.
-        </p>
-
-        <p data-animate="fade-up" data-animate-delay="0.16">
-          Whether you are a travel partner looking for a dependable DMC or a
-          traveler seeking authentic experiences, Explore Asia Travels Pvt Ltd is
-          ready to make your journey extraordinary.
-        </p>
-      </div>
-
-      <a class="site-button" href="/about" data-animate="fade-up" data-animate-delay="0.24">
-        <span>View More</span>
-        <span class="site-button-icon" aria-hidden="true">
-          <ArrowUpRight class="site-button-icon-angle stroke-[3]" />
-          <ArrowRight class="site-button-icon-straight stroke-[3]" />
-        </span>
-      </a>
-    </div>
-
-    <div data-animate="fade-left" data-animate-delay="0.12">
-      <div
-        class="mask-contain mask-no-repeat mask-[url(../assets/images/masks/brush-stock-mask.png)] h-[23rem] w-full bg-[url(../assets/images/sri-lanka-unsplash-sigiriya.jpg)] bg-center bg-cover sm:h-[32rem] lg:h-[38rem]"
-      >
-      </div>
-    </div>
+<section id="introduction" class="site-section section-container story">
+  <div class="portrait" data-animate="fade-up">
+    <Image src={coast} width={850} alt="Galle Fort on the Sri Lankan coast" />
+    <Image src={elephant} width={500} alt="An elephant in Sri Lanka" />
+  </div>
+  <div data-animate="fade-up">
+    <p class="kicker">Explore Asia Travels Pvt Ltd</p>
+    <h2 id="holiday-intro-title">
+      Personalized journeys
+      <br /> <em>across Asia</em>
+    </h2>
+    <p>
+      At Explore Asia Travels Pvt Ltd, we create unforgettable travel
+      experiences across Sri Lanka and Asia with personalized service,
+      professional planning, and exceptional value.
+    </p>
+    <p>
+      As a trusted Destination Management Company, we deliver seamless journeys
+      for travel partners and travelers from around the world.
+    </p>
+    <a class="underlink" href="/about">
+      Our story <ArrowUpRight />
+    </a>
   </div>
 </section>
+<section id="destinations" class="section-container">
+  <div class="section-heading" data-animate="fade-up">
+    <p>Our destinations</p>
+    <h2>
+      Where would you like to <em>go next?</em>
+    </h2>
+  </div>
+  <div class="places">
+    {[
+      ["Sri Lanka", "srilanka", "sightseeing"],
+      ["Maldives", "maldives", "maldives"],
+      ["India", "india", "india"],
+    ].map(([title, slug, image], i) => (
+      <a href={"/" + slug} data-animate="fade-up" data-animate-delay={i * 0.08}>
+        <img src={"/images/travel/" + image + ".webp"} alt="" loading="lazy" />
+        <h3>{title}</h3>
+        <ArrowUpRight />
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8vw;
+  }
+  .portrait {
+    aspect-ratio: 0.96;
+    position: relative;
+  }
+  .portrait img {
+    object-fit: cover;
+    position: absolute;
+    width: 79%;
+    height: 90%;
+    border-radius: 5px;
+  }
+  .portrait img + img {
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    height: 53%;
+    outline: 9px solid var(--paper);
+  }
+  h2 + p,
+  p + p {
+    margin-top: 20px;
+    line-height: 1.75;
+  }
+  .places {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6vw;
+    margin-top: 45px;
+  }
+  .places a {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    aspect-ratio: 0.8;
+    overflow: hidden;
+    border-radius: 5px;
+    color: white;
+    padding: 8%;
+  }
+  .places img,
+  .places a::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform 1s;
+  }
+  .places a::before {
+    content: "";
+    background: linear-gradient(transparent 38%, #031723a6);
+    z-index: -1;
+  }
+  .places a:hover img {
+    transform: scale(1.055);
+  }
+  h3 {
+    color: white;
+    font-size: clamp(32px, 3.7vw, 72px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .places svg {
+    margin-bottom: 5px;
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.4;
+  }
+  @media (max-width: 800px) {
+    .story {
+      grid-template-columns: 1fr;
+    }
+    .portrait {
+      order: 2;
+      max-width: 460px;
+      width: 100%;
+      margin: auto;
+    }
+    .places {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scroll-padding: var(--gutter);
+    }
+    .places a {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      padding: 24px;
+    }
+    h3 {
+      font-size: 44px;
+    }
+  }
+</style>

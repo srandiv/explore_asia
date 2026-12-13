@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import HeroInquiryForm from "../components/HeroInquiryForm.astro";
 import Hero from "../components/Hero.astro";
 import HolidayIntro from "../components/HolidayIntro.astro";
 import ValuesSection from "../components/ValuesSection.astro";
@@ -66,12 +67,27 @@ const reviewJsonLd = {
   ]}
 >
   <Hero />
-  <HolidayIntro />
-  <ValuesSection />
-  <ServicesCarousel />
-  <PackagesGrid />
-  <IndianMarketPackages />
-  <GallerySection />
-  <TestimonialsCarousel />
-  <FaqSection />
+  <main>
+    <HolidayIntro />
+    <PackagesGrid />
+    <ValuesSection />
+    <ServicesCarousel />
+    <IndianMarketPackages />
+    <GallerySection />
+    <TestimonialsCarousel />
+    <section class="partners site-section">
+      <div class="section-container" data-animate="fade-up">
+        <div>
+          <p class="kicker">For travel professionals</p>
+          <h2>Your local partner <em>in Sri Lanka</em></h2>
+        </div>
+        <div>
+          <p>Whether you are a travel partner looking for a dependable DMC or a traveler seeking authentic experiences, Explore Asia Travels Pvt Ltd is ready to make your journey extraordinary.</p>
+          <a href="/b2b-sri-lanka-dmc" class="site-button">Partner with us ↗</a>
+        </div>
+      </div>
+    </section>
+    <FaqSection />
+    <HeroInquiryForm />
+  </main>
 </Layout>

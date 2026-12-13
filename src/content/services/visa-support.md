@@ -1,7 +1,7 @@
 ---
 title: Visa Support
 description: Clear, hassle-free assistance before your journey begins.
-image: https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80
+image: /images/travel/visa-support.webp
 imageAlt: Airport travel documents and passport on a desk
 order: 6
 options:
@@ -10,7 +10,7 @@ options:
   - Pre-arrival reminders for documents, transfers, and hotel information
   - Clear support for first-time visitors before they fly
 gallery:
-  - image: https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80
+  - image: /images/travel/visa-support.webp
     imageAlt: Airport travel documents and passport on a desk
   - image: https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1400&auto=format&fit=crop
     imageAlt: Passenger aircraft prepared for travel

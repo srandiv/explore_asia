@@ -1,7 +1,7 @@
 ---
 title: Transportation
 description: Airport transfers, private cars, and road trips with trusted local drivers.
-image: https://images.unsplash.com/photo-1578405827843-dba01140f07c?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+image: /images/travel/transportation.webp
 imageAlt: Vehicle on a scenic road at sunset
 order: 2
 options:
@@ -10,7 +10,7 @@ options:
   - Multi-day road trips with experienced local drivers
   - Flexible stops for viewpoints, meals, and short visits
 gallery:
-  - image: https://images.unsplash.com/photo-1578405827843-dba01140f07c?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+  - image: /images/travel/transportation.webp
     imageAlt: Vehicle on a scenic road at sunset
   - image: https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?q=80&w=1400&auto=format&fit=crop
     imageAlt: Car driving through a scenic mountain road

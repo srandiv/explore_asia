@@ -1,7 +1,7 @@
 ---
 title: Pearl Island Journey
 description: An 8 day journey through Hikkaduwa, Galle, Yala, Ella, Kandy, Habarana, Sigiriya, Polonnaruwa, and Colombo.
-image: https://images.unsplash.com/photo-1561150018-8bb356679537?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+image: /images/travel/pearl-island-journey.webp
 imageAlt: Palm lined Sri Lankan beach at sunset
 order: 4
 duration: 8 Days / 7 Nights
@@ -24,7 +24,7 @@ complimentary:
   - Room upgrades on availability
   - Honeymoon freebies
 gallery:
-  - image: https://images.unsplash.com/photo-1561150018-8bb356679537?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+  - image: /images/travel/pearl-island-journey.webp
     imageAlt: Palm lined Sri Lankan beach at sunset
   - image: https://images.unsplash.com/photo-1621847473222-d85c022cbf07?w=1400&auto=format&fit=crop&q=80&ixlib=rb-4.1.0
     imageAlt: Sunlit tropical beach with bright blue water

@@ -284,7 +284,7 @@ const packageJsonLd = {
       new Swiper(packageGallery, {
         modules: [Navigation],
         loop: true,
-        speed: 700,
+        speed: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700,
         slidesPerView: 1,
         spaceBetween: 0,
         navigation: {

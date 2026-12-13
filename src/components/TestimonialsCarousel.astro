@@ -1,149 +1,78 @@
 ---
-import { ChevronLeft, ChevronRight, Star } from "@lucide/astro";
+import { ArrowLeft, ArrowRight, Star } from "@lucide/astro";
 import { getCollection } from "astro:content";
-import backgroundImage from "../assets/images/sri-lanka-unsplash-sigiriya.jpg";
 
-const testimonials = (await getCollection("testimonials")).sort((a, b) => a.data.order - b.data.order);
-
-// Duplicate slides so Swiper loop works with slidesPerView: 3
-const testimonialSlides =
-  testimonials.length > 0 ? [...testimonials, ...testimonials] : testimonials;
-
-const truncateWords = (text: string, limit: number) => {
-  const words = text.trim().split(/\s+/);
-  if (words.length <= limit) return text;
-  return `${words.slice(0, limit).join(" ")}...`;
-};
+const testimonials = (await getCollection("testimonials")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 ---
 
-<section id="testimonials" class="testimonials-section site-section relative overflow-hidden">
-  <img
-    src={backgroundImage.src}
-    alt=""
-    aria-hidden="true"
-    class="absolute inset-0 h-full w-full object-cover object-center"
-  />
-  <div class="absolute inset-0 bg-slate-950/32"></div>
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,244,214,0.42),rgba(255,244,214,0)_32%),linear-gradient(180deg,rgba(15,23,42,0.18)_0%,rgba(15,23,42,0.08)_38%,rgba(15,23,42,0.3)_100%)]"></div>
-
-  <div class="section-container relative">
-    <div class="section-heading" data-theme="dark" data-animate="fade-up">
-      <p>Testimonials</p>
-      <h2>
-        Traveler Reviews
-      </h2>
-      <p>
-        Real stories from travelers who explored Sri Lanka with us.
-      </p>
+<section id="testimonials" class="site-section">
+  <div class="section-container" data-animate="fade-up">
+    <h2 class="kicker">In their words</h2>
+    <div aria-live="polite">
+      {testimonials.map(({ data }, i) => (
+        <figure hidden={i !== 0}>
+          <blockquote>“{data.quote}”</blockquote>
+          <figcaption>
+            {data.name} · {data.location}
+          </figcaption>
+          <div class="flex gap-1 justify-center mt-3" aria-label="5 stars">
+            {Array.from({ length: 5 }, () => (
+              <Star size={15} fill="currentColor" />
+            ))}
+          </div>
+        </figure>
+      ))}
     </div>
-
-    <div class="relative mt-10" data-animate="fade-up" data-animate-delay="0.12">
-      <button
-        type="button"
-        class="testimonials-prev absolute left-0 top-1/2 z-20 inline-flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-white/20 text-white shadow-[0_10px_25px_rgba(15,23,42,0.2)] backdrop-blur-md transition hover:bg-white/30 sm:h-14 sm:w-14"
-        aria-label="Previous testimonial"
-      >
-        <ChevronLeft class="h-5 w-5" aria-hidden="true" />
-      </button>
-
-      <button
-        type="button"
-        class="testimonials-next absolute right-0 top-1/2 z-20 inline-flex h-12 w-12 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-white/20 text-white shadow-[0_10px_25px_rgba(15,23,42,0.2)] backdrop-blur-md transition hover:bg-white/30 sm:h-14 sm:w-14"
-        aria-label="Next testimonial"
-      >
-        <ChevronRight class="h-5 w-5" aria-hidden="true" />
-      </button>
-
-      <div class="swiper testimonials-swiper overflow-visible px-1 pb-2 sm:px-10 lg:px-14">
-        <div class="swiper-wrapper">
-          {
-            testimonialSlides.map((testimonial, index) => (
-              <div class="swiper-slide">
-                <article
-                  class="testimonial-card"
-                  data-animate="fade-up"
-                  data-animate-delay={`${Math.min(index % testimonials.length, 2) * 0.1}`}
-                >
-                  <div class="flex items-center gap-1 text-[#f2c94c]">
-                    {
-                      Array.from({ length: 5 }).map(() => (
-                        <Star class="h-4 w-4 fill-current stroke-current" aria-hidden="true" />
-                      ))
-                    }
-                  </div>
-
-                  <p>
-                    {truncateWords(testimonial.data.quote, 28)}
-                  </p>
-
-                  <div class="testimonial-author">
-                    <h3>{testimonial.data.name}</h3>
-                    <p>{testimonial.data.location}</p>
-                  </div>
-                </article>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </div>
+    <button aria-label="Previous review">
+      <ArrowLeft />
+    </button>
+    <button aria-label="Next review">
+      <ArrowRight />
+    </button>
   </div>
 </section>
-
 <script>
-  import Swiper from "swiper";
-  import { Navigation } from "swiper/modules";
-
-  const testimonialsSection = document.querySelector(".testimonials-section");
-  const testimonialsSwiper = testimonialsSection?.querySelector(".testimonials-swiper");
-  const testimonialsNext = testimonialsSection?.querySelector(".testimonials-next");
-  const testimonialsPrev = testimonialsSection?.querySelector(".testimonials-prev");
-
-  if (testimonialsSwiper && testimonialsNext && testimonialsPrev) {
-    new Swiper(testimonialsSwiper, {
-      modules: [Navigation],
-      loop: true,
-      loopAdditionalSlides: 3,
-      speed: 700,
-      spaceBetween: 18,
-      watchOverflow: false,
-      navigation: {
-        nextEl: testimonialsNext,
-        prevEl: testimonialsPrev,
-      },
-      breakpoints: {
-        0: {
-          slidesPerView: 1.08,
-        },
-        640: {
-          slidesPerView: 1.6,
-        },
-        900: {
-          slidesPerView: 2.2,
-        },
-        1200: {
-          slidesPerView: 3,
-        },
-      },
+  const reviews = document.querySelectorAll<HTMLElement>(
+    "#testimonials figure",
+  );
+  let current = 0;
+  document.querySelectorAll("#testimonials button").forEach((button, i) => {
+    button.addEventListener("click", () => {
+      reviews[current].hidden = true;
+      current = (current + (i ? 1 : -1) + reviews.length) % reviews.length;
+      reviews[current].hidden = false;
     });
-  }
+  });
 </script>
-
 <style>
-  .testimonials-section {
-    isolation: isolate;
+  section {
+    text-align: center;
+    background: var(--sand);
   }
-
-  .testimonials-swiper :global(.swiper-wrapper) {
-    align-items: stretch;
+  blockquote {
+    font: italic 500 clamp(30px, 3.2vw, 55px)/1.17 var(--font-display);
+    letter-spacing: -0.025em;
+    max-width: 24em;
+    margin: 32px auto;
+    text-wrap: balance;
   }
-
-  .testimonials-swiper :global(.swiper-slide) {
-    height: auto;
-    display: flex;
+  figure svg {
+    color: #9e702a;
   }
-
-  .testimonials-swiper :global(.testimonial-card) {
-    width: 100%;
+  button {
+    border: 1px solid #10253650;
+    border-radius: 50%;
+    padding: 12px;
+    margin: 32px 5px 0;
+  }
+  button:hover {
+    background: var(--ink);
+    color: white;
+  }
+  button svg {
+    width: 19px;
+    height: 19px;
   }
 </style>

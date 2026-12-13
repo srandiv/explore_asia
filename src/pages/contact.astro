@@ -138,7 +138,7 @@ const contactDetails = [
             </div>
           </aside>
 
-          <form class="contact-form" action="/api/contact" method="post" data-contact-form>
+          <form id="contact-form" class="contact-form" action="/api/contact" method="post" data-contact-form>
             <FormHoneypot id="contact-company" />
             <div class="contact-form-heading">
               <Send aria-hidden="true" />
@@ -169,7 +169,7 @@ const contactDetails = [
                   autocomplete="tel"
                   inputmode="tel"
                   maxlength="30"
-                  pattern="[+()0-9 .-]{7,30}"
+                  pattern="[+\(\)0-9 .\-]{7,30}"
                 />
               </div>
               <div class="contact-field">

@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, CheckCircle2 } from "@lucide/astro";
+import { ArrowRight } from "@lucide/astro";
 import Layout from "../layouts/Layout.astro";
 import Navbar from "./Navbar.astro";
 import PageHeader from "./PageHeader.astro";
@@ -135,14 +135,6 @@ const destinationJsonLd = {
 
   <main class="inner-page">
     <section class="destination-atmosphere site-section">
-      <img
-        src={destination.backgroundImage}
-        alt=""
-        class="destination-atmosphere-image"
-        loading="lazy"
-        aria-hidden="true"
-      />
-      <div class="destination-atmosphere-overlay"></div>
       <div class="section-container">
         <div class="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(24rem,1fr)] lg:items-center">
           <div data-animate="fade-up">
@@ -225,14 +217,6 @@ const destinationJsonLd = {
 
 
     <section class="destination-why-section site-section">
-      <img
-        src={destination.backgroundImage}
-        alt=""
-        class="destination-why-bg"
-        loading="lazy"
-        aria-hidden="true"
-      />
-      <div class="absolute inset-0 bg-white/88"></div>
       <div class="section-container">
         <div class="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] lg:items-start">
           <div class="section-heading lg:sticky lg:top-24" data-align="left" data-animate="fade-up">
@@ -245,11 +229,11 @@ const destinationJsonLd = {
             </a>
           </div>
 
-          <div class="grid gap-4 sm:grid-cols-2" data-animate="fade-left" data-animate-delay="0.12">
+          <div class="reasons" data-animate="fade-left" data-animate-delay="0.12">
             {destination.whyItems.map((item, index) => (
-              <div class="border-l-2 border-brand-secondary bg-slate-50 p-5 shadow-[0_14px_34px_rgba(15,23,42,0.06)]">
-                <CheckCircle2 class="h-5 w-5 text-brand-secondary" aria-hidden="true" />
-                <p class="mt-4 text-base font-semibold leading-7 text-slate-700">{item}</p>
+              <div >
+                <span>{String(index+1).padStart(2,"0")}</span>
+                <p class="text-lg leading-7 text-slate-700">{item}</p>
               </div>
             ))}
           </div>
@@ -299,7 +283,7 @@ const destinationJsonLd = {
           <img src={destination.heroImage} alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" loading="lazy" aria-hidden="true" />
           <div class="absolute inset-0 bg-slate-950/58"></div>
           <div class="relative z-10 mx-auto max-w-3xl">
-            <p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-gold">Explore Beyond Expectations</p>
+            <p class="text-xs font-bold uppercase tracking-[0.24em] text-white/90">Explore Beyond Expectations</p>
             <h2 class="mt-3 text-white">{destination.closingTitle}</h2>
             <p class="mt-4 text-base leading-8 text-white/84 sm:text-lg">{destination.closingText}</p>
             <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -328,41 +312,10 @@ const destinationJsonLd = {
     overflow: hidden;
   }
 
-  .destination-atmosphere-image {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    opacity: 0.14;
-    transform: scale(1.02);
-  }
-
-  .destination-atmosphere-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.8)),
-      radial-gradient(circle at top right, rgba(27, 156, 80, 0.12), transparent 34%);
-  }
-
-  .destination-why-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    opacity: 0.2;
-  }
-
-  .destination-why-section > .section-container {
-    position: relative;
-    z-index: 1;
-  }
-
+  .destination-why-section {overflow:clip}
+  .destination-why-section .reasons>div {display:flex;gap:22px;align-items:baseline;border-top:1px solid #10253635;padding:22px 0}
+  .reasons span {font-size:14px;color:var(--color-brand-primary)}
+  .destination-atmosphere figure {border-radius:5px}
   .destination-gallery-section::before,
   .destination-gallery-section::after {
     content: "";

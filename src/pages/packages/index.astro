@@ -62,14 +62,14 @@ const description =
           </p>
         </div>
 
-        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" data-animate="fade-up">
-          <a href="/sri-lanka-tour-packages" class="site-button">Sri Lanka tour planning</a>
-          <a href="/b2b-sri-lanka-dmc" class="site-button bg-brand-dark hover:bg-brand-secondary">
+        <div class="catalogue-links" data-animate="fade-up">
+          <a href="/sri-lanka-tour-packages" class="underlink">Sri Lanka tour planning</a>
+          <a href="/b2b-sri-lanka-dmc" class="underlink">
             B2B DMC support
           </a>
         </div>
 
-        <div class="page-grid mt-10">
+        <div class="page-grid mt-10 packages-index">
         {
           packages.map((pkg, index) => (
             <a
@@ -87,7 +87,7 @@ const description =
                   />
                 </div>
                 <div class="page-card-content">
-                  <p data-role="eyebrow">Tour Package</p>
+                  <p data-role="eyebrow">{pkg.data.duration ?? "Tour Package"}</p>
                   <h2>{pkg.data.title}</h2>
                   <p>{pkg.data.description}</p>
                 </div>

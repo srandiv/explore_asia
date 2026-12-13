@@ -19,7 +19,7 @@ import { ArrowUp } from "@lucide/astro";
 
   document.querySelectorAll("[data-back-to-top]").forEach((button) => {
     button.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     });
   });
 </script>

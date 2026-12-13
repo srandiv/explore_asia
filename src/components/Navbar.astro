@@ -1,350 +1,310 @@
 ---
-import { ArrowRight, ChevronDown, Menu, X } from "@lucide/astro";
+import { ArrowUpRight, ChevronDown, Menu, X } from "@lucide/astro";
 import LanguageSelector from "./LanguageSelector.astro";
 import logo from "../assets/logo.png";
-import { destinationLinks, packageLinks, servicesLinks } from "../lib/navigation";
-
-const normalizePath = (path: string) =>
-  path.length > 1 ? path.replace(/\/$/, "") : path;
-
-const currentPath = normalizePath(Astro.url.pathname);
-const isActivePath = (href: string) => currentPath === normalizePath(href);
-const isSectionActive = (href: string) =>
-  currentPath === href || currentPath.startsWith(`${href}/`);
-
-const isServicesActive = isSectionActive("/services");
-const isPackagesActive = isSectionActive("/packages");
+import {
+  destinationLinks,
+  packageLinks,
+  servicesLinks,
+} from "../lib/navigation";
+import bridge from "../assets/images/ hero/nine-arch-2.webp";
+import galle from "../assets/images/ hero/chathura-indika-laj-xlhp6rs-unsplash.webp";
+import temple from "../assets/images/ hero/kandy-temple.webp";
+import { Image } from "astro:assets";
+const menus = [
+  { label: "Destinations", links: destinationLinks, photo: bridge },
+  {
+    label: "Packages",
+    links: [{ label: "All packages", href: "/packages" }, ...packageLinks],
+    photo: galle,
+  },
+  {
+    label: "Services",
+    links: [{ label: "All services", href: "/services" }, ...servicesLinks],
+    photo: temple,
+  },
+];
 ---
 
-<header
-  class="site-header absolute left-0 top-0 z-50 w-full border-b border-white/20"
->
-  <div
-    class="relative z-10 flex w-full items-center justify-between px-6 py-3 md:px-16 lg:px-24"
-  >
-    <a href="/" class="shrink-0" aria-label="Explore Asia home">
-      <img
-        src={logo.src}
+<header class="mast">
+  <div class="mast-row">
+    <a href="/" aria-label="Explore Asia home">
+      <Image
+        src={logo}
+        width={180}
+        loading="eager"
+        class="mark"
         alt="Explore Asia"
-        class="h-16 w-auto object-contain"
       />
     </a>
-
-    <nav
-      class="hidden items-center text-sm font-medium uppercase tracking-wide text-white drop-shadow-sm lg:flex"
-    >
-      <a
-        href="/"
-        aria-current={isActivePath("/") ? "page" : undefined}
-        class:list={[
-          "px-4 transition-colors hover:text-brand-secondary",
-          isActivePath("/") && "text-brand-secondary",
-        ]}>Home</a
-      >
-      <span class="h-5 w-px bg-white/55"></span>
-      <a
-        href="/about"
-        aria-current={isActivePath("/about") ? "page" : undefined}
-        class:list={[
-          "px-4 transition-colors hover:text-brand-secondary",
-          isActivePath("/about") && "text-brand-secondary",
-        ]}>About</a
-      >
-      <span class="h-5 w-px bg-white/55"></span>
-
-      <div class="group relative">
-        <a
-          href="/services"
-          aria-current={isServicesActive ? "page" : undefined}
-          class:list={[
-            "flex items-center gap-1 px-4 py-7 transition-colors hover:text-brand-secondary",
-            isServicesActive && "text-brand-secondary",
-          ]}
-        >
-          Services
-          <ChevronDown class="h-4 w-4" aria-hidden="true" />
-        </a>
-        <div
-          class="invisible absolute left-4 top-full w-60 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
-        >
-          <div class="nav-dropdown-panel border border-white/70 py-2 shadow-xl">
-            {
-              servicesLinks.map((link, index) => (
-                <a
-                  href={link.href}
-                  aria-current={isActivePath(link.href) ? "page" : undefined}
-                  class:list={[
-                    "block px-6 py-3 text-sm font-semibold normal-case tracking-normal text-slate-700 transition-colors hover:bg-brand-secondary/10 hover:text-brand-secondary",
-                    index === 0 && "border-b border-slate-200",
-                    isActivePath(link.href) && "text-brand-secondary",
-                  ]}
-                >
-                  {link.label}
-                </a>
-              ))
-            }
+    <nav id="primary" aria-label="Main">
+      {menus.map((group) => (
+        <details class="nav-group">
+          <summary>
+            {group.label}
+            <ChevronDown size={14} />
+          </summary>
+          <div class="flyout">
+            <Image src={group.photo} width={360} alt="" loading="lazy" />
+            <div>
+              {group.links.map((link) => (
+                <a href={link.href}>{link.label}</a>
+              ))}
+            </div>
           </div>
-        </div>
-      </div>
-
-      <span class="h-5 w-px bg-white/55"></span>
-
-      {
-        destinationLinks.map((link) => (
-          <>
-            <a
-              href={link.href}
-              aria-current={isActivePath(link.href) ? "page" : undefined}
-              class:list={[
-                "px-4 transition-colors hover:text-brand-secondary",
-                isActivePath(link.href) && "text-brand-secondary",
-              ]}
-            >
-              {link.label}
-            </a>
-            <span class="h-5 w-px bg-white/55" />
-          </>
-        ))
-      }
-
-      <div class="group relative">
-        <a
-          href="/packages"
-          aria-current={isPackagesActive ? "page" : undefined}
-          class:list={[
-            "flex items-center gap-1 px-4 py-7 transition-colors hover:text-brand-secondary",
-            isPackagesActive && "text-brand-secondary",
-          ]}
-        >
-          Packages
-          <ChevronDown class="h-4 w-4" aria-hidden="true" />
-        </a>
-        <div
-          class="invisible absolute left-4 top-full w-64 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
-        >
-          <div class="nav-dropdown-panel border border-white/70 py-2 shadow-xl">
-            {
-              packageLinks.map((link) => (
-                <a
-                  href={link.href}
-                  aria-current={isActivePath(link.href) ? "page" : undefined}
-                  class:list={[
-                    "block px-6 py-3 text-sm font-semibold normal-case tracking-normal text-slate-700 transition-colors hover:bg-brand-secondary/10 hover:text-brand-secondary",
-                    isActivePath(link.href) && "text-brand-secondary",
-                  ]}
-                >
-                  {link.label}
-                </a>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-
-      <span class="h-5 w-px bg-white/55"></span>
-      <a
-        href="/contact"
-        aria-current={isActivePath("/contact") ? "page" : undefined}
-        class:list={[
-          "px-4 transition-colors hover:text-brand-secondary",
-          isActivePath("/contact") && "text-brand-secondary",
-        ]}>Contact</a
-      >
+        </details>
+      ))}
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
     </nav>
-
-    <div class="flex items-center gap-4 text-white drop-shadow-sm">
-      <LanguageSelector variant="mobile" class="lg:hidden" />
+    <div class="tools">
+      <LanguageSelector />
       <a
-        href="tel:+94703272700"
-        class="group hidden items-center justify-center gap-2 rounded-full border border-white/60 bg-white/14 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-[0_12px_28px_rgba(15,23,42,0.2)] backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-6 lg:inline-flex"
+        class="plan"
+        href={Astro.url.pathname === "/" ? "#inquiry" : "/contact#contact-form"}
       >
-        Call Now
-        <ArrowRight
-          class="h-3.5 w-3.5 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
-          aria-hidden="true"
-        />
+        Plan your trip <ArrowUpRight size={17} />
       </a>
-      <LanguageSelector class="hidden lg:flex" />
       <button
         type="button"
-        class="grid h-9 w-9 place-items-center text-white lg:hidden"
-        id="mobile-menu-toggle"
+        class="hamburger"
         aria-expanded="false"
-        aria-controls="mobile-nav"
+        aria-controls="primary"
         aria-label="Open menu"
       >
-        <Menu class="menu-open h-6 w-6" aria-hidden="true" />
-        <X class="menu-close hidden h-6 w-6" aria-hidden="true" />
+        <Menu />
+        <X />
       </button>
     </div>
   </div>
-
-  <div
-    id="mobile-nav"
-    class="hidden border-t border-white/40 bg-white/95 px-6 py-5 text-slate-800 shadow-xl backdrop-blur-xl lg:hidden"
-  >
-    <nav
-      class="flex flex-col gap-1 text-sm font-medium uppercase tracking-wide"
-    >
-      <a
-        href="/"
-        aria-current={isActivePath("/") ? "page" : undefined}
-        class:list={["py-3", isActivePath("/") && "text-brand-secondary"]}
-        >Home</a
-      >
-      <a
-        href="/about"
-        aria-current={isActivePath("/about") ? "page" : undefined}
-        class:list={["py-3", isActivePath("/about") && "text-brand-secondary"]}
-        >About</a
-      >
-      <details class="group" open={isServicesActive}>
-        <summary
-          class:list={[
-            "flex cursor-pointer list-none items-center justify-between py-3",
-            isServicesActive && "text-brand-secondary",
-          ]}
-        >
-          Services
-          <ChevronDown
-            class="h-4 w-4 transition-transform group-open:rotate-180"
-            aria-hidden="true"
-          />
-        </summary>
-        <div class="border border-slate-200 bg-white py-1 shadow-inner">
-          {
-            servicesLinks.map((link, index) => (
-              <a
-                href={link.href}
-                aria-current={isActivePath(link.href) ? "page" : undefined}
-                class:list={[
-                  "block px-5 py-3 text-sm font-medium normal-case tracking-normal hover:bg-brand-secondary/10 hover:text-brand-secondary",
-                  index === 0 && "border-b border-slate-200",
-                  isActivePath(link.href) && "text-brand-secondary",
-                ]}
-              >
-                {link.label}
-              </a>
-            ))
-          }
-        </div>
-      </details>
-      {
-        destinationLinks.map((link) => (
-          <a
-            href={link.href}
-            aria-current={isActivePath(link.href) ? "page" : undefined}
-            class:list={["py-3", isActivePath(link.href) && "text-brand-secondary"]}
-          >
-            {link.label}
-          </a>
-        ))
-      }
-      <details class="group" open={isPackagesActive}>
-        <summary
-          class:list={[
-            "flex cursor-pointer list-none items-center justify-between py-3",
-            isPackagesActive && "text-brand-secondary",
-          ]}
-        >
-          Packages
-          <ChevronDown
-            class="h-4 w-4 transition-transform group-open:rotate-180"
-            aria-hidden="true"
-          />
-        </summary>
-        <div class="border border-slate-200 bg-white py-1 shadow-inner">
-          {
-            packageLinks.map((link) => (
-              <a
-                href={link.href}
-                aria-current={isActivePath(link.href) ? "page" : undefined}
-                class:list={[
-                  "block px-5 py-3 text-sm font-medium normal-case tracking-normal hover:bg-brand-secondary/10 hover:text-brand-secondary",
-                  isActivePath(link.href) && "text-brand-secondary",
-                ]}
-              >
-                {link.label}
-              </a>
-            ))
-          }
-        </div>
-      </details>
-      <a
-        href="/contact"
-        aria-current={isActivePath("/contact") ? "page" : undefined}
-        class:list={[
-          "py-3",
-          isActivePath("/contact") && "text-brand-secondary",
-        ]}>Contact</a
-      >
-      <a
-        href="tel:+94703272700"
-        class="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-brand-secondary px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-[0_14px_30px_rgba(27,156,80,0.24)] transition hover:bg-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
-      >
-        Call Us
-        <ArrowRight class="h-3.5 w-3.5 -rotate-45" aria-hidden="true" />
-      </a>
-    </nav>
-  </div>
 </header>
-
 <script>
-  const toggle = document.querySelector("#mobile-menu-toggle");
-  const mobileNav = document.querySelector("#mobile-nav");
-  const menuOpen = toggle?.querySelector(".menu-open");
-  const menuClose = toggle?.querySelector(".menu-close");
-
-  toggle?.addEventListener("click", () => {
-    const isOpen = toggle.getAttribute("aria-expanded") === "true";
-
-    toggle.setAttribute("aria-expanded", String(!isOpen));
-    mobileNav?.classList.toggle("hidden", isOpen);
-    menuOpen?.classList.toggle("hidden", !isOpen);
-    menuClose?.classList.toggle("hidden", isOpen);
+  const mast = document.querySelector<HTMLElement>(".mast")!;
+  const toggle = mast.querySelector<HTMLButtonElement>(".hamburger")!;
+  const groups = mast.querySelectorAll("details");
+  const scroll = () => mast.classList.toggle("solid", scrollY > 55);
+  scroll();
+  addEventListener("scroll", scroll, { passive: true });
+  function menu(open: boolean) {
+    mast.classList.toggle("expanded", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    groups.forEach((group) => (group.open = false));
+    if (open) mast.querySelector<HTMLElement>("nav summary")?.focus();
+  }
+  toggle.onclick = () => menu(!mast.classList.contains("expanded"));
+  groups.forEach((group) =>
+    group.addEventListener("toggle", () => {
+      if (group.open)
+        groups.forEach((other) => {
+          if (other !== group) other.open = false;
+        });
+    }),
+  );
+  document.addEventListener("click", (event) => {
+    const el = event.target as Element;
+    if (!mast.contains(el) || el.closest("a")) menu(false);
   });
+  mast.addEventListener("focusin", (event) => {
+    groups.forEach((group) => {
+      if (!group.contains(event.target as Node)) group.open = false;
+    });
+  });
+  mast.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !mast.contains(event.relatedTarget as Node))
+      menu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const active = mast.querySelector<HTMLElement>("details[open] summary");
+    if (active) {
+      active.focus();
+      active.closest("details")!.open = false;
+    } else if (mast.classList.contains("expanded")) {
+      menu(false);
+      toggle.focus();
+    }
+  });
+  matchMedia("(min-width: 1024px)").onchange = () => menu(false);
 </script>
-
 <style>
-  .site-header::before {
+  .mast {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 99;
+    color: white;
+    transition:
+      background 0.35s,
+      color 0.35s;
+    border-bottom: 1px solid #ffffff38;
+  }
+  .mast-row,
+  nav,
+  .tools,
+  .plan,
+  summary {
+    display: flex;
+    align-items: center;
+  }
+  .mast-row {
+    justify-content: space-between;
+    padding: 13px 5vw;
+    max-width: 1900px;
+    margin: auto;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .mark {
+    width: auto;
+    height: 72px;
+    transition: height 0.35s;
+  }
+  .mast:is(.solid, .expanded) {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: #10253620;
+  }
+  .solid .mark {
+    height: 55px;
+  }
+  nav {
+    gap: clamp(20px, 2.45vw, 48px);
+  }
+  summary {
+    gap: 7px;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary svg {
+    transition: transform 0.25s;
+  }
+  [open] summary svg {
+    transform: rotate(180deg);
+  }
+  nav > a:hover,
+  summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .nav-group {
+    position: relative;
+  }
+  .flyout {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 24px;
+    background: var(--paper);
+    color: var(--ink);
+    width: 420px;
+    padding: 22px;
+    border-radius: 6px;
+    box-shadow: 0 14px 36px #071f3220;
+  }
+  .flyout img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     position: absolute;
     inset: 0;
-    z-index: 0;
-    content: "";
-    background: rgba(0, 0, 0, 0.08);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-    pointer-events: none;
+    max-width: 150px;
+    max-height: calc(100% - 44px);
+    margin: 22px;
   }
-
-  .nav-dropdown-panel {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.94);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
-    backdrop-filter: blur(22px) saturate(140%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.82),
-      0 24px 70px rgba(15, 23, 42, 0.22);
+  .flyout > div {
+    grid-column: 2;
   }
-
-  .nav-dropdown-panel::before {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    content: "";
-    pointer-events: none;
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.36),
-      rgba(27, 156, 80, 0.06)
-    );
+  .flyout a {
+    display: block;
+    padding: 8px 0;
+    font-size: 15px;
   }
-
-  .nav-dropdown-panel > * {
-    position: relative;
-    z-index: 1;
+  .flyout a:hover {
+    color: var(--color-brand-primary);
+    text-decoration: underline;
+  }
+  .tools {
+    gap: 18px;
+  }
+  .plan {
+    background: var(--color-brand-primary);
+    color: white;
+    padding: 14px 22px;
+    gap: 16px;
+    border-radius: 99px;
+    transition: background 0.25s;
+  }
+  .plan:hover {
+    background: #0a4076;
+  }
+  .hamburger,
+  .hamburger svg:last-child,
+  .expanded .hamburger svg:first-child {
+    display: none;
+  }
+  .expanded .hamburger svg:last-child {
+    display: block;
+  }
+  @media (max-width: 1023px) {
+    :global(body:has(.mast.expanded)) {
+      overflow: hidden;
+    }
+    .mark {
+      height: 56px;
+    }
+    .hamburger {
+      display: grid;
+      place-items: center;
+      width: 35px;
+      height: 44px;
+    }
+    nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto;
+      background: var(--paper);
+      height: calc(100dvh - 78px);
+      padding: 30px 6vw 60px;
+      overflow: auto;
+      font: 500 35px/1.25 var(--font-display);
+    }
+    .expanded nav {
+      display: block;
+    }
+    nav > a,
+    .nav-group {
+      display: block;
+      padding: 15px 0;
+      border-bottom: 1px solid #10253624;
+    }
+    summary {
+      justify-content: space-between;
+    }
+    .flyout {
+      position: static;
+      display: block;
+      transform: none;
+      padding: 10px 0;
+      width: auto;
+      box-shadow: none;
+      font: 400 16px var(--font-sans);
+    }
+    .flyout img {
+      display: none;
+    }
+    .tools {
+      gap: 8px;
+    }
+    .plan {
+      font-size: 13px;
+      padding: 12px 15px;
+      gap: 7px;
+    }
   }
 </style>

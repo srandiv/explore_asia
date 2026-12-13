@@ -26,7 +26,7 @@ const packages = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    image: z.string().url(),
+    image: z.string().url().or(z.string().startsWith("/images/travel/")),
     imageAlt: z.string(),
     order: z.number().int().nonnegative(),
     duration: z.string().optional(),
@@ -42,7 +42,7 @@ const packages = defineCollection({
     gallery: z
       .array(
         z.object({
-          image: z.string().url(),
+          image: z.string().url().or(z.string().startsWith("/images/travel/")),
           imageAlt: z.string(),
         }),
       )

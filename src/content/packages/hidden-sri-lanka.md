@@ -1,7 +1,7 @@
 ---
 title: Hidden Sri Lanka
 description: A 12 day journey through Colombo, Jaffna, Trincomalee, Sigiriya, Kandy, Nuwara Eliya, Yala, Galle, Bentota, and beyond.
-image: https://images.unsplash.com/photo-1566299589192-bdf059d4b0be?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+image: /images/travel/hidden-sri-lanka.webp
 imageAlt: Misty Sri Lankan hill country landscape
 order: 5
 duration: 12 Days / 11 Nights
@@ -24,7 +24,7 @@ complimentary:
   - Room upgrades on availability
   - Honeymoon freebies
 gallery:
-  - image: https://images.unsplash.com/photo-1566299589192-bdf059d4b0be?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+  - image: /images/travel/hidden-sri-lanka.webp
     imageAlt: Misty Sri Lankan hill country landscape
   - image: https://images.unsplash.com/photo-1775189632564-9a089ed5d0b5?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
     imageAlt: Sigiriya rock fortress rising above the Sri Lankan forest

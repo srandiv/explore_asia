@@ -16,7 +16,8 @@ import {
   webpageJsonLd,
   websiteJsonLd,
 } from "../lib/seo";
-import heroImage from "../assets/images/ hero/malith-d-karunarathne--pw-saa99lw-unsplash.webp";
+import {getImage} from "astro:assets";
+import heroSource from "../assets/images/ hero/malith-d-karunarathne--pw-saa99lw-unsplash.webp";
 import gallery1 from "../assets/images/gallery/gallery-1.webp";
 import gallery3 from "../assets/images/gallery/gallery-3.webp";
 import gallery5 from "../assets/images/gallery/gallery-5.webp";
@@ -27,6 +28,7 @@ import gallery14 from "../assets/images/gallery/gallery-14.webp";
 import gallery15 from "../assets/images/gallery/gallery-15.webp";
 import gallery16 from "../assets/images/gallery/gallery-16.webp";
 import leadershipImage from "../assets/images/about/gallery-19.webp";
+const heroImage = await getImage({src:heroSource,width:1800});
 
 const values = [
   {
@@ -124,9 +126,9 @@ const description =
   <main class="inner-page">
     <section class="site-section">
       <div class="section-container">
-        <div class="mx-auto max-w-5xl text-center">
-          <div class="about-copy items-center" data-animate="fade-up">
-            <div class="section-heading">
+        <div class="company-story">
+          <div class="about-copy" data-animate="fade-up">
+            <div class="section-heading" data-align="left">
               <p>Who We Are</p>
               <h2>A trusted DMC for personalized journeys across Asia</h2>
               <p>
@@ -141,7 +143,6 @@ const description =
                 Founded with a passion for showcasing the beauty, culture, and
                 diversity of Asia, we are committed to delivering seamless,
                 memorable, and personalized travel experiences for travelers and
-                <br />
                 global travel partners alike.
               </p>
               <p>

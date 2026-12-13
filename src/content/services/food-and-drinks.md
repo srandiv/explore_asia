@@ -1,7 +1,7 @@
 ---
 title: Food & Drinks
 description: Curated meals, tasting stops, and local flavors that fit your route and schedule.
-image: https://images.unsplash.com/photo-1742281095650-dd3c50c08772?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+image: /images/travel/food-and-drinks.webp
 imageAlt: Elegant dinner table with food and wine
 order: 5
 options:
@@ -10,7 +10,7 @@ options:
   - Casual lunch stops planned around the travel route
   - Special dinners for couples, families, and group celebrations
 gallery:
-  - image: https://images.unsplash.com/photo-1742281095650-dd3c50c08772?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+  - image: /images/travel/food-and-drinks.webp
     imageAlt: Elegant dinner table with food and wine
   - image: https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1400&auto=format&fit=crop
     imageAlt: Colorful local meal served on a table

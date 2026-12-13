@@ -1,4 +1,5 @@
 ---
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
 import type { ImageMetadata } from "astro";
 
 const galleryModules = import.meta.glob<{ default: ImageMetadata }>(
@@ -17,89 +18,129 @@ const galleryImages = Object.entries(galleryModules)
     src: image.default.src,
     alt: `Explore Asia Sri Lanka travel gallery ${index + 1}`,
   }));
-
-const galleryRows = [
-  galleryImages.filter((_, index) => index % 2 === 0),
-  galleryImages.filter((_, index) => index % 2 === 1),
-].map((row) => [...row, ...row]);
 ---
 
-{
-  galleryImages.length > 0 && (
-    <section
-      id="gallery"
-      class="home-gallery-section site-section relative overflow-hidden"
-    >
-      <div class="section-container">
-        <div class="section-heading" data-animate="fade-up">
-          <p>Gallery</p>
-          <h2>Moments from the Island</h2>
-          <p>
-            A glimpse of the places, textures, and travel days guests remember
-            long after the journey.
-          </p>
-        </div>
-
-        <div
-          class="gallery-marquee"
-          data-animate="fade-up"
-          data-animate-delay="0.12"
-        >
-          {galleryRows.map((rowImages, rowIndex) => (
-            <div
-              class:list={[
-                "swiper gallery-marquee-swiper",
-                rowIndex === 1 && "gallery-marquee-reverse",
-              ]}
-            >
-              <div class="swiper-wrapper">
-                {rowImages.map((image, imageIndex) => (
-                  <div class="swiper-slide">
-                    <figure class="gallery-marquee-item">
-                      <img
-                        src={image.src}
-                        alt={image.alt}
-                        loading={
-                          rowIndex === 0 && imageIndex < 2 ? "eager" : "lazy"
-                        }
-                        decoding="async"
-                      />
-                    </figure>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
+<section id="gallery" class="site-section section-container">
+  <div class="section-heading" data-animate="fade-up">
+    <p>Guest gallery</p>
+    <h2>
+      Moments from <em>the island</em>
+    </h2>
+    <p>
+      A glimpse of the places, textures, and travel days guests remember long
+      after the journey.
+    </p>
+  </div>
+  <div class="album" data-animate="fade-up">
+    {galleryImages.map((image, i) => (
+      <button type="button" aria-label={"View photo " + (i + 1)}>
+        <img {...image} loading="lazy" />
+      </button>
+    ))}
+  </div>
+  <div class="album-controls">
+    <button type="button" aria-label="Previous photos">
+      <ArrowLeft size={20} />
+    </button>
+    <button type="button" aria-label="Next photos">
+      <ArrowRight size={20} />
+    </button>
+  </div>
+  <dialog aria-label="Travel photo">
+    <button aria-label="Close photo">×</button>
+    <img alt="" />
+  </dialog>
+</section>
 <script>
-  import Swiper from "swiper";
-  import { Autoplay } from "swiper/modules";
-
-  document
-    .querySelectorAll(".gallery-marquee-swiper")
-    .forEach((swiperElement, index) => {
-      new Swiper(swiperElement as HTMLElement, {
-        modules: [Autoplay],
-        loop: true,
-        speed: 6200,
-        allowTouchMove: false,
-        slidesPerView: "auto",
-        spaceBetween: 8,
-        autoplay: {
-          delay: 0,
-          disableOnInteraction: false,
-          reverseDirection: index % 2 === 1,
-        },
-        breakpoints: {
-          768: {
-            spaceBetween: 10,
-          },
-        },
+  const album = document.querySelector<HTMLElement>(".album")!;
+  document.querySelectorAll(".album-controls button").forEach((button, i) => {
+    button.addEventListener("click", () => {
+      album.scrollBy({
+        left: album.clientWidth * 0.8 * (i ? 1 : -1),
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
       });
     });
+  });
+  const modal = document.querySelector<HTMLDialogElement>("#gallery dialog")!;
+  document
+    .querySelectorAll<HTMLButtonElement>(".album button")
+    .forEach((button) => {
+      button.onclick = () => {
+        const source = button.querySelector("img")!;
+        const photo = modal.querySelector("img")!;
+        photo.src = source.src;
+        photo.alt = source.alt;
+        modal.showModal();
+      };
+    });
+  modal.onclick = () => modal.close();
 </script>
+<style>
+  .album {
+    display: grid;
+    grid-template-rows: repeat(2, clamp(145px, 15vw, 260px));
+    grid-auto-columns: clamp(175px, 20vw, 345px);
+    grid-auto-flow: column dense;
+    gap: 14px;
+    overflow: auto;
+    padding-block: 16px;
+    margin-top: 30px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+  .album button {
+    border-radius: 4px;
+    overflow: hidden;
+    scroll-snap-align: start;
+  }
+  .album button:nth-child(5n + 1) {
+    grid-row: span 2;
+  }
+  .album img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+  }
+  .album button:hover img {
+    transform: scale(1.05);
+  }
+  .album-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .album-controls button {
+    padding: 12px;
+    border-radius: 50%;
+    border: 1px solid #10253650;
+  }
+  .album-controls button:hover {
+    background: var(--ink);
+    color: white;
+  }
+  dialog {
+    margin: auto;
+    max-width: 90vw;
+    background: transparent;
+  }
+  dialog::backdrop {
+    background: #041523ee;
+  }
+  dialog img {
+    max-height: 85svh;
+  }
+  dialog button {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 26px;
+  }
+</style>

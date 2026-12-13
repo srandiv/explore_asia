@@ -1,7 +1,6 @@
 ---
-import { ArrowRight, ChevronLeft, ChevronRight, Sparkles } from "@lucide/astro";
+import { ArrowUpRight } from "@lucide/astro";
 import { getCollection } from "astro:content";
-import sriLankaBackground from "../assets/images/ hero/yves-alarie-yagheetusk4-unsplash.webp";
 import { getIndiaMarketPrice } from "../lib/packagePricing";
 
 const packages = (await getCollection("packages")).sort(
@@ -17,155 +16,110 @@ const offerPackages = packages
   .filter((pkg) => pkg.data.price && pkg.indiaPrice);
 ---
 
-{
-  offerPackages.length > 0 && (
-    <section class="india-packages-section site-section relative overflow-hidden">
-      <img
-        src={sriLankaBackground.src}
-        alt=""
-        class="india-packages-bg"
-        loading="eager"
-        decoding="async"
-        aria-hidden="true"
-      />
-      <div class="india-packages-overlay" aria-hidden="true" />
-      <div class="section-container relative z-10">
-        <div class="india-packages-header" data-animate="fade-up">
-          <div>
-            <span class="india-market-pill">
-              <img src="/flags/india.svg" alt="" loading="lazy" />
-              India Traveller Special
-            </span>
-            <h2>Sri Lanka Tours for Indian Travellers</h2>
-            <p>
-              Private Sri Lanka journeys selected for Indian guests, with easy
-              routes, local guidance, and warm island stays.
-            </p>
-          </div>
-        </div>
-
-        <div
-          class="package-showcase-carousel"
-          data-animate="fade-up"
-          data-animate-delay="0.12"
-        >
-          <button
-            type="button"
-            class="package-showcase-control india-packages-prev"
-            aria-label="Previous India special package"
-          >
-            <ChevronLeft aria-hidden="true" />
-          </button>
-
-          <div class="swiper package-showcase-swiper india-packages-swiper">
-            <div class="swiper-wrapper">
-              {offerPackages.map((pkg) => (
-                <div class="swiper-slide">
-                  <a
-                    href={`/packages/${pkg.id}?market=india`}
-                    class="package-showcase-card"
-                  >
-                    <article>
-                      <div class="package-showcase-media">
-                        <img
-                          src={pkg.data.image}
-                          alt={pkg.data.imageAlt}
-                          loading="lazy"
-                        />
-                      </div>
-
-                      <div class="package-showcase-content">
-                        <div>
-                          <p data-role="duration">
-                            {pkg.data.duration ?? "Private Sri Lanka Tour"}
-                          </p>
-                          <h3>{pkg.data.title}</h3>
-                        </div>
-
-                        <div class="package-showcase-footer">
-                          <div>
-                            <span data-role="standard-price">
-                              {pkg.data.price?.amount}
-                            </span>
-                            <strong>{pkg.indiaPrice}</strong>
-                            <span data-role="note">
-                              {pkg.data.price?.note ?? "per person"}
-                            </span>
-                          </div>
-                          <span
-                            class="package-showcase-arrow"
-                            aria-hidden="true"
-                          >
-                            <ArrowRight />
-                          </span>
-                        </div>
-                      </div>
-                    </article>
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <button
-            type="button"
-            class="package-showcase-control india-packages-next"
-            aria-label="Next India special package"
-          >
-            <ChevronRight aria-hidden="true" />
-          </button>
-        </div>
+{offerPackages.length > 0 && (
+  <section class="india-packages-section site-section">
+    <div class="section-container collection">
+      <div data-animate="fade-up">
+        <p class="kicker">India Traveller Special</p>
+        <h2>
+          Sri Lanka Tours for <em>Indian Travellers</em>
+        </h2>
+        <p>
+          Private Sri Lanka journeys selected for Indian guests, with easy
+          routes, local guidance, and warm island stays.
+        </p>
+        <img
+          src="/images/travel/professional-guides.webp"
+          alt="A train passing through Sri Lanka’s hill country"
+          loading="lazy"
+        />
       </div>
-    </section>
-  )
-}
-
-<script>
-  import Swiper from "swiper";
-  import { Autoplay, Navigation } from "swiper/modules";
-
-  const indiaPackagesSection = document.querySelector(
-    ".india-packages-section",
-  );
-  const indiaPackagesSwiper = indiaPackagesSection?.querySelector(
-    ".india-packages-swiper",
-  );
-  const indiaPackagesNext = indiaPackagesSection?.querySelector(
-    ".india-packages-next",
-  );
-  const indiaPackagesPrev = indiaPackagesSection?.querySelector(
-    ".india-packages-prev",
-  );
-
-  if (indiaPackagesSwiper && indiaPackagesNext && indiaPackagesPrev) {
-    new Swiper(indiaPackagesSwiper, {
-      modules: [Autoplay, Navigation],
-      loop: true,
-      speed: 750,
-      spaceBetween: 20,
-      autoplay: {
-        delay: 3200,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true,
-      },
-      navigation: {
-        nextEl: indiaPackagesNext,
-        prevEl: indiaPackagesPrev,
-      },
-      breakpoints: {
-        0: {
-          slidesPerView: 1.05,
-        },
-        640: {
-          slidesPerView: 1.35,
-        },
-        768: {
-          slidesPerView: 2,
-        },
-        1180: {
-          slidesPerView: 3,
-        },
-      },
-    });
+      <div data-animate="fade-up">
+        {offerPackages.map((pkg) => (
+          <a href={`/packages/${pkg.id}?market=india`}>
+            <div>
+              <h3>{pkg.data.title}</h3>
+              <small>{pkg.data.duration}</small>
+            </div>
+            <div class="prices">
+              <del>{pkg.data.price?.amount}</del>{" "}
+              <strong>{pkg.indiaPrice}</strong>
+              <small>{pkg.data.price?.note ?? "per person"}</small>
+            </div>
+            <ArrowUpRight size={19} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .collection {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 7vw;
+    align-items: center;
   }
-</script>
+  img {
+    margin-top: 28px;
+    aspect-ratio: 1.74;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+  h2 {
+    font-size: clamp(40px, 4.25vw, 76px);
+    line-height: 1;
+    margin-bottom: 22px;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #10253640;
+    gap: 18px;
+    padding: 22px 0;
+  }
+  a:last-child {
+    border-bottom: 1px solid #10253640;
+  }
+  h3 {
+    font-size: clamp(24px, 2vw, 34px);
+  }
+  a:hover h3,
+  strong {
+    color: var(--color-brand-primary);
+  }
+  .prices {
+    margin-left: auto;
+    text-align: right;
+    white-space: nowrap;
+  }
+  small,
+  del {
+    font-size: 13px;
+    color: #485965;
+  }
+  small {
+    display: block;
+    margin-top: 5px;
+  }
+  svg {
+    flex: none;
+  }
+  @media (max-width: 980px) {
+    .collection {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 620px) {
+    a {
+      gap: 8px;
+    }
+    del {
+      display: block;
+    }
+    h3 {
+      font-size: 23px;
+    }
+  }
+</style>

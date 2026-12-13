@@ -64,7 +64,7 @@ const packages = (await getCollection("packages")).sort((a, b) => a.data.order -
 
     <div class="mt-8 text-center" data-animate="fade-up" data-animate-delay="0.24">
       <a href="/packages" class="site-button">
-        View More
+        All journeys
         <span class="site-button-icon" aria-hidden="true">
           <ArrowUpRight class="site-button-icon-angle stroke-[3]" />
           <ArrowRight class="site-button-icon-straight stroke-[3]" />
@@ -76,7 +76,7 @@ const packages = (await getCollection("packages")).sort((a, b) => a.data.order -
 
 <script>
   import Swiper from "swiper";
-  import { Autoplay, Navigation } from "swiper/modules";
+  import { Navigation } from "swiper/modules";
 
   const packagesSection = document.querySelector(".packages-section");
   const packagesSwiper = packagesSection?.querySelector(".standard-packages-swiper");
@@ -85,15 +85,10 @@ const packages = (await getCollection("packages")).sort((a, b) => a.data.order -
 
   if (packagesSwiper && packagesNext && packagesPrev) {
     new Swiper(packagesSwiper, {
-      modules: [Autoplay, Navigation],
-      loop: true,
-      speed: 750,
+      modules: [Navigation],
+      rewind: true,
+      speed: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650,
       spaceBetween: 20,
-      autoplay: {
-        delay: 3400,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true,
-      },
       navigation: {
         nextEl: packagesNext,
         prevEl: packagesPrev,
@@ -109,7 +104,7 @@ const packages = (await getCollection("packages")).sort((a, b) => a.data.order -
           slidesPerView: 2,
         },
         1180: {
-          slidesPerView: 3,
+          slidesPerView: 3.12,
         },
       },
     });

@@ -1,108 +1,260 @@
 ---
-import Navbar from './Navbar.astro';
-import HeroInquiryForm from './HeroInquiryForm.astro';
-import galleFortImg from '../assets/images/ hero/chathura-indika-laj-xlhp6rs-unsplash.webp';
-import adamsPeakImg from '../assets/images/ hero/malith-d-karunarathne--pw-saa99lw-unsplash.webp';
-import elephantImg from '../assets/images/ hero/paul-kapischka-43fxbr3mqoy-unsplash.webp';
-import kandyPeraheraImg from '../assets/images/ hero/yves-alarie-yagheetusk4-unsplash.webp';
-import kandyTempleImg from '../assets/images/ hero/kandy-temple.webp';
-import nineArchImg from '../assets/images/ hero/nine-arch-2.webp';
-
-const slides = [
-  {
-    image: elephantImg,
-    title: 'ELEPHANT ENCOUNTERS',
-    subtitle: "Meet Sri Lanka's gentle giants through thoughtful wildlife moments shaped by care and respect.",
-  },
-  {
-    image: kandyPeraheraImg,
-    title: 'KANDY PERAHERA',
-    subtitle: "Feel the rhythm of drums, dancers, and torchlight in one of the island's richest cultural nights.",
-  },
-  {
-    image: kandyTempleImg,
-    title: 'TEMPLE OF THE TOOTH',
-    subtitle: "Step into Kandy's sacred heart where quiet courtyards, golden shrines, and living tradition meet.",
-  },
-  {
-    image: nineArchImg,
-    title: 'NINE ARCH BRIDGE',
-    subtitle: "Wander through Ella's misty tea country to one of Sri Lanka's most iconic rail journeys.",
-  },
-  {
-    image: adamsPeakImg,
-    title: "ADAM'S PEAK",
-    subtitle: "Follow the lantern-lit trail before dawn and watch first light rise over the central highlands.",
-  },
-  {
-    image: galleFortImg,
-    title: 'GALLE FORT',
-    subtitle: "Sunset streets, rampart views, and colonial charm inside Sri Lanka's storied southern fort.",
-  },
-];
-
+import Navbar from "./Navbar.astro";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Play,
+  Pause,
+  Volume2,
+  VolumeX,
+} from "@lucide/astro";
 ---
 
-<div id="hero-wrapper" class="hero-section relative h-screen w-full overflow-hidden">
-  <Navbar />
-
-  <!-- ===== SWIPER SLIDES ===== -->
-  <div class="swiper hero-swiper h-full w-full">
-    <div class="swiper-wrapper">
-      {
-        slides.map((slide, i) => (
-          <div class="swiper-slide relative">
-            <img
-              src={slide.image.src}
-              alt={slide.title}
-              class="absolute inset-0 h-full w-full object-cover"
-              fetchpriority={i === 0 ? 'high' : 'lazy'}
-            />
-            <!-- Overlay -->
-            <div class="absolute inset-0 bg-black/40"></div>
-
-            <!-- Slide content -->
-            <div class="absolute inset-0 z-10 flex items-center">
-              <div class="mx-auto w-full max-w-[76rem] px-4 sm:px-6 md:px-10 lg:px-16">
-                <div class="hero-copy" data-animate="fade-up" data-animate-trigger="load" data-animate-delay="0.15" data-animate-duration="1">
-                  {
-                    i === 0 ? (
-                      <h1>{slide.title}</h1>
-                    ) : (
-                      <h2>{slide.title}</h2>
-                    )
-                  }
-                  <p>
-                    {slide.subtitle}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        ))
-      }
+<Navbar />
+<section class="film" id="hero-wrapper">
+  <video
+    muted
+    playsinline
+    loop
+    preload="none"
+    poster="/videos/sri-lanka-poster.webp"
+    aria-hidden="true"
+  >
+    <source src="/videos/srilanka-video-compressed.mp4" type="video/mp4" />
+  </video>
+  <div class="section-container film-content">
+    <div class="film-copy">
+      <h1>
+        Discover Asia,
+        <br />
+        <em>Your Way.</em>
+      </h1>
+      <p>
+        Personalized journeys across Sri&nbsp;Lanka, the Maldives and India.
+      </p>
+      <a href="#destinations" class="film-link">
+        Explore our journeys <ArrowUpRight size={19} />
+      </a>
+    </div>
+    <div class="film-foot">
+      <a href="#introduction">
+        <ArrowDown size={17} /> Scroll to explore
+      </a>
+      <div class="player">
+        <button type="button" aria-label="Play video" data-play>
+          <Play />
+          <Pause />
+        </button>
+        <div class="track" aria-hidden="true">
+          <span></span>
+        </div>
+        <button type="button" aria-label="Unmute video" data-sound>
+          <VolumeX />
+          <Volume2 />
+        </button>
+      </div>
     </div>
   </div>
-
-  <HeroInquiryForm />
-</div>
-
+</section>
 <script>
-  import Swiper from 'swiper';
-  import { Autoplay } from 'swiper/modules';
-
-  const heroSection = document.querySelector('.hero-section');
-  const heroSwiper = heroSection?.querySelector('.hero-swiper');
-
-  if (heroSwiper) {
-    new Swiper(heroSwiper, {
-      modules: [Autoplay],
-      loop: true,
-      speed: 800,
-      autoplay: {
-        delay: 5000,
-        disableOnInteraction: false,
-      },
+  const video = document.querySelector<HTMLVideoElement>(".film video")!;
+  const play = document.querySelector<HTMLButtonElement>("[data-play]")!;
+  const sound = document.querySelector<HTMLButtonElement>("[data-sound]")!;
+  const progress = document.querySelector<HTMLElement>(".track span")!;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let wantsPlay =
+    !motion.matches &&
+    !(navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection?.saveData;
+  const start = () =>
+    video.play().catch(() => {
+      if (video.paused) wantsPlay = false;
     });
+  function update() {
+    play.setAttribute(
+      "aria-label",
+      video.paused ? "Play video" : "Pause video",
+    );
+    sound.setAttribute(
+      "aria-label",
+      video.muted ? "Unmute video" : "Mute video",
+    );
+    play.classList.toggle("active", !video.paused);
+    sound.classList.toggle("active", !video.muted);
   }
+  for (const event of ["play", "pause", "volumechange"])
+    video.addEventListener(event, update);
+  video.addEventListener(
+    "timeupdate",
+    () =>
+      (progress.style.transform =
+        "scaleX(" + (video.currentTime / video.duration || 0) + ")"),
+  );
+  play.onclick = () => {
+    wantsPlay = video.paused;
+    if (wantsPlay) start();
+    else video.pause();
+  };
+  sound.onclick = () => {
+    video.muted = !video.muted;
+  };
+  motion.onchange = () => {
+    if (motion.matches) {
+      wantsPlay = false;
+      video.pause();
+    }
+  };
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) video.pause();
+    else if (wantsPlay) start();
+  }).observe(video);
 </script>
+<style>
+  .film {
+    position: relative;
+    isolation: isolate;
+    background: #102536;
+    color: white;
+  }
+  video,
+  .film::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .film::before {
+    content: "";
+    z-index: -1;
+    background:
+      linear-gradient(
+        180deg,
+        #06152280,
+        transparent 31%,
+        transparent 64%,
+        #04140e75
+      ),
+      linear-gradient(90deg, #03181bb0, #07181636 66%, #05131116);
+  }
+  .film-content {
+    min-height: max(680px, 100svh);
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-block: 130px 105px;
+  }
+  .film-copy {
+    animation: enter 1.1s ease-out both;
+  }
+  @keyframes enter {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+  h1 {
+    font-size: clamp(5rem, 8.7vw, 9.5rem);
+    letter-spacing: -0.052em;
+    line-height: 0.91;
+    color: white;
+    font-weight: 500;
+  }
+  em {
+    font-weight: 400;
+  }
+  p {
+    font-size: clamp(17px, 1.35vw, 22px);
+    line-height: 1.55;
+    max-width: 24em;
+    color: white;
+    margin: 1.65rem 0 2rem;
+    text-wrap: balance;
+  }
+  .film-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 26px;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 100px;
+    padding: 16px 25px;
+    font-weight: 500;
+    font-size: 15px;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .film-link:hover {
+    background: var(--color-brand-primary);
+    color: white;
+  }
+  .film-foot {
+    position: absolute;
+    bottom: 4.5%;
+    inset-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .film-foot a,
+  .player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .film-foot a {
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .player button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ffffff88;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  .player button:hover {
+    background: #fff2;
+  }
+  .player svg {
+    width: 17px;
+    height: 17px;
+  }
+  button:not(.active) svg:last-child,
+  button.active svg:first-child {
+    display: none;
+  }
+  .track {
+    width: 100px;
+    height: 2px;
+    background: #ffffff50;
+  }
+  .track span {
+    display: block;
+    height: 100%;
+    background: white;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  @media (max-width: 700px) {
+    .film-content {
+      min-height: max(590px, 100svh);
+    }
+    h1 {
+      font-size: 15.7vw;
+    }
+    p {
+      max-width: 19em;
+      margin: 22px 0 28px;
+    }
+    .track {
+      display: none;
+    }
+    .film-foot {
+      bottom: 24px;
+    }
+  }
+</style>

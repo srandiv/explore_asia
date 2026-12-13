@@ -1,7 +1,67 @@
 ---
+import { Image } from "astro:assets";
 import OurValuesSection from "./OurValuesSection.astro";
 import PromisesSection from "./PromisesSection.astro";
+import train from "../assets/images/ hero/nine-arch-2.webp";
 ---
 
+<section class="vista">
+  <Image src={train} width={1920} alt="Nine Arch Bridge in Ella" />
+  <div class="section-container" data-animate="fade-up">
+    <p class="kicker">Nine Arch Bridge · Ella</p>
+    <h2>
+      Wander through Ella’s <em>misty tea country.</em>
+    </h2>
+  </div>
+</section>
 <OurValuesSection />
 <PromisesSection />
+<style>
+  .vista {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--ink);
+    display: flex;
+    align-items: end;
+    min-height: 68svh;
+    padding-block: 7vw;
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.78;
+    z-index: -2;
+  }
+  .vista::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(20deg, #021b29ba, transparent 72%);
+    z-index: -1;
+  }
+  .vista h2,
+  .vista p {
+    color: white;
+    max-width: 15em;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      img {
+        animation: drift linear both;
+        animation-timeline: view();
+      }
+      @keyframes drift {
+        from {
+          transform: scale(1.18) translateY(-7%);
+        }
+        to {
+          transform: scale(1.18) translateY(7%);
+        }
+      }
+    }
+  }
+</style>

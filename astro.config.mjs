@@ -7,7 +7,7 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.exploreasiatravels.com",
-  adapter: netlify(),
+  adapter: netlify({ imageCDN: false }),
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

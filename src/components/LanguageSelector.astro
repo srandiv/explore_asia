@@ -52,7 +52,7 @@ const languages = [
   data-variant={variant}
   translate="no"
 >
-  <summary class="language-selector-trigger" aria-label="Choose language">
+  <summary class="language-selector-trigger" data-code="en" aria-label="Choose language">
     <Globe2 class="language-selector-globe h-4 w-4" aria-hidden="true" />
     <img
       class="language-selector-current-flag"
@@ -220,6 +220,7 @@ const languages = [
       }
 
       selector.dataset.activeLanguage = languageCode;
+      trigger.dataset.code = languageCode ?? "en";
       flag.src = language.flag;
       flag.alt = `${language.label} selected`;
       trigger.setAttribute("aria-label", `Choose language, current ${language.label}`);
@@ -311,7 +312,7 @@ const languages = [
     width: 2.75rem;
     height: 2.75rem;
     place-items: center;
-    color: #ffffff;
+    color: inherit;
     cursor: pointer;
     list-style: none;
     border: 1px solid rgba(255, 255, 255, 0.62);
@@ -397,7 +398,7 @@ const languages = [
     width: 100%;
     padding: 0.72rem 0.8rem;
     color: #334155;
-    font-family: "Instrument Sans", Inter, Roboto, Arial, sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.88rem;
     font-weight: 700;
     text-align: left;
@@ -465,5 +466,16 @@ const languages = [
 
   .language-selector[data-variant="mobile"][open] .language-selector-menu {
     transform: translate(-50%, 0);
+  }
+  .mast .language-selector-trigger { background:none;box-shadow:none;backdrop-filter:none;border:0;color:inherit }
+  .mast .language-selector-trigger:focus-visible {outline-color:currentColor}
+  .mast .language-selector-globe {display:block;width:21px;height:21px;stroke-width:1.5}
+  .mast .language-selector-current-flag {display:none}
+  .mast .language-selector-trigger::after {content:attr(data-code);text-transform:uppercase;font-size:13px}
+  .mast .language-selector-trigger {display:flex;gap:6px;justify-content:center;width:52px}
+  @media (max-width:700px) {
+    .mast .language-selector[open] .language-selector-menu {right:auto;left:50%;transform:translateX(-50%)}
+    .mast .language-selector-trigger {width:36px}
+    .mast .language-selector-trigger::after {display:none}
   }
 </style>
