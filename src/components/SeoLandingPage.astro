@@ -120,7 +120,7 @@ const whatsappHref = `https://wa.me/94703272700?text=${encodeURIComponent(whatsa
           </div>
 
           <aside class="bg-slate-50 p-6 shadow-[0_18px_40px_rgba(15,23,42,0.08)]" data-animate="fade-left">
-            <p class="text-sm font-medium text-brand-primary">Best for</p>
+            <p data-role="eyebrow" class="text-brand-primary">Best for</p>
             <ul class="mt-5 space-y-4">
               {
                 highlights.map((highlight) => (
@@ -146,7 +146,7 @@ const whatsappHref = `https://wa.me/94703272700?text=${encodeURIComponent(whatsa
                 data-animate="fade-up"
                 data-animate-delay={String(Math.min(index, 2) * 0.08)}
               >
-                <p class="text-sm font-medium text-brand-primary">{section.eyebrow}</p>
+                <p data-role="eyebrow" class="text-brand-primary">{section.eyebrow}</p>
                 <h2 class="mt-3 text-3xl">{section.title}</h2>
                 <div class="content-body mt-4">
                   {section.body.map((paragraph) => <p>{paragraph}</p>)}

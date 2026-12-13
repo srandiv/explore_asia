@@ -1,4 +1,4 @@
-@import "@fontsource-variable/dm-sans";
+@import "./fonts.css";
 @import "@fontsource-variable/newsreader/standard.css";
 @import "tailwindcss";
 @import "swiper/css";
@@ -11,7 +11,8 @@
   --color-brand-green: #1b9c50;
   --color-brand-dark: #102536;
   --color-brand-gold: #af6f23;
-  --font-sans: "DM Sans Variable", Arial, sans-serif;
+  --font-sans: "Neue Montreal", Arial, sans-serif;
+  --font-eyebrow: "Anstery Script", var(--font-sans);
   --font-display: "Newsreader Variable", Georgia, serif;
 }
 
