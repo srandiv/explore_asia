@@ -28,28 +28,13 @@ const packages = (await getCollection("packages")).sort((a, b) => a.data.order -
             packages.map((pkg) => (
               <div class="swiper-slide">
                 <a href={`/packages/${pkg.id}`} class="package-showcase-card">
-                  <article>
-                    <div class="package-showcase-media">
-                      <img src={pkg.data.image} alt={pkg.data.imageAlt} loading="lazy" />
-                    </div>
-
-                    <div class="package-showcase-content">
-                      <div>
-                        <p data-role="duration">{pkg.data.duration ?? "Private Sri Lanka Tour"}</p>
-                        <h3>{pkg.data.title}</h3>
-                      </div>
-
-                      <div class="package-showcase-footer">
-                        <div>
-                          {pkg.data.price?.amount && <strong>{pkg.data.price.amount}</strong>}
-                          <span data-role="note">{pkg.data.price?.note ?? "View package details"}</span>
-                        </div>
-                        <span class="package-showcase-arrow" aria-hidden="true">
-                          <ArrowRight />
-                        </span>
-                      </div>
-                    </div>
-                  </article>
+                  <img src={pkg.data.image} alt={pkg.data.imageAlt} loading="lazy" />
+                  <div>
+                    <p>{pkg.data.duration}</p>
+                    <h3>{pkg.data.title}</h3>
+                    {pkg.data.price && <p><strong>{pkg.data.price.amount}</strong> {pkg.data.price.note}</p>}
+                  </div>
+                  <ArrowUpRight aria-hidden="true" />
                 </a>
               </div>
             ))
@@ -104,9 +89,73 @@ const packages = (await getCollection("packages")).sort((a, b) => a.data.order -
           slidesPerView: 2,
         },
         1180: {
-          slidesPerView: 3.12,
+          slidesPerView: 3,
         },
       },
     });
   }
 </script>
+
+<style>
+  .package-showcase-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 8px;
+    aspect-ratio: 0.8;
+    min-height: 345px;
+    overflow: hidden;
+    border-radius: 5px;
+    color: white;
+    padding: 8%;
+  }
+  .package-showcase-card:focus-visible {
+    outline-offset: -5px;
+  }
+  .package-showcase-card img,
+  .package-showcase-card::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .package-showcase-card::before {
+    content: "";
+    background: linear-gradient(transparent 25%, #03172388 60%, #031723ed);
+    z-index: -1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .package-showcase-card img {
+      transition: transform 1s;
+    }
+    .package-showcase-card:is(:hover, :focus-visible) img {
+      transform: scale(1.055);
+    }
+  }
+  .package-showcase-card p {
+    color: white;
+    font-size: 15px;
+  }
+  h3 {
+    color: white;
+    font-size: clamp(30px, 2.8vw, 50px);
+    font-weight: 350;
+    line-height: 1.05;
+    margin: 10px 0;
+  }
+  strong {
+    font-weight: 500;
+    font-size: 1.15em;
+  }
+  .package-showcase-card svg {
+    flex: none;
+    margin-bottom: 5px;
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.4;
+  }
+</style>

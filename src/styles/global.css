@@ -424,66 +424,6 @@
     @apply right-2 sm:right-0 sm:translate-x-1/2;
   }
 
-  .package-showcase-card {
-    @apply block h-full text-brand-dark;
-  }
-
-  .package-showcase-card article {
-    @apply flex h-full flex-col;
-  }
-
-  .package-showcase-media {
-    @apply relative overflow-hidden rounded-md aspect-[1.2];
-  }
-
-  .package-showcase-media img {
-    @apply h-full w-full object-cover transition duration-500;
-  }
-
-  .package-showcase-card:hover .package-showcase-media img {
-    @apply scale-105;
-  }
-
-  .package-showcase-content {
-    @apply flex flex-1 flex-col justify-between gap-5 pt-6;
-  }
-
-  .package-showcase-content [data-role="duration"] {
-    @apply text-sm font-medium text-brand-primary;
-  }
-
-  .package-showcase-content h3 {
-    @apply mt-2 text-3xl leading-tight text-slate-900;
-  }
-
-  .package-showcase-footer {
-    @apply flex items-end justify-between gap-4 border-t border-slate-200 pt-5;
-  }
-
-  .package-showcase-footer strong {
-    @apply mt-1 block text-xl font-medium leading-none text-brand-dark;
-  }
-
-  .package-showcase-footer [data-role="note"] {
-    @apply mt-1 block text-sm text-slate-600;
-  }
-
-  .package-showcase-arrow {
-    @apply grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brand-primary text-brand-primary transition duration-300;
-  }
-
-  .package-showcase-arrow svg {
-    @apply h-5 w-5 transition duration-300;
-  }
-
-  .package-showcase-card:hover .package-showcase-arrow {
-    @apply bg-brand-primary text-white;
-  }
-
-  .package-showcase-card:hover .package-showcase-arrow svg {
-    @apply translate-x-0.5;
-  }
-
   .package-detail-layout {
     @apply grid items-start gap-8 lg:grid-cols-[minmax(18rem,25rem)_1fr];
   }

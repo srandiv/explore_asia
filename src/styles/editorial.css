@@ -199,16 +199,6 @@ h3, h4 {
 .package-showcase-control:disabled {
   visibility: hidden;
 }
-.package-showcase-content [data-role="duration"] {
-  font-size: 14px;
-  font-weight: 500;
-}
-.package-showcase-content h3 {
-  font-size: clamp(26px, 2.15vw, 36px);
-}
-.package-showcase-footer {
-  padding-top: 16px;
-}
 .page-header-overlay {
   background:
     linear-gradient(180deg, #06172580, transparent 40%, #03152699),

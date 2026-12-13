@@ -30,27 +30,6 @@ import coast from "../assets/images/ hero/chathura-indika-laj-xlhp6rs-unsplash.w
     </a>
   </div>
 </section>
-<section id="destinations" class="section-container">
-  <div class="section-heading" data-animate="fade-up">
-    <p>Our destinations</p>
-    <h2>
-      Where would you like to go next?
-    </h2>
-  </div>
-  <div class="places">
-    {[
-      ["Sri Lanka", "srilanka", "sightseeing"],
-      ["Maldives", "maldives", "maldives"],
-      ["India", "india", "india"],
-    ].map(([title, slug, image], i) => (
-      <a href={"/" + slug} data-animate="fade-up" data-animate-delay={i * 0.08}>
-        <img src={"/images/travel/" + image + ".webp"} alt="" loading="lazy" />
-        <h3>{title}</h3>
-        <ArrowUpRight />
-      </a>
-    ))}
-  </div>
-</section>
 <style>
   .story {
     display: grid;
@@ -81,54 +60,6 @@ import coast from "../assets/images/ hero/chathura-indika-laj-xlhp6rs-unsplash.w
     margin-top: 20px;
     line-height: 1.75;
   }
-  .places {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.6vw;
-    margin-top: 45px;
-  }
-  .places a {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    aspect-ratio: 0.8;
-    overflow: hidden;
-    border-radius: 5px;
-    color: white;
-    padding: 8%;
-  }
-  .places img,
-  .places a::before {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
-    transition: transform 1s;
-  }
-  .places a::before {
-    content: "";
-    background: linear-gradient(transparent 38%, #031723a6);
-    z-index: -1;
-  }
-  .places a:hover img {
-    transform: scale(1.055);
-  }
-  h3 {
-    color: white;
-    font-size: clamp(28px, 3.15vw, 56px);
-    font-weight: 350;
-    line-height: 1.15;
-  }
-  .places svg {
-    margin-bottom: 5px;
-    width: 32px;
-    height: 32px;
-    stroke-width: 1.4;
-  }
   @media (max-width: 800px) {
     .story {
       grid-template-columns: 1fr;
@@ -138,23 +69,6 @@ import coast from "../assets/images/ hero/chathura-indika-laj-xlhp6rs-unsplash.w
       max-width: 460px;
       width: 100%;
       margin: auto;
-    }
-    .places {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      margin-inline: calc(-1 * var(--gutter));
-      padding-inline: var(--gutter);
-      scroll-padding: var(--gutter);
-    }
-    .places a {
-      flex: 0 0 82%;
-      scroll-snap-align: start;
-      padding: 24px;
-    }
-    h3 {
-      font-size: 37px;
     }
   }
 </style>

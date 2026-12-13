@@ -1,0 +1,333 @@
+---
+import { Image } from "astro:assets";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@lucide/astro";
+import railway from "../assets/images/ hero/nine-arch-2.webp";
+
+const places = [
+  { name: "Sri Lanka", href: "/srilanka", photo: "/images/travel/sightseeing.webp" },
+  { name: "Maldives", href: "/maldives", photo: "/images/travel/maldives.webp" },
+  { name: "India", href: "/india", photo: "/images/travel/india.webp" },
+];
+---
+
+<section id="destinations" aria-labelledby="destinations-title" aria-roledescription="carousel">
+  <div class="scenery" aria-hidden="true">
+    <Image src={railway} width={1920} alt="" loading="lazy" />
+    {places.slice(1).map(({ photo }) => <img src={photo} alt="" loading="lazy" />)}
+  </div>
+  <h2 id="destinations-title">Our destinations</h2>
+  <a class="stage" href={places[0].href} aria-label="Explore Sri Lanka">
+    <div class="deck" aria-hidden="true">
+      {places.map(({ photo }) => <img src={photo} alt="" loading="lazy" draggable="false" />)}
+    </div>
+    <div class="titles" aria-hidden="true">
+      {places.map(({ name, href }) => <span data-href={href}>{name}</span>)}
+    </div>
+  </a>
+  <div class="explore-cursor" aria-hidden="true">
+    Explore <ArrowUpRight size={18} />
+  </div>
+  <div class="controls">
+    <div class="choices">
+      {places.map(({ name }, i) => (
+        <button type="button" aria-pressed={i === 0}>
+          <span class="fill" aria-hidden="true"></span>
+          <span aria-hidden="true">0{i + 1}</span>{name}
+        </button>
+      ))}
+    </div>
+    <div class="arrows">
+      <button type="button" aria-label="Previous destination"><ArrowLeft /></button>
+      <button type="button" aria-label="Next destination"><ArrowRight /></button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from "gsap";
+
+  const root = document.querySelector<HTMLElement>("#destinations")!;
+  const cards = [...root.querySelectorAll<HTMLImageElement>(".deck img")];
+  const scenery = root.querySelectorAll(".scenery img");
+  const titles = root.querySelectorAll<HTMLElement>(".titles span");
+  const stage = root.querySelector<HTMLAnchorElement>(".stage")!;
+  const cursor = root.querySelector<HTMLElement>(".explore-cursor")!;
+  const fills = root.querySelectorAll(".fill");
+  const choices = root.querySelectorAll("button[aria-pressed]");
+  const [previous, next] = root.querySelectorAll(".arrows button");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const wrap = gsap.utils.wrap(0, cards.length);
+  let active = 0;
+  let motion: gsap.core.Timeline | undefined;
+
+  // The line itself is the autoplay clock, so pausing preserves its position.
+  let inView = false;
+  let progress: gsap.core.Tween;
+
+  function syncPlayback() {
+    const stop = !inView || document.hidden || reduced.matches || stage.matches(":focus-visible");
+    progress.paused(stop);
+  }
+
+  function startProgress() {
+    progress?.kill();
+    gsap.set(fills, { scaleX: 0 });
+    progress = gsap.to(fills[active], {
+      scaleX: 1, duration: 6, ease: "none", paused: true,
+      onComplete: () => select(active + 1),
+    });
+    syncPlayback();
+  }
+
+  startProgress();
+  const visibility = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= 0.2;
+    syncPlayback();
+  }, { threshold: 0.2 });
+  visibility.observe(root);
+  document.addEventListener("visibilitychange", syncPlayback);
+  reduced.addEventListener("change", syncPlayback);
+  stage.addEventListener("focus", syncPlayback);
+  stage.addEventListener("blur", syncPlayback);
+
+  // Keep the destination link native. The cursor is purely decorative.
+  const moveX = gsap.quickTo(cursor, "x", { duration: 0.16, ease: "power3.out" });
+  const moveY = gsap.quickTo(cursor, "y", { duration: 0.16, ease: "power3.out" });
+  stage.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || reduced.matches) return;
+    const entering = !cursor.classList.contains("visible");
+    moveX(event.clientX, entering ? event.clientX : undefined);
+    moveY(event.clientY, entering ? event.clientY : undefined);
+    cursor.classList.add("visible");
+  });
+  stage.addEventListener("pointerleave", () => cursor.classList.remove("visible"));
+
+  // Fan out the two rear prints once, as the section comes into view.
+  if (!reduced.matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (motion || reduced.matches) return;
+      const entrance = gsap.timeline({ defaults: { ease: "power3.out", duration: 1.15 } });
+      motion = entrance;
+      motion.from(root.querySelector(".stage"), { y: 42, opacity: 0 });
+      cards.slice(1).forEach((card, i) => {
+        const side = i === 0 ? 1 : -1;
+        entrance.fromTo(card, { x: 0, rotation: 0 }, {
+          xPercent: side * 21, rotation: side * 10,
+        }, 0.12);
+      });
+    }, { threshold: 0.2 });
+    observer.observe(root);
+  }
+
+  function select(index: number) {
+    const target = wrap(index);
+    if (target === active) return;
+    motion?.progress(1);
+    const direction = target === wrap(active + 1) ? 1 : -1;
+    const outgoing = active;
+    active = target;
+
+    choices.forEach((choice, i) => {
+      choice.setAttribute("aria-pressed", String(i === active));
+    });
+    stage.href = titles[active].dataset.href!;
+    startProgress();
+    stage.setAttribute("aria-label", "Explore " + titles[active].textContent);
+
+    motion = gsap.timeline({ defaults: { ease: "power3.inOut" } });
+    motion
+      .set(scenery[active], { zIndex: 1 })
+      .fromTo(scenery[active], { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.1 }, 0)
+      .set(scenery[outgoing], { opacity: 0 }, 1.1)
+      .set(scenery[active], { zIndex: 0 }, 1.1)
+      .to(titles[outgoing], { yPercent: -105 * direction, opacity: 0, duration: 0.45 }, 0)
+      .fromTo(titles[active], { yPercent: 105 * direction, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.72 }, 0.22);
+
+    // Slide the front print aside before tucking it behind the new one.
+    cards.forEach((card, i) => {
+      const side = i === active ? 0 : i === wrap(active + 1) ? 1 : -1;
+      if (i === outgoing) {
+        motion.to(card, { x: 0, xPercent: -65 * direction, rotation: -19 * direction, duration: 0.45 }, 0);
+      }
+      motion.set(card, { zIndex: side ? 0 : 2 }, 0.43)
+        .to(card, {
+          x: 0, xPercent: side * 21, rotation: side * 10,
+          filter: side ? "brightness(0.65)" : "brightness(1)",
+          duration: i === outgoing ? 0.54 : 0.9,
+        }, i === outgoing ? 0.45 : 0);
+    });
+    if (reduced.matches) motion.progress(1);
+  }
+
+  choices.forEach((button, i) => button.addEventListener("click", () => select(i)));
+  previous.addEventListener("click", () => select(active - 1));
+  next.addEventListener("click", () => select(active + 1));
+  root.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    select(active + (event.key === "ArrowRight" ? 1 : -1));
+    if (document.activeElement?.matches(".choices button")) choices[active].focus();
+  });
+
+  let startX = 0;
+  let startY = 0;
+  root.addEventListener("touchstart", ({ touches }) => {
+    startX = touches[0].clientX;
+    startY = touches[0].clientY;
+  }, { passive: true });
+  root.addEventListener("touchend", ({ changedTouches: [end] }) => {
+    const dx = end.clientX - startX;
+    if (Math.abs(dx) > Math.max(45, Math.abs(end.clientY - startY))) select(active - Math.sign(dx));
+  });
+</script>
+
+<style>
+  #destinations {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: white;
+    height: clamp(620px, 92svh, 1020px);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: clamp(22px, 4svh, 50px) 5vw;
+    touch-action: pan-y pinch-zoom;
+  }
+  .scenery, .scenery img, .scenery::after, .deck img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .scenery {
+    z-index: -1;
+  }
+  .scenery::after {
+    content: "";
+    z-index: 2;
+    background: linear-gradient(#041c2a88, #05182466 45%, #031827dc);
+  }
+  .scenery img:not(:first-child), .titles span:not(:first-child) {
+    opacity: 0;
+  }
+  h2 {
+    text-align: center;
+    color: var(--paper);
+    font: 400 clamp(28px, 2.3vw, 40px)/1.2 var(--font-eyebrow);
+  }
+  .stage, .titles {
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .deck, .titles {
+    grid-area: 1 / 1;
+  }
+  .deck {
+    position: relative;
+    width: min(54vw, clamp(270px, 39svh, 450px));
+    aspect-ratio: 2 / 3;
+    isolation: isolate;
+  }
+  .deck img {
+    box-shadow: 0 12px 40px #00131b47;
+    filter: brightness(0.65);
+  }
+  .deck img:first-child {
+    z-index: 2;
+    filter: brightness(1);
+  }
+  .deck img:nth-child(2) { transform: translateX(21%) rotate(10deg); }
+  .deck img:last-child { transform: translateX(-21%) rotate(-10deg); }
+  .titles {
+    overflow: hidden;
+    width: 100%;
+    font: 300 min(10vw, 18svh, 190px)/1.2 var(--font-display);
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 20px #00142180;
+    padding-top: 0.18em;
+  }
+  .titles span { grid-area: 1 / 1; }
+  .explore-cursor {
+    position: fixed;
+    z-index: 3;
+    inset: 0 auto auto 0;
+    translate: -50% -50%;
+    pointer-events: none;
+    display: none;
+    opacity: 0;
+    transition: opacity .18s;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: var(--paper);
+    color: var(--ink);
+    width: clamp(90px, 7.5vw, 124px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-size: clamp(14px, 1.15vw, 18px);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .stage:has(+ .explore-cursor.visible) { cursor: none; }
+    .explore-cursor { display: flex; }
+    .explore-cursor.visible { opacity: 1; }
+  }
+  .controls, .choices, .arrows, button {
+    display: flex;
+    align-items: center;
+  }
+  .controls { gap: 4vw; padding-right: max(0px, 92px - 5vw); }
+  .choices { flex: 1; gap: 2vw; }
+  .choices button {
+    flex: 1;
+    position: relative;
+    gap: 1vw;
+    border-top: 1px solid #ffffff55;
+    font: 350 clamp(20px, 2vw, 32px)/1.2 var(--font-display);
+    padding-top: 18px;
+    opacity: .72;
+    transition: opacity .3s;
+  }
+  .choices span {
+    font: 400 13px var(--font-sans);
+    align-self: start;
+  }
+  .choices .fill {
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    background: var(--paper);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .choices button:is([aria-pressed="true"], :hover) { opacity: 1; }
+  .arrows { gap: 12px; }
+  .arrows button {
+    width: 52px;
+    aspect-ratio: 1;
+    border: 1px solid #ffffff90;
+    border-radius: 50%;
+    justify-content: center;
+    transition: background .3s, color .3s;
+  }
+  .arrows button:hover { background: var(--paper); color: var(--ink); }
+  .arrows svg { width: 20px; }
+  @media (max-width: 700px) {
+    .titles { font-size: 14vw; }
+    .controls { flex-direction: column; gap: 14px; padding-right: 0; }
+    .choices { width: 100%; padding-right: calc(76px - 5vw); }
+    .choices button { flex-direction: column; padding-top: 10px; font-size: clamp(16px, 4.7vw, 26px); }
+    .choices span { align-self: center; font-size: 11px; }
+    .arrows button { width: 44px; }
+    .deck { width: min(54vw, clamp(220px, 33svh, 340px)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .choices button, .arrows button { transition: none; }
+    .choices button[aria-pressed="true"] .fill { transform: scaleX(1) !important; }
+  }
+</style>
