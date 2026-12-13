@@ -60,7 +60,7 @@ const menus = [
     <div class="tools">
       <LanguageSelector />
       <a
-        class="plan"
+        class="trip-button"
         href={Astro.url.pathname === "/" ? "#inquiry" : "/contact#contact-form"}
       >
         Plan your trip <ArrowUpRight size={17} />
@@ -141,7 +141,6 @@ const menus = [
   .mast-row,
   nav,
   .tools,
-  .plan,
   summary {
     display: flex;
     align-items: center;
@@ -232,17 +231,6 @@ const menus = [
   .tools {
     gap: 18px;
   }
-  .plan {
-    background: var(--color-brand-primary);
-    color: white;
-    padding: 14px 22px;
-    gap: 16px;
-    border-radius: 99px;
-    transition: background 0.25s;
-  }
-  .plan:hover {
-    background: #0a4076;
-  }
   .hamburger,
   .hamburger svg:last-child,
   .expanded .hamburger svg:first-child {
@@ -300,11 +288,6 @@ const menus = [
     }
     .tools {
       gap: 8px;
-    }
-    .plan {
-      font-size: 13px;
-      padding: 12px 15px;
-      gap: 7px;
     }
   }
 </style>

@@ -59,6 +59,28 @@ h3, h4 {
   margin-top: 20px;
   line-height: 1.7;
 }
+.trip-button {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  background: var(--color-brand-primary);
+  color: white;
+  padding: 14px 22px;
+  gap: 16px;
+  border-radius: 99px;
+  transition: background 0.25s;
+}
+.trip-button:hover {
+  background: #0a4076;
+}
+@media (max-width: 1023px) {
+  .trip-button {
+    font-size: 13px;
+    padding: 12px 15px;
+    gap: 7px;
+  }
+}
 .underlink {
   display: inline-flex;
   gap: 20px;
