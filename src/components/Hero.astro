@@ -1,13 +1,6 @@
 ---
 import Navbar from "./Navbar.astro";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Play,
-  Pause,
-  Volume2,
-  VolumeX,
-} from "@lucide/astro";
+import { ArrowDown, ArrowUpRight } from "@lucide/astro";
 ---
 
 <Navbar />
@@ -27,7 +20,7 @@ import {
       <h1>
         Discover Asia,
         <br />
-        <em>Your Way.</em>
+        Your Way.
       </h1>
       <p>
         Personalized journeys across Sri&nbsp;Lanka, the Maldives and India.
@@ -40,73 +33,29 @@ import {
       <a href="#introduction">
         <ArrowDown size={17} /> Scroll to explore
       </a>
-      <div class="player">
-        <button type="button" aria-label="Play video" data-play>
-          <Play />
-          <Pause />
-        </button>
-        <div class="track" aria-hidden="true">
-          <span></span>
-        </div>
-        <button type="button" aria-label="Unmute video" data-sound>
-          <VolumeX />
-          <Volume2 />
-        </button>
-      </div>
     </div>
   </div>
 </section>
 <script>
   const video = document.querySelector<HTMLVideoElement>(".film video")!;
-  const play = document.querySelector<HTMLButtonElement>("[data-play]")!;
-  const sound = document.querySelector<HTMLButtonElement>("[data-sound]")!;
-  const progress = document.querySelector<HTMLElement>(".track span")!;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  let wantsPlay =
-    !motion.matches &&
-    !(navigator as Navigator & { connection?: { saveData?: boolean } })
-      .connection?.saveData;
-  const start = () =>
-    video.play().catch(() => {
-      if (video.paused) wantsPlay = false;
-    });
-  function update() {
-    play.setAttribute(
-      "aria-label",
-      video.paused ? "Play video" : "Pause video",
-    );
-    sound.setAttribute(
-      "aria-label",
-      video.muted ? "Unmute video" : "Mute video",
-    );
-    play.classList.toggle("active", !video.paused);
-    sound.classList.toggle("active", !video.muted);
-  }
-  for (const event of ["play", "pause", "volumechange"])
-    video.addEventListener(event, update);
-  video.addEventListener(
-    "timeupdate",
-    () =>
-      (progress.style.transform =
-        "scaleX(" + (video.currentTime / video.duration || 0) + ")"),
-  );
-  play.onclick = () => {
-    wantsPlay = video.paused;
-    if (wantsPlay) start();
-    else video.pause();
-  };
-  sound.onclick = () => {
-    video.muted = !video.muted;
-  };
-  motion.onchange = () => {
-    if (motion.matches) {
-      wantsPlay = false;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } })
+    .connection?.saveData;
+  let visible = false;
+
+  function syncPlayback() {
+    if (!visible || motion.matches || saveData) {
       video.pause();
+    } else {
+      // Keep the poster if the browser blocks autoplay.
+      video.play().catch(() => {});
     }
-  };
+  }
+
+  motion.addEventListener("change", syncPlayback);
   new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) video.pause();
-    else if (wantsPlay) start();
+    visible = entry.isIntersecting;
+    syncPlayback();
   }).observe(video);
 </script>
 <style>
@@ -155,14 +104,9 @@ import {
     }
   }
   h1 {
-    font-size: clamp(5rem, 8.7vw, 9.5rem);
-    letter-spacing: -0.052em;
-    line-height: 0.91;
+    font-size: clamp(3.5rem, 6vw, 6.25rem);
+    line-height: 1.06;
     color: white;
-    font-weight: 500;
-  }
-  em {
-    font-weight: 400;
   }
   p {
     font-size: clamp(17px, 1.35vw, 22px);
@@ -196,62 +140,25 @@ import {
     inset-inline: var(--gutter);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-  }
-  .film-foot a,
-  .player {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    justify-content: center;
   }
   .film-foot a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 12px;
     font-size: 13px;
-    letter-spacing: 0.02em;
-  }
-  .player button {
-    width: 44px;
-    height: 44px;
-    border: 1px solid #ffffff88;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-  }
-  .player button:hover {
-    background: #fff2;
-  }
-  .player svg {
-    width: 17px;
-    height: 17px;
-  }
-  button:not(.active) svg:last-child,
-  button.active svg:first-child {
-    display: none;
-  }
-  .track {
-    width: 100px;
-    height: 2px;
-    background: #ffffff50;
-  }
-  .track span {
-    display: block;
-    height: 100%;
-    background: white;
-    transform-origin: left;
-    transform: scaleX(0);
   }
   @media (max-width: 700px) {
     .film-content {
       min-height: max(590px, 100svh);
     }
     h1 {
-      font-size: 15.7vw;
+      font-size: min(11.5vw, 3.5rem);
     }
     p {
       max-width: 19em;
       margin: 22px 0 28px;
-    }
-    .track {
-      display: none;
     }
     .film-foot {
       bottom: 24px;

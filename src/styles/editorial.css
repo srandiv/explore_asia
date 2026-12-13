@@ -20,26 +20,24 @@ summary {
 p {
   line-height: 1.65;
 }
-h2,
-h3 {
-  letter-spacing: -0.035em;
+h1, h2, h3, h4 {
   text-wrap: balance;
+  font-weight: 360;
+  letter-spacing: -0.018em;
+  line-height: 1.16;
+}
+h1 {
+  font-weight: 330;
   line-height: 1.08;
 }
-h2 {
-  font-weight: 500;
-}
-h3 {
-  font-weight: 600;
-}
-h2 em {
+h3, h4 {
   font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
 }
-:is(.section-heading, .story, .spread, .partners, .vista, #inquiry) h2 {
-  font-size: clamp(40px, 4.55vw, 76px);
-  line-height: 1.02;
-  letter-spacing: -0.045em;
-  font-weight: 500;
+:is(.section-heading, .story, .spread, .partners, .vista, #inquiry, .india-packages-section) h2 {
+  font-size: clamp(2.125rem, 3.75vw, 3.875rem);
+  line-height: 1.13;
 }
 .spread h2 {
   margin-bottom: 30px;
@@ -47,11 +45,10 @@ h2 em {
 .kicker,
 .section-heading > p:first-child,
 .page-card-content [data-role="eyebrow"] {
-  font: 600 11px/1.5 var(--font-sans);
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+  font: 500 14px/1.45 var(--font-sans);
+  letter-spacing: normal;
   color: var(--color-brand-primary);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 .section-heading > p:last-child:not(:first-child) {
   font-size: 17px;
@@ -157,7 +154,7 @@ h2 em {
 }
 .promise-card h3,
 .about-value h3 {
-  font-size: 30px;
+  font-size: 26px;
 }
 .partners {
   background: var(--ink);
@@ -199,12 +196,11 @@ h2 em {
   visibility: hidden;
 }
 .package-showcase-content [data-role="duration"] {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 14px;
+  font-weight: 500;
 }
 .package-showcase-content h3 {
-  font-size: clamp(30px, 2.5vw, 42px);
+  font-size: clamp(26px, 2.15vw, 36px);
 }
 .package-showcase-footer {
   padding-top: 16px;
@@ -239,7 +235,7 @@ h2 em {
 }
 .page-card-content h2,
 .package-summary-heading h2 {
-  font-size: clamp(32px, 2.75vw, 44px);
+  font-size: clamp(28px, 2.35vw, 38px);
 }
 .page-card-content [data-role="eyebrow"] {
   margin-bottom: 8px;
@@ -249,10 +245,10 @@ h2 em {
 }
 .package-day-copy h3,
 .service-options h2 {
-  font-size: 32px;
+  font-size: 28px;
 }
 .package-list-block h3 {
-  font: 500 18px var(--font-sans);
+  font: 500 17px/1.4 var(--font-sans);
   letter-spacing: 0;
 }
 .package-detail-layout {
@@ -285,7 +281,8 @@ h2 em {
   overflow-wrap: anywhere;
 }
 footer .footer-column h2 {
-  font-family: var(--font-sans);
+  font: 500 14px/1.45 var(--font-sans);
+  letter-spacing: normal;
 }
 .social-speed-dial,
 .floating-actions {
@@ -319,9 +316,7 @@ body:has(.floating-actions.is-visible) .social-speed-dial {
   .package-detail-layout {
     gap: 48px;
   }
-  .footer-column h2 {
-    letter-spacing: 0.08em;
-  }
+
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -389,7 +384,7 @@ body:has(.floating-actions.is-visible) .social-speed-dial {
     aspect-ratio: 1.7;
   }
   .services-index .page-card:first-child h2 {
-    font-size: clamp(42px, 4vw, 66px);
+    font-size: clamp(36px, 3.5vw, 56px);
   }
   .packages-index {
     grid-template-columns: 1fr 1fr;

@@ -14,8 +14,8 @@
   "dependencies": {
     "@astrojs/netlify": "^7.0.10",
     "@astrojs/sitemap": "^3.7.2",
-    "@fontsource-variable/cormorant-garamond": "^5.3.1",
     "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@lucide/astro": "^1.16.0",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^6.3.3",
