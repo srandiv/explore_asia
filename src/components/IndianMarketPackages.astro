@@ -1,7 +1,16 @@
 ---
-import { ArrowUpRight } from "@lucide/astro";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@lucide/astro";
 import { getCollection } from "astro:content";
 import { getIndiaMarketPrice } from "../lib/packagePricing";
+
+const scenes: Record<string, string> = {
+  "purely-ceylon": "/images/destinations/bentota.webp",
+  "island-treasures": "/images/destinations/nuwara-eliya.webp",
+  "best-of-ceylon": "/images/destinations/matale.webp",
+  "pearl-island-journey": "/images/destinations/dambulla.webp",
+  "hidden-sri-lanka": "/images/destinations/jaffna.webp",
+  "adventure-and-explore": "/images/destinations/negombo.webp",
+};
 
 const packages = (await getCollection("packages")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -17,26 +26,31 @@ const offerPackages = packages
 ---
 
 {offerPackages.length > 0 && (
-  <section class="india-packages-section site-section">
+  <section class="india-packages-section site-section" aria-labelledby="india-title">
+    <div class="scenery" aria-hidden="true">
+      {offerPackages.map((pkg) => (
+        <img src={scenes[pkg.id] ?? pkg.data.image} alt="" loading="lazy" />
+      ))}
+    </div>
     <div class="section-container collection">
-      <div data-animate="fade-up">
-        <p class="kicker">India Traveller Special</p>
-        <h2>
-          Sri Lanka Tours for Indian Travellers
-        </h2>
-        <p>
-          Private Sri Lanka journeys selected for Indian guests, with easy
-          routes, local guidance, and warm island stays.
-        </p>
-        <img
-          src="/images/travel/professional-guides.webp"
-          alt="A train passing through Sri Lanka’s hill country"
-          loading="lazy"
-        />
+      <div class="intro">
+        <div data-animate="fade-up">
+          <p class="kicker">India Traveller Special</p>
+          <h2 id="india-title">Sri Lanka Tours for Indian Travellers</h2>
+          <p class="description">Private journeys with local guides, island stays and special rates for guests from India.</p>
+        </div>
+        {offerPackages.length > 1 && (
+          <div class="controls" hidden>
+            <button type="button" aria-label="Preview previous tour"><ArrowLeft size={20} /></button>
+            <button type="button" aria-label="Preview next tour"><ArrowRight size={20} /></button>
+            <span aria-live="polite">{offerPackages[0].data.title}</span>
+          </div>
+        )}
       </div>
-      <div data-animate="fade-up">
-        {offerPackages.map((pkg) => (
-          <a href={`/packages/${pkg.id}?market=india`}>
+      <div class="tours">
+        {offerPackages.map((pkg, index) => (
+          <a href={`/packages/${pkg.id}?market=india`} class:list={{ active: index === 0 }}>
+            <span class="number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <div>
               <h3>{pkg.data.title}</h3>
               <small>{pkg.data.duration}</small>
@@ -46,78 +60,230 @@ const offerPackages = packages
               <strong>{pkg.indiaPrice}</strong>
               <small>{pkg.data.price?.note ?? "per person"}</small>
             </div>
-            <ArrowUpRight size={19} />
+            <span class="arrow"><ArrowUpRight size={19} aria-hidden="true" /></span>
           </a>
         ))}
       </div>
     </div>
   </section>
 )}
+
+<script>
+  import { gsap } from "gsap";
+
+  document.querySelectorAll(".india-packages-section").forEach((section) => {
+    const photos = section.querySelectorAll("img");
+    const tours = section.querySelectorAll("a");
+    const controls = section.querySelector<HTMLElement>(".controls");
+    if (!controls) return;
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const caption = controls.querySelector("span")!;
+    let current = 0;
+
+    function preview(index: number) {
+      if (index === current) return;
+      tours[current].classList.remove("active");
+      tours[index].classList.add("active");
+      current = index;
+      caption.textContent = tours[index].querySelector("h3")!.textContent;
+
+      // Keep the first image underneath so rapid switches never expose a blank frame.
+      photos.forEach((photo, i) => {
+        if (i === 0) return;
+        gsap.to(photo, {
+          opacity: i === index ? 1 : 0,
+          duration: reduced.matches ? 0 : 0.65,
+          ease: "power2.inOut",
+          overwrite: "auto",
+        });
+      });
+      if (!reduced.matches) {
+        gsap.fromTo(photos[index], { scale: 1.055 }, {
+          scale: 1, duration: 1.45, ease: "power3.out", overwrite: "auto",
+        });
+        gsap.fromTo(caption, { y: 6, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.35, overwrite: true,
+        });
+      }
+    }
+
+    tours.forEach((tour, index) => {
+      tour.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "touch") preview(index);
+      });
+      tour.addEventListener("focus", () => preview(index));
+    });
+    const [previous, next] = controls.querySelectorAll("button");
+    previous.addEventListener("click", () => preview((current + tours.length - 1) % tours.length));
+    next.addEventListener("click", () => preview((current + 1) % tours.length));
+    controls.hidden = false;
+  });
+</script>
+
 <style>
-  .collection {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 7vw;
-    align-items: center;
+  .india-packages-section {
+    position: relative;
+    isolation: isolate;
+    --backdrop: color-mix(in srgb, var(--color-brand-primary) 15%, var(--color-brand-dark));
+    background: var(--backdrop);
+    color: white;
+    padding-block: clamp(64px, 6vw, 104px);
+    --shade: var(--color-brand-dark);
+    --accent: var(--color-brand-secondary);
+  }
+  .scenery, .scenery::after, img {
+    position: absolute;
+    inset: 0;
+  }
+  .scenery {
+    z-index: -1;
+    overflow: hidden;
+    width: 78%;
   }
   img {
-    margin-top: 28px;
-    aspect-ratio: 1.74;
     width: 100%;
+    height: 100%;
     object-fit: cover;
-    border-radius: 5px;
   }
-  h2 {
-    margin-bottom: 22px;
+  img + img {
+    opacity: 0;
+  }
+  .scenery::after {
+    content: "";
+    background:
+      linear-gradient(90deg, transparent 43%, color-mix(in srgb, var(--backdrop) 72%, transparent) 75%, var(--backdrop)),
+      linear-gradient(color-mix(in srgb, var(--shade) 70%, transparent), color-mix(in srgb, var(--shade) 54%, transparent) 42%, color-mix(in srgb, var(--shade) 8%, transparent) 65%, color-mix(in srgb, var(--shade) 85%, transparent) 96%);
+  }
+  .collection {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 7vw;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 9rem;
+    padding-block: 18px;
+  }
+  .intro .kicker {
+    color: white;
+  }
+  .intro h2 {
+    color: inherit;
+    max-width: 16ch;
+  }
+  .description {
+    margin-top: 18px;
+    color: white;
+    max-width: 39ch;
+    font-size: 17px;
+    text-shadow: 0 1px 5px color-mix(in srgb, var(--shade) 60%, transparent);
+  }
+  .controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  button, .arrow {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ffffff80;
+    flex: none;
+  }
+  button {
+    background: var(--color-brand-primary);
+  }
+  .controls span {
+    margin-left: 10px;
+    font-size: 17px;
   }
   a {
     display: flex;
     align-items: center;
-    border-top: 1px solid #10253640;
-    gap: 18px;
-    padding: 22px 0;
+    position: relative;
+    gap: clamp(12px, 1.5vw, 26px);
+    padding-block: clamp(18px, 1.55vw, 26px);
+    border-bottom: 1px solid #ffffff40;
   }
-  a:last-child {
-    border-bottom: 1px solid #10253640;
+  .tours {
+    border-top: 1px solid #ffffff40;
+  }
+  a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .active::after {
+    transform: scaleX(1);
   }
   h3 {
-    font-size: clamp(22px, 1.8vw, 30px);
-  }
-  a:hover h3,
-  strong {
-    color: var(--color-brand-primary);
+    font-size: clamp(22px, 1.85vw, 31px);
   }
   .prices {
     margin-left: auto;
     text-align: right;
     white-space: nowrap;
   }
-  small,
-  del {
+  small, del, .number {
     font-size: 13px;
-    color: #485965;
+    color: var(--paper);
   }
   small {
     display: block;
-    margin-top: 5px;
+    margin-top: 4px;
   }
-  svg {
-    flex: none;
+  strong {
+    font-weight: 700;
+    font-size: 19px;
+    margin-left: 5px;
+    color: white;
   }
-  @media (max-width: 980px) {
-    .collection {
-      grid-template-columns: 1fr;
+  .arrow {
+    width: 36px;
+    height: 36px;
+    border-color: #ffffff40;
+  }
+  button:is(:hover, :focus-visible), .active .arrow {
+    background: var(--accent);
+    border-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button, .arrow {
+      transition: background-color .3s, color .3s, border-color .3s;
+    }
+    a::after {
+      transition: transform .55s ease;
     }
   }
-  @media (max-width: 620px) {
-    a {
-      gap: 8px;
+  @media (max-width: 1100px) {
+    del { display: block; }
+  }
+  @media (max-width: 900px) {
+    .collection { grid-template-columns: 1fr; gap: 0; }
+    .intro { padding: 0 0 32px; }
+    .scenery { width: 100%; height: 31rem; }
+    .scenery::after {
+      background: linear-gradient(color-mix(in srgb, var(--shade) 74%, transparent), color-mix(in srgb, var(--shade) 58%, transparent) 41%, color-mix(in srgb, var(--shade) 7%, transparent) 62%, var(--backdrop) 98%);
     }
-    del {
-      display: block;
-    }
-    h3 {
-      font-size: 21px;
-    }
+    .tours { background: var(--backdrop); }
+    a { padding-right: max(0px, 80px - var(--gutter)); }
+  }
+  @media (max-width: 540px) {
+    .number { display: none; }
+    a { gap: 9px; }
+    h3 { font-size: 20px; }
+    strong, .controls span { font-size: 16px; }
+    .arrow { display: none; }
+    .active h3 { font-weight: 600; }
+    .description { font-size: 16px; }
   }
 </style>
