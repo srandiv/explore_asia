@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "@lucide/astro";
+import { ArrowRight, ArrowUpRight } from "@lucide/astro";
 import { getCollection } from "astro:content";
 
 const packages = (await getCollection("packages")).sort((a, b) => a.data.order - b.data.order);
@@ -17,34 +17,20 @@ const packages = (await getCollection("packages")).sort((a, b) => a.data.order -
       </p>
     </div>
 
-    <div class="package-showcase-carousel" data-animate="fade-up" data-animate-delay="0.12">
-      <button type="button" class="package-showcase-control standard-packages-prev" aria-label="Previous tour package">
-        <ChevronLeft aria-hidden="true" />
-      </button>
-
-      <div class="swiper package-showcase-swiper standard-packages-swiper">
-        <div class="swiper-wrapper">
-          {
-            packages.map((pkg) => (
-              <div class="swiper-slide">
-                <a href={`/packages/${pkg.id}`} class="package-showcase-card">
-                  <img src={pkg.data.image} alt={pkg.data.imageAlt} loading="lazy" />
-                  <div>
-                    <p>{pkg.data.duration}</p>
-                    <h3>{pkg.data.title}</h3>
-                    {pkg.data.price && <p><strong>{pkg.data.price.amount}</strong> {pkg.data.price.note}</p>}
-                  </div>
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-
-      <button type="button" class="package-showcase-control standard-packages-next" aria-label="Next tour package">
-        <ChevronRight aria-hidden="true" />
-      </button>
+    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3" data-animate="fade-up" data-animate-delay="0.12">
+      {
+        packages.map((pkg) => (
+          <a href={`/packages/${pkg.id}`} class="package-showcase-card">
+            <img src={pkg.data.image} alt={pkg.data.imageAlt} loading="lazy" />
+            <div>
+              <p>{pkg.data.duration}</p>
+              <h3>{pkg.data.title}</h3>
+              {pkg.data.price && <p><strong>{pkg.data.price.amount}</strong> {pkg.data.price.note}</p>}
+            </div>
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        ))
+      }
     </div>
 
     <div class="mt-8 text-center" data-animate="fade-up" data-animate-delay="0.24">
@@ -59,43 +45,6 @@ const packages = (await getCollection("packages")).sort((a, b) => a.data.order -
   </div>
 </section>
 
-<script>
-  import Swiper from "swiper";
-  import { Navigation } from "swiper/modules";
-
-  const packagesSection = document.querySelector(".packages-section");
-  const packagesSwiper = packagesSection?.querySelector(".standard-packages-swiper");
-  const packagesNext = packagesSection?.querySelector(".standard-packages-next");
-  const packagesPrev = packagesSection?.querySelector(".standard-packages-prev");
-
-  if (packagesSwiper && packagesNext && packagesPrev) {
-    new Swiper(packagesSwiper, {
-      modules: [Navigation],
-      rewind: true,
-      speed: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650,
-      spaceBetween: 20,
-      navigation: {
-        nextEl: packagesNext,
-        prevEl: packagesPrev,
-      },
-      breakpoints: {
-        0: {
-          slidesPerView: 1.05,
-        },
-        640: {
-          slidesPerView: 1.35,
-        },
-        768: {
-          slidesPerView: 2,
-        },
-        1180: {
-          slidesPerView: 3,
-        },
-      },
-    });
-  }
-</script>
-
 <style>
   .package-showcase-card {
     position: relative;
@@ -104,6 +53,7 @@ const packages = (await getCollection("packages")).sort((a, b) => a.data.order -
     justify-content: space-between;
     align-items: end;
     gap: 8px;
+    width: 100%;
     aspect-ratio: 0.8;
     min-height: 345px;
     overflow: hidden;

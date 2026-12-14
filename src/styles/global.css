@@ -392,38 +392,6 @@
     background:var(--sand);color:var(--ink);
   }
 
-  .package-showcase-carousel {
-    @apply relative mt-10 bg-transparent;
-  }
-
-  .package-showcase-swiper {
-    @apply overflow-visible bg-transparent;
-  }
-
-  .package-showcase-swiper .swiper-wrapper {
-    @apply items-stretch;
-  }
-
-  .package-showcase-swiper .swiper-slide {
-    @apply h-auto bg-transparent;
-  }
-
-  .package-showcase-control {
-    @apply absolute top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-brand-primary/95 text-white shadow-[0_16px_34px_rgba(15,23,42,0.22)] backdrop-blur-md ring-1 ring-slate-950/5 transition hover:-translate-y-[52%] hover:bg-brand-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary sm:h-14 sm:w-14;
-  }
-
-  .package-showcase-control svg {
-    @apply h-5 w-5;
-  }
-
-  .standard-packages-prev {
-    @apply left-2 sm:left-0 sm:-translate-x-1/2;
-  }
-
-  .standard-packages-next {
-    @apply right-2 sm:right-0 sm:translate-x-1/2;
-  }
-
   .package-detail-layout {
     @apply grid items-start gap-8 lg:grid-cols-[minmax(18rem,25rem)_1fr];
   }

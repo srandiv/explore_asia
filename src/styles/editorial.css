@@ -203,24 +203,6 @@ h3, h4 {
 .content-panel {
   background: var(--paper);
 }
-.package-showcase-swiper {
-  overflow: hidden;
-}
-.package-showcase-control {
-  background: white;
-  color: var(--ink);
-  border: 1px solid #1025361f;
-  width: 48px;
-  height: 48px;
-  box-shadow: 0 3px 15px #10253617;
-}
-.package-showcase-control:hover {
-  background: var(--ink);
-  color: white;
-}
-.package-showcase-control:disabled {
-  visibility: hidden;
-}
 .page-header-overlay {
   background:
     linear-gradient(180deg, #06172580, transparent 40%, #03152699),
@@ -323,11 +305,6 @@ body:has(.floating-actions.is-visible) .social-speed-dial {
   .section-heading > p:last-child:not(:first-child),
   p {
     font-size: 16px;
-  }
-  .package-showcase-control {
-    width: 40px;
-    height: 40px;
-    top: 28%;
   }
   .package-detail-layout {
     gap: 48px;
