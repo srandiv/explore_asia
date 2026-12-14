@@ -1,167 +1,271 @@
 ---
-import { Image } from "astro:assets";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "@lucide/astro";
+import { ArrowRight, X, Flower2, Landmark, Mountain, PawPrint, Umbrella, Utensils } from "@lucide/astro";
 import island from "../assets/sri-lanka.svg";
-import ella from "../assets/images/ hero/nine-arch-2.webp";
-import galle from "../assets/images/ hero/chathura-indika-laj-xlhp6rs-unsplash.webp";
-import jaffna from "../assets/images/jaffna-fort.jpg";
+import districts from "../data/districts.json";
+import { districtPhotos } from "../data/mapPlaces";
 
-const places = [
+function pin(name: string, district: keyof typeof districts, lat: number, lon: number, highlight: string, label: "above" | "below" | "right" = "above") {
+  // The island SVG is centred at 80.815° E, 7.88° N with 120 units per degree.
+  const x = 240 + (lon - 80.815) * 120;
+  const y = 260 + (7.88 - lat) * 120;
+  return { name, district, highlight, label, x, y };
+}
+
+const categories = [
   {
-    name: "Ella", lat: 6.87, lon: 81.05, region: "Hill Country",
-    photo: ella, alt: "A train crossing Nine Arch Bridge",
-    text: "Follow the trail through tea bushes to Nine Arch Bridge. From Little Adam’s Peak, look across the gap between the hills to Ella Rock.",
-    tour: "pearl-island-journey",
+    name: "Heritage", icon: Landmark,
+    places: [
+      pin("Jaffna", "Jaffna", 9.66, 80.01, "Nallur Kandaswamy Temple", "below"),
+      pin("Anuradhapura", "Anuradhapura", 8.35, 80.4, "Ancient stupas"),
+      pin("Sigiriya", "Matale", 7.96, 80.76, "Lion Rock fortress", "right"),
+      pin("Kandy", "Kandy", 7.29, 80.64, "Temple of the Tooth", "below"),
+      pin("Galle", "Galle", 6.03, 80.22, "Galle Fort ramparts"),
+    ],
   },
   {
-    name: "Yala", lat: 6.38, lon: 81.52, region: "Southeast Coast",
-    photo: "/images/travel/island-treasures.webp", alt: "A leopard drinking at a waterhole",
-    text: "Join a morning safari through Yala National Park. Watch for elephants at the waterholes and scan the granite outcrops for a resting leopard.",
-    tour: "best-of-ceylon",
+    name: "Wellness", icon: Flower2,
+    places: [
+      pin("Habarana", "Anuradhapura", 8.04, 80.75, "Lakeside spa retreats"),
+      pin("Kandy", "Kandy", 7.29, 80.64, "Meditation retreats", "below"),
+      pin("Wadduwa", "Kalutara", 6.67, 79.93, "Ayurveda by the sea"),
+      pin("Tangalle", "Hambantota", 6.02, 80.79, "Beachfront yoga"),
+    ],
   },
   {
-    name: "Galle", lat: 6.03, lon: 80.22, left: true, region: "South Coast",
-    photo: galle, alt: "A street in Galle at dusk",
-    text: "Wander the narrow lanes of Galle Fort past courtyard cafés and old merchant houses. Walk from the lighthouse along the ramparts as the sun sets.",
-    tour: "island-treasures",
+    name: "Wildlife", icon: PawPrint,
+    places: [
+      pin("Wilpattu", "Anuradhapura", 8.45, 80.03, "Forest safaris"),
+      pin("Minneriya", "Polonnaruwa", 8.03, 80.89, "Elephant watching"),
+      pin("Gal Oya", "Monaragala", 7.21, 81.38, "Boat safaris"),
+      pin("Yala", "Hambantota", 6.38, 81.52, "Leopard spotting"),
+      pin("Mirissa", "Matara", 5.95, 80.46, "Whale watching"),
+    ],
   },
   {
-    name: "Colombo", lat: 6.93, lon: 79.85, left: true, region: "West Coast",
-    photo: "/images/travel/purely-ceylon.webp", alt: "Colombo’s Lotus Tower lit up at night",
-    text: "Browse the spice stalls in Pettah, then head to Galle Face Green. Try a crisp prawn vade from a cart as the city lights come on.",
-    tour: "purely-ceylon",
+    name: "Beaches", icon: Umbrella,
+    places: [
+      pin("Nilaveli", "Trincomalee", 8.69, 81.19, "Pigeon Island snorkelling"),
+      pin("Kalpitiya", "Puttalam", 8.23, 79.76, "Lagoon kitesurfing"),
+      pin("Arugam Bay", "Ampara", 6.84, 81.83, "Point breaks"),
+      pin("Bentota", "Galle", 6.42, 80, "Golden sands"),
+      pin("Tangalle", "Hambantota", 6.02, 80.79, "Palm-lined coves"),
+    ],
   },
   {
-    name: "Jaffna", lat: 9.66, lon: 80.01, region: "Northern Peninsula",
-    photo: jaffna, alt: "The entrance to Jaffna Fort",
-    text: "Start at the fort overlooking Jaffna Lagoon. Stop for a bowl of spicy crab curry before visiting the golden towers of Nallur Kandaswamy Temple.",
-    tour: "hidden-sri-lanka",
+    name: "Adventure", icon: Mountain,
+    places: [
+      pin("Dambulla", "Matale", 7.87, 80.65, "Hot air ballooning"),
+      pin("Kitulgala", "Kegalle", 6.99, 80.42, "White-water rafting", "below"),
+      pin("Ella", "Badulla", 6.87, 81.05, "Little Adam’s Peak hike", "below"),
+      pin("Arugam Bay", "Ampara", 6.84, 81.83, "Surfing", "below"),
+    ],
   },
   {
-    name: "Trincomalee", lat: 8.58, lon: 81.23, region: "East Coast",
-    photo: "/images/travel/pearl-island-journey.webp", alt: "Waves breaking on a sandy beach",
-    text: "Look out over the bay from Koneswaram Temple on Swami Rock. Spend the afternoon on the long stretch of pale sand at nearby Nilaveli.",
-    tour: "hidden-sri-lanka",
+    name: "Cuisine", icon: Utensils,
+    places: [
+      pin("Jaffna", "Jaffna", 9.66, 80.01, "Jaffna crab curry", "below"),
+      pin("Trincomalee", "Trincomalee", 8.58, 81.23, "Fresh seafood"),
+      pin("Matale", "Matale", 7.47, 80.62, "Spice gardens"),
+      pin("Colombo", "Colombo", 6.93, 79.85, "Galle Face street food"),
+      pin("Galle", "Galle", 6.03, 80.22, "Southern fish curry"),
+    ],
   },
-  {
-    name: "Sigiriya", lat: 7.96, lon: 80.76, left: true, region: "Cultural Triangle",
-    photo: "/images/travel/sightseeing.webp", alt: "Sigiriya Rock rising above the trees",
-    text: "Cross the water gardens at the foot of Lion Rock and climb between the stone lion’s paws. The palace ruins at the summit overlook miles of forest.",
-    tour: "best-of-ceylon",
-  },
-  {
-    name: "Kandy", lat: 7.29, lon: 80.64, left: true, region: "Central Highlands",
-    photo: "/images/travel/best-of-ceylon.webp", alt: "Temple of the Sacred Tooth Relic in Kandy",
-    text: "Walk the shaded path around Kandy Lake to the Temple of the Sacred Tooth Relic. At evening puja, the sound of drums carries across the courtyard.",
-    tour: "purely-ceylon",
-  },
-].map(place => ({
-  ...place,
-  x: 240 + (place.lon - 80.815) * 120,
-  y: 260 + (7.88 - place.lat) * 120,
-}));
-const number = (n: number) => String(n).padStart(2, "0");
+];
 ---
 
 <section class="atlas" aria-labelledby="atlas-title">
   <div class="section-container layout">
-    <header>
+    <div>
       <h2 id="atlas-title">Explore Sri Lanka</h2>
-      <p>Choose a destination on the map to discover more.</p>
-    </header>
-    <div class="map" role="group" aria-label="Sri Lanka destinations">
-      <img src={island.src} width="480" height="520" alt="" />
-      <svg viewBox="0 0 480 520" aria-hidden="true">
-        <g transform="translate(377 80)" stroke="currentColor" fill="none">
-          <circle r="22" stroke-width=".6"/>
-          <path d="M0 -32 5 -5 28 0 5 5 0 32 -5 5 -28 0 -5 -5Z"/>
-          <path fill="currentColor" d="M0 0V-32L5 -5 0 0H28L5 5 0 0V32L-5 5 0 0H-28L-5 -5Z"/>
-          <text y="-39" text-anchor="middle">N</text>
-        </g>
-        <text transform="translate(44 253) rotate(-70)" letter-spacing="3">Indian Ocean</text>
-        <polyline points={places.map(p => p.x+','+p.y).join(' ')} fill="none" stroke="#366e65" stroke-dasharray="4 5" stroke-width="1.4"/>
-        <circle class="locator" cx={places[0].x} cy={places[0].y} r="15" fill="none" stroke="#105598" stroke-width="1.5" />
-      </svg>
-      {places.map((place, i) => (
-        <button class:list={["pin", {left: place.left}]} aria-pressed={i === 0 ? "true" : "false"}
-          data-x={place.x} data-y={place.y} style={`left:${place.x/4.8}%;top:${place.y/5.2}%`}>
-          <span class="dot"></span><span class="label">{place.name}</span>
-        </button>
-      ))}
-    </div>
-    <div class="detail">
-      <div class="slides" aria-live="polite" aria-atomic="true">
-        {places.map((place, i) => (
-          <article hidden={i !== 0}>
-            <div class="photo">
-              <Image src={place.photo} width={1200} height={680} alt={place.alt} />
-              {place.photo === jaffna && <small>
-                <a href="https://commons.wikimedia.org/wiki/File:Jaffna_fort_entrance.jpg">Michael Kan</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · cropped
-              </small>}
-            </div>
-            <div class="copy">
-              <p class="region">{place.region}</p>
-              <h3>{place.name}</h3>
-              <p>{place.text}</p>
-              <a class="underlink" href={`/packages/${place.tour}`}>View tour with {place.name} <ArrowUpRight aria-hidden="true" /></a>
-            </div>
-          </article>
+      <p>Choose an interest, then select a pin to see a photo.</p>
+      <div class="categories" role="group" aria-label="Filter destinations by interest">
+        {categories.map(({ name, icon: Icon, places }, i) => (
+          <button class="category" aria-pressed={i === 0 ? "true" : "false"} aria-controls="island-pins">
+            <Icon size={25} stroke-width={1.5} aria-hidden="true" />
+            {name}
+            <span class="count">{places.length} places</span>
+            <ArrowRight size={20} aria-hidden="true" />
+          </button>
         ))}
       </div>
-      <div class="controls">
-        <span><b>01</b> / {number(places.length)}</span>
-        <button aria-label="Previous destination"><ArrowLeft /></button>
-        <button aria-label="Next destination"><ArrowRight /></button>
+      <span class="sr-only" role="status"></span>
+    </div>
+    <div>
+      <div class="map" id="island-pins">
+        <img src={island.src} width="480" height="520" alt="" />
+        <svg viewBox="0 0 480 520" aria-hidden="true">
+          <g class="land">
+            {Object.entries(districts).map(([name, path]) => (
+              <path d={path} data-district={name} />
+            ))}
+          </g>
+          <g transform="translate(377 80)" stroke="currentColor" fill="none">
+            <circle r="22" stroke-width=".6"/>
+            <path d="M0 -32 5 -5 28 0 5 5 0 32 -5 5 -28 0 -5 -5Z"/>
+            <path fill="currentColor" d="M0 0V-32L5 -5 0 0H28L5 5 0 0V32L-5 5 0 0H-28L-5 -5Z"/>
+            <text y="-39" text-anchor="middle">N</text>
+          </g>
+        </svg>
+        {categories.map(({ name, places }, i) => (
+          <div class="pins" role="group" aria-label={name} hidden={i !== 0}>
+            {places.map(place => (
+              <button class:list={["pin", place.label]}
+                style={`left:${place.x / 4.8}%;top:${place.y / 5.2}%`}
+                data-place={place.name} data-district={place.district} data-highlight={place.highlight}
+                aria-label={`${place.name}, ${place.district} District, ${place.highlight}`} aria-haspopup="dialog">
+                <span class="marker"></span>
+                <span class="tip" aria-hidden="true">
+                  <strong>{place.name === place.district ? place.name : `${place.name} · ${place.district} District`}</strong>
+                  {place.highlight}
+                </span>
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div class="map-footer">
+        <label class="sr-only focus-within:not-sr-only">
+          <select aria-label="View district photo">
+            <option value="">Browse all districts</option>
+            {Object.keys(districtPhotos).sort().map(name => <option value={name}>{name}</option>)}
+          </select>
+        </label>
+        <small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via <a href="https://www.geoboundaries.org/">geoBoundaries</a></small>
       </div>
     </div>
   </div>
+  <dialog aria-labelledby="place-title">
+    <form method="dialog"><button aria-label="Close photo"><X size={22} /></button></form>
+    <div class="photo"><img alt="" /></div>
+    <div class="caption">
+      <span class="region"></span>
+      <h3 id="place-title"></h3>
+      <p></p>
+      <small class="credit"><a></a> · <a></a> · Converted to WebP</small>
+    </div>
+  </dialog>
 </section>
 
 <script>
   import { gsap } from "gsap";
+  import { districtPhotos, photos } from "../data/mapPlaces";
 
-  document.querySelectorAll<HTMLElement>(".atlas").forEach((section) => {
-    const pins = Array.from(section.querySelectorAll<HTMLButtonElement>(".pin"));
-    const slides = section.querySelectorAll("article");
-    const [prev, next] = section.querySelectorAll<HTMLButtonElement>(".controls button");
-    const count = section.querySelector("b")!;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let current = 0;
+  const atlas = document.querySelector<HTMLElement>(".atlas")!;
+  const filters = atlas.querySelectorAll<HTMLButtonElement>(".category");
+  const groups = atlas.querySelectorAll<HTMLElement>(".pins");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+  const dialog = atlas.querySelector("dialog")!;
+  const photo = dialog.querySelector("img")!;
+  const regions = atlas.querySelectorAll<SVGPathElement>(".land path");
 
-    function select(index: number) {
-      index = (index + pins.length) % pins.length;
-      if (index === current) return;
-      pins[current].setAttribute("aria-pressed", "false");
-      slides[current].hidden = true;
-      current = index;
-      pins[index].setAttribute("aria-pressed", "true");
-      count.textContent = String(index + 1).padStart(2, "0");
-      const slide = slides[index];
-      slide.hidden = false;
-      gsap.to(section.querySelector(".locator"), {
-        attr: { cx: pins[index].dataset.x, cy: pins[index].dataset.y },
-        duration: reduced.matches ? 0 : .55, ease: "power3.inOut", overwrite: true,
-      });
-      if (reduced.matches) return;
-      const settings = { duration: .55, ease: "power3.out", overwrite: true };
-      gsap.fromTo(pins[index].querySelector(".dot"), {scale: .5}, {...settings, scale: 1, ease: "back.out(2)"});
-      gsap.fromTo(slide.querySelector("img"), {scale: 1.1, opacity: .45}, {...settings, scale: 1, opacity: 1, duration: .8});
-      gsap.fromTo(slide.querySelector(".copy"), {y: 12, opacity: 0}, {...settings, y: 0, opacity: 1});
+  function highlight(name = "") {
+    regions.forEach(region => region.classList.toggle("active", region.dataset.district === name));
+  }
+
+  function openPhoto(district: string, pin?: HTMLButtonElement) {
+    const fallback = districtPhotos[district as keyof typeof districtPhotos];
+    const name = pin?.dataset.place || fallback;
+    const image = photos[name];
+    reveal(null);
+    photo.src = image.src;
+    photo.alt = name + ", Sri Lanka";
+    dialog.querySelector(".region")!.textContent = district + " District";
+    dialog.querySelector("h3")!.textContent = name;
+    dialog.querySelector("p")!.textContent = pin?.dataset.highlight || "";
+    const credit = dialog.querySelector<HTMLElement>(".credit")!;
+    credit.hidden = !image.author;
+    if (image.author) {
+      const [source, license] = credit.querySelectorAll("a");
+      source.textContent = image.author;
+      source.href = image.source;
+      license.textContent = image.license;
+      license.href = image.link;
     }
+    dialog.showModal();
+    if (!reduced.matches) gsap.fromTo(dialog, { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: .3, overwrite: true });
+  }
 
-    pins.forEach((pin, i) => pin.addEventListener("click", () => select(i)));
-    prev.addEventListener("click", () => select(current - 1));
-    next.addEventListener("click", () => select(current + 1));
+  function openDistrict(name: string) {
+    const pin = groups[current].querySelector<HTMLButtonElement>(`[data-district="${name}"]`);
+    openPhoto(name, pin ?? undefined);
+  }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      if (!reduced.matches) {
-        gsap.from(pins, {opacity: 0, duration: .45, stagger: .065, ease: "power2.out"});
-      }
-    }, {threshold: .25});
-    observer.observe(section.querySelector(".map")!);
+  regions.forEach(region => {
+    region.addEventListener("click", () => openDistrict(region.dataset.district!));
   });
+
+  const picker = atlas.querySelector("select")!;
+  picker.addEventListener("change", () => {
+    if (picker.value) openDistrict(picker.value);
+    picker.value = "";
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  let active: HTMLButtonElement | null = null;
+
+  function reveal(pin: HTMLButtonElement | null) {
+    active?.classList.remove("active");
+    highlight(pin?.dataset.district);
+    active = pin;
+    if (!pin) return;
+    pin.classList.add("active");
+    const tip = pin.querySelector<HTMLElement>(".tip")!;
+    tip.style.marginLeft = "0";
+    const { left, right } = tip.getBoundingClientRect();
+    const shift = Math.max(0, 12 - left) - Math.max(0, right + 12 - document.documentElement.clientWidth);
+    tip.style.marginLeft = `${shift}px`;
+  }
+
+  function animatePins() {
+    if (reduced.matches) return;
+    gsap.fromTo(groups[current].querySelectorAll(".marker"),
+      { opacity: 0, y: -16, scale: .65 },
+      { opacity: 1, y: 0, scale: 1, duration: .45, stagger: .06, ease: "back.out(1.6)", overwrite: true });
+  }
+
+  filters.forEach((filter, index) => {
+    filter.addEventListener("click", () => {
+      reveal(null);
+      if (index === current) return;
+      filters[current].setAttribute("aria-pressed", "false");
+      groups[current].hidden = true;
+      current = index;
+      filter.setAttribute("aria-pressed", "true");
+      const group = groups[current];
+      group.hidden = false;
+      atlas.querySelector('[role="status"]')!.textContent =
+        `${group.getAttribute("aria-label")}, ${group.childElementCount} locations on the map`;
+      animatePins();
+    });
+  });
+
+  atlas.querySelectorAll<HTMLButtonElement>(".pin").forEach(pin => {
+    pin.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") reveal(pin);
+    });
+    pin.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse" && active === pin) reveal(null);
+    });
+    pin.addEventListener("focus", () => reveal(pin));
+    pin.addEventListener("blur", () => { if (active === pin) reveal(null); });
+    pin.addEventListener("click", () => openPhoto(pin.dataset.district!, pin));
+  });
+  window.addEventListener("resize", () => { if (active) reveal(active); });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") reveal(null);
+  });
+  document.addEventListener("pointerdown", event => {
+    if (active && !active.contains(event.target as Node)) reveal(null);
+  });
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    animatePins();
+  }, { threshold: .25 });
+  observer.observe(groups[0].parentElement!);
 </script>
 
 <style>
@@ -176,12 +280,24 @@ const number = (n: number) => String(n).padStart(2, "0");
     gap: 28px 4%;
     max-width: 1560px;
   }
-  header { align-self: end; }
   h2 { font-size: clamp(36px, 3.7vw, 62px); }
-  header p { font-size: 16px; margin-top: 6px; }
+  p { font-size: 17px; margin-top: 8px; }
+  .categories { margin-top: clamp(24px, 3vw, 48px); border-top: 1px solid #10253626; }
+  .category {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.4vw, 24px);
+    padding: clamp(14px, 1.4vw, 22px) 16px;
+    border-bottom: 1px solid #10253626;
+    font: 400 clamp(24px, 2.1vw, 34px)/1.2 var(--font-display);
+  }
+  .category svg { flex: none; }
+  .count { margin-left: auto; font: 400 14px var(--font-sans); }
+  .category:hover { background: #1055980d; }
+  .category[aria-pressed=true] { background: var(--color-brand-primary); color: white; }
   .map {
     position: relative;
-    grid-area: 1 / 2 / 3 / 3;
     width: min(100%, 730px);
     margin-inline: auto;
     aspect-ratio: 480/520;
@@ -192,79 +308,89 @@ const number = (n: number) => String(n).padStart(2, "0");
   text { font: 16px var(--font-display); fill: currentColor; stroke: none; }
   .pin {
     position: absolute;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0 6px;
-    height: clamp(34px, 11cqw, 46px);
-    translate: -14px -50%;
-    color: #123c44;
-    font-size: clamp(13px, 3.5cqw, 18px);
-    font-weight: 500;
-    border-radius: 20px;
-  }
-  .pin.left { flex-direction: row-reverse; translate: calc(-100% + 14px) -50%; }
-  .dot {
-    width: 16px;
-    height: 16px;
+    translate: -50% -80%;
+    width: clamp(34px, 10cqw, 48px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
     border-radius: 50%;
-    background: #164955;
-    border: 3px solid white;
-    box-shadow: 0 1px 5px #11393655;
   }
-  .label { text-shadow: 0 0 5px white, 0 0 10px white; }
-  .pin:hover .label { text-decoration: underline; text-underline-offset: 4px; }
-  .pin[aria-pressed=true] .dot {
+  .land path { fill: transparent; cursor: pointer; }
+  .land path:hover, .land .active { fill: #275f501a; }
+  .marker {
+    width: 67%;
+    aspect-ratio: 1;
     background: var(--color-brand-primary);
-    box-shadow: 0 0 0 6px #10559840, 0 0 0 12px #10559816;
+    border: 2px solid white;
+    border-radius: 50% 50% 50% 0;
+    rotate: -45deg;
+    box-shadow: -3px 3px 8px #14354044;
+    display: grid;
+    place-items: center;
   }
-  .pin[aria-pressed=true] .label {
-    background: var(--color-brand-primary);
+  .marker::before {
+    content: "";
+    width: 40%;
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 50%;
+  }
+  .tip {
+    visibility: hidden;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    translate: -50% 0;
+    width: max-content;
+    max-width: min(300px, 85vw);
+    background: var(--ink);
     color: white;
-    text-shadow: none;
-    padding: .22em .7em;
-    border-radius: 30px;
+    font-size: 14px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px #10253620;
+    pointer-events: none;
   }
-  .detail { align-self: start; position: relative; --height: clamp(165px, 17vw, 250px); }
-  .photo { height: var(--height); overflow: hidden; position: relative; background: #c9dbd5; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
-  small { position: absolute; bottom: 0; right: 0; color: white; background: #0009; padding: 4px 8px; }
-  small a { text-decoration: underline; }
-  .copy { padding-top: 30px; }
-  .region { text-transform: uppercase; font-size: 12px; letter-spacing: .16em; color: var(--color-brand-primary); font-weight: 600; }
-  h3 { font-size: clamp(42px, 4vw, 66px); margin: 10px 0 6px; line-height: 1.1; }
-  h3 + p { max-width: 56ch; min-height: 3lh; }
-  .controls { position: absolute; top: calc(var(--height) + 24px); right: 0; display: flex; align-items: center; gap: 8px; }
-  .controls span { font-size: 14px; color: #516776; margin-right: 8px; font-variant-numeric: tabular-nums; }
-  b { color: var(--ink); }
-  .controls button { display: grid; place-items: center; border: 1px solid #10253655; border-radius: 50%; width: 44px; height: 44px; }
-  .controls svg { width: 20px; }
-  .controls button:hover { background: var(--color-brand-primary); color: white; }
+  .tip strong { display: block; font-size: 18px; }
+  .below .tip { bottom: auto; top: 100%; }
+  .right .tip { bottom: auto; top: 50%; left: 100%; translate: 0 -50%; }
+  .pin.active { z-index: 1; }
+  .pin.active .marker { background: var(--ink); }
+  .pin.active .tip { visibility: visible; }
+  .map-footer { text-align: center; color: #526b6c; }
+  .map-footer small { font-size: 11px; }
+  dialog button { display: flex; align-items: center; justify-content: center; }
+  small { font-size: 12px; }
+  small a { text-decoration: underline; text-underline-offset: 2px; }
+  dialog { width: min(560px, 92vw); margin: auto; background: var(--paper); color: var(--ink); border-radius: 14px; overflow-y: auto; }
+  dialog::backdrop { background: #031c2caa; backdrop-filter: blur(5px); }
+  dialog button { position: absolute; top: 12px; right: 12px; background: var(--paper); border-radius: 50%; width: 42px; height: 42px; }
+  .photo { background: #d4e8df; }
+  .photo img { width: 100%; height: min(60vw, 385px, 54dvh); object-fit: cover; }
+  .caption { padding: clamp(20px, 4vw, 30px); }
+  .region { color: var(--color-brand-primary); font-size: 12px; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
+  h3 { margin-top: 8px; font-size: clamp(32px, 5vw, 46px); }
+  .caption p { margin-top: 0; }
+  .credit:not([hidden]) { display: block; margin-top: 14px; color: #485f66; }
+  @media (prefers-reduced-motion: no-preference) {
+    .land path { transition: fill .2s; }
+    .category { transition: background .25s, color .25s; }
+    .pin.active .tip { animation: appear .18s ease-out; }
+    @keyframes appear { from { opacity: 0; transform: translateY(4px); } }
+  }
   @media (max-width: 1050px) {
-    .controls span { display: none; }
-    h3 { margin-top: 22px; }
-    h3 + p { font-size: 16px; min-height: 4lh; }
-    .layout { column-gap: 3%; }
+    .category { padding-inline: 10px; }
+    .count { font-size: 12px; }
   }
   @media (max-width: 800px) {
-    .layout { grid-template-columns: 100%; max-width: 620px; row-gap: 12px; }
-    header { text-align: center; }
-    .detail { --height: clamp(140px, 39vw, 210px); }
-    .map { grid-area: auto; max-width: 450px; }
-    .controls { top: calc(var(--height) + 14px); }
-    .copy { padding-top: 24px; }
-    .region { letter-spacing: .1em; }
-    header p { font-size: 14px; }
-    h3 { margin-top: 20px; }
-    .pin { gap: 3px; padding-inline: 3px; translate: -11px -50%; }
-    .pin.left { translate: calc(-100% + 11px) -50%; }
-  }
-  @container (max-width: 370px) {
-    .pin { height: 32px; }
-    .pin[aria-pressed=true] .label { padding-inline: .4em; }
-  }
-  @media (max-width: 370px) {
-    .map { width: calc(100% + 20px); margin-left: -10px; }
-    .pin { font-size: 12px; }
+    .layout { grid-template-columns: 100%; max-width: 620px; gap: 24px; text-align: center; }
+    p { font-size: 15px; }
+    .categories { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0; }
+    .category { border: 1px solid #10253626; padding: 12px 8px; gap: 8px; font-size: clamp(18px, 5vw, 23px); }
+    .category svg { width: 19px; height: 19px; }
+    .count, .category svg:last-child { display: none; }
+    .map { max-width: 450px; }
+    .tip { padding: 7px 10px; font-size: 12px; }
+    .tip strong { font-size: 16px; }
   }
 </style>
