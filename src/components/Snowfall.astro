@@ -1,0 +1,56 @@
+---
+const flakes = Array.from({ length: 48 }, (_, i) => ({
+  left: `${(i * 37 + 2) % 100}%`,
+  "--size": `${i % 3 === 0 ? 12 + (i % 8) : 3 + (i % 3)}px`,
+  "--drift": `${(i % 2 ? 1 : -1) * (20 + (i % 7) * 6)}px`,
+  opacity: 0.5 + (i % 5) * 0.1,
+  animationDuration: `${12 + (i % 11)}s`,
+  // Start partway through each fall so the first frame already has snow.
+  animationDelay: `-${((i * 29) % 47) / 47 * (12 + (i % 11))}s`,
+}));
+---
+
+<div class="snowfall" aria-hidden="true">
+  {flakes.map((style) => <span style={style}></span>)}
+</div>
+
+<style>
+  .snowfall {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  span {
+    position: absolute;
+    top: -24px;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 4px #ffffffaa, 0 1px 3px #23435a33;
+    animation: fall linear infinite;
+  }
+
+  span:nth-child(3n + 1) {
+    background: url("/snowflake.svg") center / contain no-repeat;
+    box-shadow: none;
+    filter: drop-shadow(0 1px 2px #23435a55);
+  }
+
+  @keyframes fall {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(var(--drift), calc(50vh + 24px)) rotate(120deg); }
+    100% { transform: translate(0, calc(100vh + 48px)) rotate(240deg); }
+  }
+
+  @media (max-width: 700px) {
+    span:nth-child(n + 21) { display: none; }
+  }
+
+  @media print, (prefers-reduced-motion: reduce) {
+    .snowfall { display: none; }
+  }
+</style>

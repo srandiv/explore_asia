@@ -1,5 +1,6 @@
 ---
 import Footer from "../components/Footer.astro";
+import Snowfall from "../components/Snowfall.astro";
 import FloatingActions from "../components/FloatingActions.astro";
 import SocialSpeedDial from "../components/SocialSpeedDial.astro";
 import {
@@ -73,6 +74,7 @@ const socialImage = absoluteUrl(image);
   <body class="m-0 p-0">
     <slot />
     <Footer />
+    <Snowfall />
     <SocialSpeedDial />
     <FloatingActions />
     <script>
