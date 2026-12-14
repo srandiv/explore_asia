@@ -82,7 +82,21 @@ const menus = [
   const mast = document.querySelector<HTMLElement>(".mast")!;
   const toggle = mast.querySelector<HTMLButtonElement>(".hamburger")!;
   const groups = mast.querySelectorAll("details");
-  const scroll = () => mast.classList.toggle("solid", scrollY > 55);
+  let lastY = window.scrollY;
+  const scroll = () => {
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    const y = Math.max(0, Math.min(window.scrollY, maxY));
+    mast.classList.toggle("solid", y > 55);
+
+    if (y <= 55 || mast.matches(".expanded, :has(details[open], :focus-visible)")) {
+      mast.classList.remove("is-hidden");
+    } else if (Math.abs(y - lastY) >= 6) {
+      mast.classList.toggle("is-hidden", y > lastY);
+    } else {
+      return;
+    }
+    lastY = y;
+  };
   scroll();
   addEventListener("scroll", scroll, { passive: true });
   function menu(open: boolean) {
@@ -106,6 +120,7 @@ const menus = [
     if (!mast.contains(el) || el.closest("a")) menu(false);
   });
   mast.addEventListener("focusin", (event) => {
+    mast.classList.remove("is-hidden");
     groups.forEach((group) => {
       if (!group.contains(event.target as Node)) group.open = false;
     });
@@ -134,9 +149,19 @@ const menus = [
     z-index: 99;
     color: white;
     transition:
+      transform 0.28s ease,
       background 0.35s,
       color 0.35s;
     border-bottom: 1px solid #ffffff38;
+  }
+  .mast.is-hidden {
+    transform: translateY(-100%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mast,
+    .mast .mark {
+      transition: none;
+    }
   }
   .mast-row,
   nav,
