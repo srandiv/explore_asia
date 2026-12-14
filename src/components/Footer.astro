@@ -2,16 +2,18 @@
 import {primaryEmail, primaryPhone} from "../lib/seo";
 import {Image} from "astro:assets";
 import logo from "../assets/logo.png";
-import peak from "../assets/images/ hero/malith-d-karunarathne--pw-saa99lw-unsplash.webp";
 import { destinationLinks, footerQuickLinks, packageLinks, servicesLinks } from "../lib/navigation";
 
+interface Props {
+  compactTop?: boolean;
+}
+
+const { compactTop = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative overflow-hidden bg-brand-dark text-white">
-  <Image src={peak} width={1800} alt="" loading="lazy" class="absolute inset-0 size-full object-cover opacity-35 xl:opacity-65" />
-
-  <div class="section-container relative py-20">
+<footer class="relative text-white">
+  <div class:list={["section-container relative pb-20", compactTop ? "pt-[clamp(32px,4vw,48px)]" : "pt-20"]}>
     <div class="grid gap-10 xl:grid-cols-[1.2fr_3.2fr] lg:gap-12">
       <div class="footer-copy space-y-5">
         <a href="/" class="inline-flex items-center" aria-label="Explore Asia home">

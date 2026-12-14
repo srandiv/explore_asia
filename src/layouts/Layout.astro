@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import peak from "../assets/images/ hero/malith-d-karunarathne--pw-saa99lw-unsplash.webp";
 import Footer from "../components/Footer.astro";
 import Snowfall from "../components/Snowfall.astro";
 import FloatingActions from "../components/FloatingActions.astro";
@@ -36,6 +38,7 @@ const {
 
 const pageTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
 const canonicalUrl = absoluteUrl(canonicalPath);
+const hasInquiry = Astro.slots.has("inquiry");
 const socialImage = absoluteUrl(image);
 ---
 
@@ -73,7 +76,17 @@ const socialImage = absoluteUrl(image);
   </head>
   <body class="m-0 p-0">
     <slot />
-    <Footer />
+    <div class="relative overflow-hidden bg-brand-dark">
+      <Image
+        src={peak}
+        width={1800}
+        alt=""
+        loading="lazy"
+        class:list={["absolute inset-0 size-full object-cover opacity-35", !hasInquiry && "xl:opacity-65"]}
+      />
+      <slot name="inquiry" />
+      <Footer compactTop={hasInquiry} />
+    </div>
     <Snowfall />
     <SocialSpeedDial />
     <FloatingActions />

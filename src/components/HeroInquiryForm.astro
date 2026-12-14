@@ -12,18 +12,8 @@ const contacts = [
 ];
 ---
 
-<div data-hero-inquiry>
-  <img
-    class="scenery"
-    src="/images/atlas/beaches-1920.webp"
-    srcset="/images/atlas/beaches-1080.webp 1080w, /images/atlas/beaches-1920.webp 1920w"
-    sizes="100vw"
-    width="1920"
-    height="1280"
-    alt=""
-    loading="lazy"
-  />
-  <section id="inquiry" class="site-section section-container" aria-labelledby="inquiry-heading">
+<div class="section-container" data-hero-inquiry>
+  <section id="inquiry" class="site-section" aria-labelledby="inquiry-heading">
     <div class="intro">
       <p class="kicker">Booking inquiry</p>
       <h2 id="inquiry-heading">Let’s plan your next adventure</h2>
@@ -127,25 +117,11 @@ const contacts = [
 </script>
 
 <style>
-  [data-hero-inquiry] {
-    position: relative;
-    background: var(--ink);
-  }
-  .scenery, [data-hero-inquiry]::after {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    pointer-events: none;
-  }
-  [data-hero-inquiry]::after {
-    content: "";
-    background: linear-gradient(90deg, #051d2bd9, #051d2ba6 38%, #051d2b26 75%);
-  }
   #inquiry {
     position: relative;
-    z-index: 1;
+    inline-size: 100%;
+    padding-bottom: clamp(32px, 4vw, 48px);
+    border-bottom: 1px solid #ffffff59;
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     grid-template-rows: auto 1fr;
@@ -186,16 +162,14 @@ const contacts = [
     gap: 24px;
     align-content: start;
     align-self: start;
-    padding: clamp(18px, 3vw, 48px);
-    background: #d6eee6;
-    border-radius: 12px;
+    color: white;
   }
   label {
     font-size: 15px;
     font-weight: 500;
   }
   label span {
-    color: #52616b;
+    color: #ffffffd9;
     font-size: 14px;
     font-weight: 400;
   }
@@ -206,21 +180,27 @@ const contacts = [
     min-height: 50px;
     margin-top: 7px;
     padding: 12px 14px;
-    border: 1px solid #879299;
-    border-radius: 5px;
+    border: 1px solid #ffffff99;
+    border-radius: 14px;
     font-size: 16px;
     font-weight: 400;
-    background: #fff;
+    background: transparent;
+    color: white;
+    color-scheme: dark;
+  }
+  option {
+    background: var(--color-brand-dark);
+    color: white;
   }
   input::placeholder, textarea::placeholder, select:invalid {
-    color: #52616b;
+    color: #ffffffd9;
   }
   input:focus, select:focus, textarea:focus {
-    outline: 2px solid var(--color-brand-primary);
+    outline: 2px solid white;
     outline-offset: 1px;
   }
   [aria-invalid="true"] {
-    border-color: #b42318;
+    border-color: #ffaaa4;
   }
   .details, .site-button {
     grid-column: 1 / -1;
@@ -232,9 +212,6 @@ const contacts = [
     margin: 0;
   }
   @media (max-width: 900px) {
-    [data-hero-inquiry]::after {
-      background: linear-gradient(#051d2bd9, #051d2ba6 25%, #051d2b40 42% 60%, #051d2bc9 76%);
-    }
     #inquiry {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto;
