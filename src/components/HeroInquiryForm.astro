@@ -1,101 +1,88 @@
 ---
-import { ArrowRight } from "@lucide/astro";
-import { Image } from "astro:assets";
-import train from "../assets/images/ hero/nine-arch-2.webp";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "@lucide/astro";
+import { packageOptions } from "../../shared/contact-inquiry.js";
+import { businessAddress, primaryEmail, primaryPhone } from "../lib/seo";
 import FormHoneypot from "./FormHoneypot.astro";
+
+const contacts = [
+  { icon: Phone, text: "+94 703 27 27 00", href: `tel:${primaryPhone}` },
+  { icon: MessageCircle, text: "Chat on WhatsApp", href: `https://wa.me/${primaryPhone.slice(1)}` },
+  { icon: Mail, text: primaryEmail, href: `mailto:${primaryEmail}` },
+  { icon: MapPin, text: businessAddress, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessAddress)}` },
+];
 ---
 
 <div data-hero-inquiry>
-  <section id="inquiry" class="site-section">
-    <Image src={train} width={1800} alt="" loading="lazy" />
-    <div class="section-container">
-      <h2>
-        Let’s plan your next adventure.
-      </h2>
-      <form
-        class="hero-inquiry-form"
-        action="/api/contact"
-        method="post"
-        data-hero-inquiry-form
-      >
-        <FormHoneypot id="hero-company" />
-        <div class="hero-inquiry-field">
-          <label for="hero-name" class="sr-only">
-            Name
-          </label>
-          <input
-            id="hero-name"
-            name="name"
-            type="text"
-            autocomplete="name"
-            minlength="2"
-            maxlength="100"
-            placeholder="Name"
-            required
-          />
-        </div>
-
-        <div class="hero-inquiry-field">
-          <label for="hero-email" class="sr-only">
-            Email
-          </label>
-          <input
-            id="hero-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            maxlength="160"
-            placeholder="Email"
-            required
-          />
-        </div>
-
-        <div class="hero-inquiry-field">
-          <label for="hero-phone" class="sr-only">
-            Phone
-          </label>
-          <input
-            id="hero-phone"
-            name="phone"
-            type="tel"
-            autocomplete="tel"
-            inputmode="tel"
-            maxlength="30"
-            pattern="[+\(\)0-9 .\-]{7,30}"
-            placeholder="Phone (optional)"
-          />
-        </div>
-
-        <div class="hero-inquiry-field">
-          <label for="hero-package" class="sr-only">
-            Package
-          </label>
-          <select id="hero-package" name="package" required>
-            <option value="" disabled selected>
-              Package
-            </option>
-            <option>Purely Ceylon</option>
-            <option>Island Treasures</option>
-            <option>Best of Ceylon</option>
-            <option>Pearl Island Journey</option>
-            <option>Hidden Sri Lanka</option>
-            <option>Adventure & Explore</option>
-            <option>Custom trip</option>
-          </select>
-        </div>
-
-        <input
-          type="hidden"
-          name="message"
-          value="Hero quick inquiry from homepage form."
-        />
-
-        <button type="submit" class="site-button" data-hero-inquiry-submit>
-          <span data-hero-submit-label>Inquire</span>
-          <ArrowRight aria-hidden="true" />
-        </button>
-      </form>
+  <img
+    class="scenery"
+    src="/images/atlas/beaches-1920.webp"
+    srcset="/images/atlas/beaches-1080.webp 1080w, /images/atlas/beaches-1920.webp 1920w"
+    sizes="100vw"
+    width="1920"
+    height="1280"
+    alt=""
+    loading="lazy"
+  />
+  <section id="inquiry" class="site-section section-container" aria-labelledby="inquiry-heading">
+    <div class="intro">
+      <p class="kicker">Booking inquiry</p>
+      <h2 id="inquiry-heading">Let’s plan your next adventure</h2>
+      <p class="description">
+        Share your plans and our Colombo team will help you choose a route,
+        check availability and put together a quote.
+      </p>
     </div>
+
+    <address>
+      {contacts.map(({ icon: Icon, href, text }) => (
+        <a href={href}>
+          <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
+          <span>{text}</span>
+          <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+      ))}
+    </address>
+
+    <form action="/api/contact" method="post" data-hero-inquiry-form>
+      <FormHoneypot id="hero-company" />
+      <label>
+        Full name
+        <input name="name" autocomplete="name" minlength="2" maxlength="100" placeholder="Your full name" required />
+      </label>
+      <label>
+        Email address
+        <input name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required />
+      </label>
+      <label>
+        Phone <span>(optional)</span>
+        <input name="phone" type="tel" autocomplete="tel" maxlength="30"
+          pattern="[+\(\)0-9 .\-]{7,30}" placeholder="Include country code" />
+      </label>
+      <label>
+        Tour package
+        <select name="package" required>
+          <option value="" disabled selected>Choose a package</option>
+          {Array.from(packageOptions, (name) => <option>{name}</option>)}
+        </select>
+      </label>
+      <label>
+        Start date <span>(optional)</span>
+        <input type="date" name="startDate" />
+      </label>
+      <label>
+        Travelers
+        <input type="number" name="travelers" min="1" max="999" inputmode="numeric" placeholder="Group size" required />
+      </label>
+      <label class="details">
+        Trip details <span>(at least 10 characters)</span>
+        <textarea name="message" rows="3" minlength="10" maxlength="1500" required
+          placeholder="Where would you like to go? Tell us about your interests, trip length or budget."></textarea>
+      </label>
+      <button type="submit" class="site-button" data-hero-inquiry-submit>
+        <span data-hero-submit-label>Send inquiry</span>
+        <ArrowRight size={20} aria-hidden="true" />
+      </button>
+    </form>
   </section>
 
   <div
@@ -119,6 +106,13 @@ import FormHoneypot from "./FormHoneypot.astro";
   import { bindContactForm } from "../lib/contact-form.client.js";
 
   for (const root of document.querySelectorAll("[data-hero-inquiry]")) {
+    const date = root.querySelector<HTMLInputElement>('input[name="startDate"]');
+    if (date) {
+      const today = new Date();
+      today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+      date.min = today.toISOString().slice(0, 10);
+    }
+
     bindContactForm(root.querySelector("[data-hero-inquiry-form]"), {
       popup: root.querySelector("[data-hero-inquiry-popup]"),
       popupTitle: root.querySelector("[data-hero-popup-title]"),
@@ -126,67 +120,140 @@ import FormHoneypot from "./FormHoneypot.astro";
       popupClose: root.querySelector("[data-hero-popup-close]"),
       submitButton: root.querySelector("[data-hero-inquiry-submit]"),
       submitLabel: root.querySelector("[data-hero-submit-label]"),
-      submitLabelDefault: "Inquire",
+      submitLabelDefault: "Send inquiry",
       submitLabelSending: "Sending...",
     });
   }
 </script>
 
 <style>
-  #inquiry {
+  [data-hero-inquiry] {
     position: relative;
-    isolation: isolate;
     background: var(--ink);
   }
-  img {
+  .scenery, [data-hero-inquiry]::after {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.48;
-    z-index: -1;
+    pointer-events: none;
   }
-  h2 {
-    text-align: center;
+  [data-hero-inquiry]::after {
+    content: "";
+    background: linear-gradient(90deg, #051d2bd9, #051d2ba6 38%, #051d2b26 75%);
+  }
+  #inquiry {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto 1fr;
+    gap: 32px 8vw;
+  }
+  .intro h2, .intro p, address {
     color: white;
   }
-  form {
+  .description {
+    margin-top: 18px;
+    max-width: 40ch;
+  }
+  address {
+    font-style: normal;
+    max-width: 26rem;
+  }
+  address a {
     display: grid;
-    gap: 16px;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
-    margin: 42px auto 0;
-    background: var(--paper);
-    padding: 28px;
-    border-radius: 6px;
+    gap: 16px;
+    padding-block: 15px;
+    border-top: 1px solid #ffffff59;
+    overflow-wrap: anywhere;
+    font-size: 17px;
   }
-  input,
-  select {
+  address svg, address a:hover {
+    color: #c1eafa;
+  }
+  address a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  form {
+    grid-area: 1 / 2 / 3 / 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-content: start;
+    align-self: start;
+    padding: clamp(18px, 3vw, 48px);
+    background: #d6eee6;
+    border-radius: 12px;
+  }
+  label {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  label span {
+    color: #52616b;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  input, select, textarea {
+    display: block;
     width: 100%;
-    height: 50px;
-    border-bottom: 1px solid #10253655;
+    min-width: 0;
+    min-height: 50px;
+    margin-top: 7px;
+    padding: 12px 14px;
+    border: 1px solid #879299;
+    border-radius: 5px;
     font-size: 16px;
-    color: var(--ink);
+    font-weight: 400;
+    background: #fff;
   }
-  input::placeholder {
-    color: #485965;
+  input::placeholder, textarea::placeholder, select:invalid {
+    color: #52616b;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 1px;
   }
   [aria-invalid="true"] {
-    border-color: red;
+    border-color: #b42318;
+  }
+  .details, .site-button {
+    grid-column: 1 / -1;
+  }
+  textarea {
+    resize: vertical;
   }
   .site-button {
     margin: 0;
   }
-  @media (max-width: 990px) {
+  @media (max-width: 900px) {
+    [data-hero-inquiry]::after {
+      background: linear-gradient(#051d2bd9, #051d2ba6 25%, #051d2b40 42% 60%, #051d2bc9 76%);
+    }
+    #inquiry {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+    }
     form {
-      grid-template-columns: 1fr 1fr;
+      grid-area: 2 / 1;
+    }
+    address, .description {
+      max-width: none;
     }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 560px) {
     form {
-      grid-template-columns: 1fr;
-      padding: 24px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    address a {
+      gap: 9px;
+      font-size: 16px;
     }
   }
   .hero-inquiry-popup {

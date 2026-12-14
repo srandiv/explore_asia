@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 174" fill="none">
+  <g stroke="#105598" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M225 113a34 34 0 0 1 68 0" fill="#f3bb70" stroke="none"/>
+    <path d="M128 113h246m-272 8h62m14 0h55m42 0h74m-140 8h38m17-1h22m-48 10h27m-47 8h26m79-8h43m-77 11h45m-147 8h57m-102 5h23m102-3h22M57 157h38"/>
+    <path d="M211 113c-16-3-31-15-42-13-12 2-17-12-31-9l-27 8m199 14c10-3 20-13 27-12 8 0 11-9 19-8 13 1 21 14 44 17" opacity=".65"/>
+    <path d="M171 57q8-2 12 6 1-9 12-12m12-19q6-1 9 5 2-7 10-8m57 25q7-1 11 5 2-8 10-8"/>
+    <path d="M297 131h37l-7 6h-23z" fill="#105598"/>
+    <path d="M318 131V83q-6 24-22 43l22-3m5-29 13 32-13-3z" fill="#f8f7f3"/>
+    <path d="M318 83h-9l9 5" fill="#105598"/>
+    <path d="M10 143q58-16 107-10 39 3 73 19-63-9-129-4m-29 3h-9m102 3h28"/>
+    <g fill="#105598" stroke-width=".8">
+      <path d="M64 134Q101 86 86 40q20 45-14 94z"/>
+      <path id="leaf" d="M86 42Q54 5 17 48l17-7 9-9-4 8 12-4 8-7-3 7q16-2 30 6Z"/>
+      <use href="#leaf" transform="rotate(38 86 42) scale(1 .84) translate(0 8)"/>
+      <use href="#leaf" transform="rotate(-36 86 42)"/>
+      <use href="#leaf" transform="rotate(-70 86 42) translate(17 8.4) scale(.8)"/>
+      <use href="#leaf" transform="translate(172 0) scale(-1 1)"/>
+      <use href="#leaf" transform="translate(172 0) scale(-1 1) rotate(-39 86 42)"/>
+      <use href="#leaf" transform="translate(172 0) scale(-1 1) rotate(29 86 42) translate(17 8.4) scale(.8)"/>
+      <path d="M107 133q-5-30 26-57-27 30-22 57z"/>
+      <g transform="translate(102 43) rotate(18) scale(.46)">
+        <use href="#leaf"/>
+        <use href="#leaf" transform="rotate(40 86 42)"/>
+        <use href="#leaf" transform="rotate(-44 86 42)"/>
+        <use href="#leaf" transform="translate(172 0) scale(-1 1)"/>
+        <use href="#leaf" transform="translate(172 0) scale(-1 1) rotate(-45 86 42)"/>
+      </g>
+      <path d="M36 136q-3-9-13-13 9 0 16 5l-7-14q9 5 13 13l1-12 4 13q6-7 13-7l-9 13m59-1q10-19 25-18l-10 10 18-3-12 9q19-4 27 10z"/>
+    </g>
+  </g>
+</svg>

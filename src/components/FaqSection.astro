@@ -1,4 +1,5 @@
 ---
+import coast from "../assets/faq-coast.svg";
 import { Plus } from "@lucide/astro";
 import { getCollection } from "astro:content";
 
@@ -7,26 +8,55 @@ const faqs = (await getCollection("faqs")).sort(
 );
 ---
 
-<section id="faq" class="site-section section-container spread">
-  <div data-animate="fade-up">
-    <p class="kicker">FAQ</p>
-    <h2>
-      Questions travelers ask most
-    </h2>
-    <p>
-      Quick answers to common questions about packages, guides, transfers, and
-      booking.
-    </p>
-  </div>
-  <div data-animate="fade-up">
-    {faqs.map((faq, i) => (
-      <details name="faq" open={i === 0}>
-        <summary>
-          {faq.data.question}
-          <Plus size={19} />
-        </summary>
-        <p>{faq.data.answer}</p>
-      </details>
-    ))}
+<section id="faq" class="site-section" aria-labelledby="faq-title">
+  <div class="section-container spread">
+    <div data-animate="fade-up">
+      <p class="kicker">FAQ</p>
+      <h2 id="faq-title">
+        Questions travelers ask most
+      </h2>
+      <img src={coast.src} width="420" height="174" alt="" loading="lazy" />
+    </div>
+    <div data-animate="fade-up">
+      {faqs.map((faq, i) => (
+        <details name="faq" open={i === 0}>
+          <summary>
+            {faq.data.question}
+            <Plus size={19} aria-hidden="true" />
+          </summary>
+          <p>{faq.data.answer}</p>
+        </details>
+      ))}
+    </div>
   </div>
 </section>
+
+<style>
+  #faq {
+    background: #e2eff2;
+  }
+  .spread {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 8vw;
+  }
+  img {
+    width: min(100%, 420px);
+    margin-top: clamp(38px, 4vw, 72px);
+  }
+  details[open] summary, summary:hover {
+    color: var(--color-brand-primary);
+  }
+  @media (max-width: 800px) {
+    .spread {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    h2 {
+      margin-bottom: 0;
+    }
+    img {
+      width: min(80%, 280px);
+      margin-top: 24px;
+    }
+  }
+</style>

@@ -20,6 +20,8 @@ export const parseInquiryPayload = (payload) => ({
   email: normalizeField(payload.email),
   phone: normalizeField(payload.phone),
   packageName: normalizeField(payload.package ?? payload.packageName),
+  startDate: normalizeField(payload.startDate),
+  travelers: normalizeField(payload.travelers),
   message: String(payload.message ?? "").trim(),
 });
 
@@ -42,6 +44,18 @@ export const validateInquiry = (fields) => {
     errors.package = "Please select a valid package.";
   }
 
+  if (fields.startDate) {
+    const date = new Date(fields.startDate);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.startDate) || !Number.isFinite(date.getTime()) ||
+        date.toISOString().slice(0, 10) !== fields.startDate) {
+      errors.startDate = "Please enter a valid start date.";
+    }
+  }
+
+  if (fields.travelers && !/^[1-9]\d{0,2}$/.test(fields.travelers)) {
+    errors.travelers = "Please enter a group size between 1 and 999.";
+  }
+
   if (fields.message.length < 10 || fields.message.length > 1500) {
     errors.message = "Please enter trip details between 10 and 1500 characters.";
   }
@@ -62,25 +76,21 @@ const escapeHtml = (value) =>
     return entities[character];
   });
 
+const inquiryRows = (fields) => [
+  ["Name", fields.name],
+  ["Email", fields.email],
+  ["Phone", fields.phone || "Not provided"],
+  ["Package", fields.packageName],
+  ...(fields.startDate ? [["Start date", fields.startDate]] : []),
+  ...(fields.travelers ? [["Travelers", fields.travelers]] : []),
+  ["Trip details", fields.message],
+];
+
 export const buildEmailText = (fields) =>
-  [
-    `Name: ${fields.name}`,
-    `Email: ${fields.email}`,
-    `Phone: ${fields.phone || "Not provided"}`,
-    `Package: ${fields.packageName}`,
-    "",
-    "Trip details:",
-    fields.message,
-  ].join("\n");
+  inquiryRows(fields).map(([label, value]) => `${label}: ${value}`).join("\n");
 
 export const buildEmailHtml = ({ fields, logoUrl }) => {
-  const htmlRows = [
-    ["Name", fields.name],
-    ["Email", fields.email],
-    ["Phone", fields.phone || "Not provided"],
-    ["Package", fields.packageName],
-    ["Trip details", fields.message],
-  ];
+  const htmlRows = inquiryRows(fields);
 
   return `
   <div style="margin: 0; padding: 0; background: #eef6fb; font-family: Arial, Helvetica, sans-serif; color: #0d1b2a;">
