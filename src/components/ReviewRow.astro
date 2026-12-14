@@ -1,0 +1,116 @@
+---
+import { ArrowUpRight, Star } from "@lucide/astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  entries: CollectionEntry<"testimonials">[];
+}
+
+const { entries } = Astro.props;
+---
+
+<div data-review-row>
+  <div class="reviews">
+    {entries.map(({ data }) => (
+      <figure class:list={{ long: data.quote.length > 200 }}>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">{data.name.replace(/^Prof\. /, "").charAt(0)}</span>
+          <div>
+            <strong>{data.name}</strong>
+            {data.googleReview ? (
+              <a class="location" href={data.googleReview} target="_blank" rel="noopener noreferrer"
+                aria-label={`Read the full Google review by ${data.name}`}>
+                Google review <ArrowUpRight size={15} />
+              </a>
+            ) : <span class="location">{data.location}</span>}
+          </div>
+        </figcaption>
+        <div class="stars" role="img" aria-label={`${data.rating} out of 5 stars`}>
+          {Array.from({ length: data.rating }, () => (
+            <Star size={20} fill="currentColor" strokeWidth={1} />
+          ))}
+        </div>
+        <blockquote cite={data.googleReview}>{data.quote}</blockquote>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<style>
+  a.location {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  [data-review-row] {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+    --gap: clamp(14px, 1.5vw, 24px);
+  }
+  [data-review-row] + [data-review-row] { margin-top: var(--gap); }
+  .reviews {
+    display: flex;
+    flex: none;
+    gap: var(--gap);
+    padding-right: var(--gap);
+  }
+  figure {
+    flex: none;
+    width: min(86vw, max(410px, 26vw));
+    background: white;
+    border-radius: 20px;
+    padding: clamp(20px, 2vw, 30px);
+    color: #202124;
+  }
+  .long { width: min(88vw, max(620px, 38vw)); }
+  figcaption, .stars {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .avatar {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    background: #14766d;
+    color: white;
+    font-size: 23px;
+  }
+  figure:nth-child(3n + 2) .avatar { background: #405dad; }
+  figure:nth-child(3n) .avatar { background: #a34934; }
+  strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .location {
+    display: block;
+    color: #5f6368;
+    font-size: 14px;
+  }
+  .stars {
+    color: #fbbc04;
+    gap: 1px;
+    margin: 22px 0 10px;
+  }
+  blockquote {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  @media (max-width: 600px) {
+    .reviews { align-items: center; }
+    blockquote { font-size: 15px; }
+    .stars { margin-top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reviews[aria-hidden] { display: none; }
+    [data-review-row] { scrollbar-width: thin; }
+  }
+</style>

@@ -65,7 +65,9 @@ const testimonials = defineCollection({
   loader: glob({ base: "./src/content/testimonials", pattern: "**/*.md" }),
   schema: z.object({
     name: z.string(),
-    location: z.string(),
+    location: z.string().optional(),
+    googleReview: z.string().url().optional(),
+    rating: z.number().int().min(1).max(5).default(5),
     quote: z.string(),
     order: z.number().int().nonnegative(),
   }),

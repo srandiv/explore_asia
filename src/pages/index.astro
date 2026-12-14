@@ -21,7 +21,7 @@ import {
 } from "../lib/seo";
 
 const faqs = (await getCollection("faqs")).sort((a, b) => a.data.order - b.data.order);
-const testimonials = (await getCollection("testimonials")).sort(
+const testimonials = (await getCollection("testimonials", ({ data }) => !data.googleReview)).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const title = "Sri Lanka Tours, Asia Holidays and B2B DMC Services";
@@ -43,7 +43,7 @@ const reviewJsonLd = {
       reviewBody: testimonial.data.quote,
       reviewRating: {
         "@type": "Rating",
-        ratingValue: "5",
+        ratingValue: testimonial.data.rating,
         bestRating: "5",
       },
       itemReviewed: {

@@ -1,46 +1,102 @@
 ---
-import { Star } from "@lucide/astro";
+import { ArrowUpRight, Pause, Play } from "@lucide/astro";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import sigiriya from "../assets/images/sri-lanka-unsplash-sigiriya.jpg";
+import ReviewRow from "./ReviewRow.astro";
+import railway from "../assets/images/ hero/nine-arch-2.webp";
 
 const testimonials = (await getCollection("testimonials")).sort(
-  (a, b) => a.data.order - b.data.order,
+  (a, b) => Number(!!b.data.googleReview) - Number(!!a.data.googleReview)
+    || a.data.order - b.data.order,
 );
 ---
 
 <section id="testimonials" class="site-section" aria-labelledby="reviews-heading">
-  <Image src={sigiriya} format="webp" alt="" widths={[768, 1280, 1920]} sizes="100vw" class="landscape" />
-  <div class="section-container" data-animate="fade-up">
+  <Image src={railway} format="webp" alt="" widths={[768, 1280, 1920]} sizes="100vw" class="landscape" />
+  <div class="section-container heading">
     <h2 id="reviews-heading">In their words</h2>
-    <div class="reviews">
-      {testimonials.map(({ data }) => (
-        <figure>
-          <figcaption>
-            <span class="avatar" aria-hidden="true">{data.name.replace(/^Prof\. /, "").charAt(0)}</span>
-            <div>
-              <strong>{data.name}</strong>
-              <span class="location">{data.location}</span>
-            </div>
-          </figcaption>
-          <div class="stars" role="img" aria-label="5 out of 5 stars">
-            {Array.from({ length: 5 }, () => (
-              <Star size={20} fill="currentColor" strokeWidth={1} />
-            ))}
-          </div>
-          <blockquote>{data.quote}</blockquote>
-        </figure>
-      ))}
-    </div>
+    <button type="button" aria-label="Pause reviews" hidden>
+      <Pause size={19} fill="currentColor" />
+      <Play size={19} fill="currentColor" />
+    </button>
+  </div>
+  <ReviewRow entries={testimonials.filter((_, i) => i % 2 === 0)} />
+  <ReviewRow entries={testimonials.filter((_, i) => i % 2 === 1)} />
+  <div class="actions">
+    <a href="https://www.google.com/maps/place/Explore+Asia+Travels+(Pvt)+Ltd/@6.8647997,79.9021116,17z/data=!4m8!3m7!1s0x3ae2515c3363ad67:0x7493bddf4e42526!8m2!3d6.8647997!4d79.9021116!9m1!1b1!16s%2Fg%2F11zc0rt2rs" target="_blank" rel="noopener noreferrer">
+      Read all reviews on Google <ArrowUpRight size={18} />
+    </a>
   </div>
 </section>
+
+<script>
+  const section = document.querySelector<HTMLElement>("#testimonials");
+  if (section) {
+    const button = section.querySelector("button")!;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let paused = false;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      paused = !paused;
+      button.classList.toggle("paused", paused);
+      button.setAttribute("aria-label", paused ? "Resume reviews" : "Pause reviews");
+    });
+
+    const hover = matchMedia("(hover: hover)");
+    const rows = Array.from(section.querySelectorAll<HTMLElement>("[data-review-row]"), (row, i) => {
+      const group = row.firstElementChild as HTMLElement;
+      const copy = group.cloneNode(true) as HTMLElement;
+      copy.setAttribute("aria-hidden", "true");
+      copy.querySelectorAll("a").forEach(link => link.tabIndex = -1);
+      row.append(copy);
+      const offset = i ? 0.85 : 0.35;
+      if (!motion.matches && group.firstElementChild) {
+        row.scrollLeft = group.firstElementChild.getBoundingClientRect().width * offset;
+      }
+      let position = row.scrollLeft;
+      let width = 0;
+      new ResizeObserver(() => {
+        width = group.getBoundingClientRect().width;
+        position = row.scrollLeft;
+      }).observe(group);
+      let touching = false;
+      row.addEventListener("touchstart", () => touching = true, { passive: true });
+      row.addEventListener("touchend", () => touching = false);
+      row.addEventListener("touchcancel", () => touching = false);
+
+      return (seconds: number) => {
+        if (!width || touching || row.matches(":focus-within") ||
+            (hover.matches && row.matches(":hover"))) {
+          position = row.scrollLeft;
+          return;
+        }
+        if (Math.abs(row.scrollLeft - position) > 2) position = row.scrollLeft;
+        position = (position + width + seconds * (i ? -24 : 24)) % width;
+        row.scrollLeft = position;
+      };
+    });
+
+    let frame = 0;
+    let last = 0;
+    function animate(now: number) {
+      const seconds = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (!paused && !motion.matches) rows.forEach(move => move(seconds));
+      frame = requestAnimationFrame(animate);
+    }
+    new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(animate);
+    }).observe(section);
+  }
+</script>
 
 <style>
   section {
     position: relative;
     isolation: isolate;
     background: #163834;
-    padding-block: clamp(80px, 10vw, 160px) clamp(56px, 6vw, 100px);
+    padding-block: clamp(60px, 8vw, 130px) clamp(56px, 6vw, 100px);
   }
   .landscape, section::before {
     position: absolute;
@@ -48,94 +104,53 @@ const testimonials = (await getCollection("testimonials")).sort(
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center 54%;
     z-index: -2;
   }
   section::before {
     content: "";
     z-index: -1;
-    background: linear-gradient(100deg, rgb(8 32 32 / 65%), transparent 65%),
+    background: linear-gradient(100deg, rgb(8 32 32 / 65%), rgb(8 32 32 / 20%) 75%),
                 linear-gradient(transparent 20%, rgb(8 32 32 / 55%));
   }
-  .section-container {
+  .heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: clamp(32px, 4vw, 64px);
     max-width: calc(1180px + 2 * var(--gutter));
   }
   h2 {
     color: white;
     font: 360 clamp(40px, 4.5vw, 72px)/1.1 var(--font-display);
-    margin-bottom: clamp(36px, 5vw, 80px);
   }
-  .reviews {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(16px, 2vw, 30px);
-  }
-  figure {
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 12px 36px rgb(0 0 0 / 14%);
-    padding: clamp(22px, 2.3vw, 36px);
-    color: #202124;
-  }
-  figure:nth-child(3) {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
-  figcaption, .stars {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .avatar {
+  button:not([hidden]) {
     display: grid;
     place-items: center;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    background: #14766d;
-    color: white;
-    font-size: 23px;
+    background: white;
+    color: #163834;
+    cursor: pointer;
   }
-  figure:nth-child(3n + 2) .avatar { background: #405dad; }
-  figure:nth-child(3n) .avatar { background: #a34934; }
-  strong {
-    font-size: 18px;
-    font-weight: 600;
+  button:not(.paused) :global(svg:last-child),
+  button.paused :global(svg:first-child) { display: none; }
+  .actions {
+    text-align: center;
+    margin-top: clamp(30px, 4vw, 60px);
   }
-  .location {
-    display: block;
-    color: #5f6368;
-    font-size: 14px;
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: white;
+    color: #163834;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
   }
-  .stars {
-    color: #fbbc04;
-    gap: 1px;
-    margin: 22px 0 10px;
-  }
-  blockquote {
-    font-size: 17px;
-    line-height: 1.55;
-  }
-  @media (min-width: 1024px) {
-    figure:nth-child(3) blockquote {
-      font-size: clamp(18px, 1.55vw, 21px);
-    }
-  }
-  @media (max-width: 760px) {
-    section {
-      padding-top: 156px;
-    }
-    .landscape {
-      height: 470px;
-    }
-    section::before {
-      background: linear-gradient(transparent 40px, rgb(8 32 32 / 55%) 160px, #163834 470px);
-    }
-    .reviews {
-      grid-template-columns: 1fr;
-    }
-    figure:nth-child(3) {
-      grid-area: auto;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    button:not([hidden]) { display: none; }
   }
 </style>
