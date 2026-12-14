@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, X, Flower2, Landmark, Mountain, PawPrint, Umbrella, Utensils } from "@lucide/astro";
+import { ArrowRight, X, Info, Flower2, Landmark, Mountain, PawPrint, Umbrella, Utensils } from "@lucide/astro";
 import island from "../assets/sri-lanka.svg";
 import districts from "../data/districts.json";
 import { districtPhotos } from "../data/mapPlaces";
@@ -13,7 +13,7 @@ function pin(name: string, district: keyof typeof districts, lat: number, lon: n
 
 const categories = [
   {
-    name: "Heritage", icon: Landmark,
+    name: "Heritage", scene: "heritage", icon: Landmark,
     places: [
       pin("Jaffna", "Jaffna", 9.66, 80.01, "Nallur Kandaswamy Temple", "below"),
       pin("Anuradhapura", "Anuradhapura", 8.35, 80.4, "Ancient stupas"),
@@ -23,7 +23,7 @@ const categories = [
     ],
   },
   {
-    name: "Wellness", icon: Flower2,
+    name: "Wellness", scene: "ayurveda", width: 1536, icon: Flower2,
     places: [
       pin("Habarana", "Anuradhapura", 8.04, 80.75, "Lakeside spa retreats"),
       pin("Kandy", "Kandy", 7.29, 80.64, "Meditation retreats", "below"),
@@ -32,7 +32,7 @@ const categories = [
     ],
   },
   {
-    name: "Wildlife", icon: PawPrint,
+    name: "Wildlife", scene: "wildlife-elephant", icon: PawPrint,
     places: [
       pin("Wilpattu", "Anuradhapura", 8.45, 80.03, "Forest safaris"),
       pin("Minneriya", "Polonnaruwa", 8.03, 80.89, "Elephant watching"),
@@ -42,7 +42,7 @@ const categories = [
     ],
   },
   {
-    name: "Beaches", icon: Umbrella,
+    name: "Beaches", scene: "beaches", icon: Umbrella,
     places: [
       pin("Nilaveli", "Trincomalee", 8.69, 81.19, "Pigeon Island snorkelling"),
       pin("Kalpitiya", "Puttalam", 8.23, 79.76, "Lagoon kitesurfing"),
@@ -52,7 +52,7 @@ const categories = [
     ],
   },
   {
-    name: "Adventure", icon: Mountain,
+    name: "Adventure", scene: "adventure", icon: Mountain,
     places: [
       pin("Dambulla", "Matale", 7.87, 80.65, "Hot air ballooning"),
       pin("Kitulgala", "Kegalle", 6.99, 80.42, "White-water rafting", "below"),
@@ -61,7 +61,7 @@ const categories = [
     ],
   },
   {
-    name: "Cuisine", icon: Utensils,
+    name: "Cuisine", scene: "cuisine", width: 1280, icon: Utensils,
     places: [
       pin("Jaffna", "Jaffna", 9.66, 80.01, "Jaffna crab curry", "below"),
       pin("Trincomalee", "Trincomalee", 8.58, 81.23, "Fresh seafood"),
@@ -74,6 +74,22 @@ const categories = [
 ---
 
 <section class="atlas" aria-labelledby="atlas-title">
+  <div class="scenery" aria-hidden="true">
+    {categories.map(({ scene, width = 1920 }, i) => {
+      const base = `/images/atlas/${scene}`;
+      return (
+        <img
+          src={`${base}-${width}.webp`}
+          srcset={`${base}-1080.webp 1080w, ${base}-${width}.webp ${width}w`}
+          sizes="100vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          style={{ opacity: i === 0 ? 1 : 0 }}
+        />
+      );
+    })}
+  </div>
   <div class="section-container layout">
     <div>
       <h2 id="atlas-title">Explore Sri Lanka</h2>
@@ -130,7 +146,10 @@ const categories = [
             {Object.keys(districtPhotos).sort().map(name => <option value={name}>{name}</option>)}
           </select>
         </label>
-        <small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via <a href="https://www.geoboundaries.org/">geoBoundaries</a></small>
+        <details class="map-sources">
+          <summary aria-label="Map and photo credits"><Info size={18} aria-hidden="true" /></summary>
+          <small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via <a href="https://www.geoboundaries.org/">geoBoundaries</a> · <a href="/images/atlas/credits.txt">Photo credits</a></small>
+        </details>
       </div>
     </div>
   </div>
@@ -141,7 +160,7 @@ const categories = [
       <span class="region"></span>
       <h3 id="place-title"></h3>
       <p></p>
-      <small class="credit"><a></a> · <a></a> · Converted to WebP</small>
+      <small class="credit"><a></a> · <a></a></small>
     </div>
   </dialog>
 </section>
@@ -219,11 +238,39 @@ const categories = [
     tip.style.marginLeft = `${shift}px`;
   }
 
+  const backgrounds = Array.from(atlas.querySelectorAll<HTMLImageElement>(".scenery img"));
+  let transition: gsap.core.Tween | undefined;
+
+  async function changeBackground(index: number) {
+    const next = backgrounds[index];
+    try {
+      if (!next.complete || !next.naturalWidth) await next.decode();
+    } catch {
+      return; // Keep the previous scene if this image is unavailable.
+    }
+    if (current !== index) return;
+
+    // Keep the lower layers in place until the incoming photo is opaque.
+    // A reversed fade starts at the current opacity without reordering images.
+    transition?.kill();
+    if (Number(next.style.opacity) === 0 && backgrounds.slice(index + 1).some(image => Number(image.style.opacity) === 1)) {
+      gsap.set(next, { opacity: 1 });
+    }
+    transition = gsap.to(backgrounds.slice(index), {
+      opacity: (i: number) => i === 0 ? 1 : 0,
+      duration: reduced.matches ? 0 : .38,
+      ease: "power2.out",
+      onComplete: () => {
+        gsap.set(backgrounds.filter(image => image !== next), { opacity: 0 });
+      },
+    });
+  }
+
   function animatePins() {
     if (reduced.matches) return;
     gsap.fromTo(groups[current].querySelectorAll(".marker"),
       { opacity: 0, y: -16, scale: .65 },
-      { opacity: 1, y: 0, scale: 1, duration: .45, stagger: .06, ease: "back.out(1.6)", overwrite: true });
+      { opacity: 1, y: 0, scale: 1, duration: .28, stagger: .025, ease: "back.out(1.6)", overwrite: true });
   }
 
   filters.forEach((filter, index) => {
@@ -233,6 +280,7 @@ const categories = [
       filters[current].setAttribute("aria-pressed", "false");
       groups[current].hidden = true;
       current = index;
+      void changeBackground(index);
       filter.setAttribute("aria-pressed", "true");
       const group = groups[current];
       group.hidden = false;
@@ -270,32 +318,49 @@ const categories = [
 
 <style>
   .atlas {
-    background: linear-gradient(110deg, #e1f0f0, #eef5f3 56%, #f2f5ee);
+    position: relative;
+    isolation: isolate;
+    background: #153a40;
     padding-block: clamp(48px, 5vw, 84px);
   }
+  .scenery, .scenery img, .scenery::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .scenery { z-index: -1; overflow: hidden; }
+  .scenery img { object-fit: cover; }
+  .scenery::after {
+    content: "";
+    background: linear-gradient(100deg, #051d29e8, #082530c9 36%, #09273166 66%, #09273199);
+  }
   .layout {
+    color: white;
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: center;
     gap: 28px 4%;
     max-width: 1560px;
   }
+  h2, .layout p { color: white; }
   h2 { font-size: clamp(36px, 3.7vw, 62px); }
   p { font-size: 17px; margin-top: 8px; }
-  .categories { margin-top: clamp(24px, 3vw, 48px); border-top: 1px solid #10253626; }
+  .categories { margin-top: clamp(24px, 3vw, 48px); border-top: 1px solid #ffffff55; }
   .category {
     width: 100%;
     display: flex;
     align-items: center;
     gap: clamp(12px, 1.4vw, 24px);
     padding: clamp(14px, 1.4vw, 22px) 16px;
-    border-bottom: 1px solid #10253626;
+    border-bottom: 1px solid #ffffff55;
     font: 400 clamp(24px, 2.1vw, 34px)/1.2 var(--font-display);
   }
   .category svg { flex: none; }
   .count { margin-left: auto; font: 400 14px var(--font-sans); }
-  .category:hover { background: #1055980d; }
-  .category[aria-pressed=true] { background: var(--color-brand-primary); color: white; }
+  .category:hover { background: #ffffff1c; }
+  .category[aria-pressed=true] { background: var(--paper); color: var(--ink); }
   .map {
     position: relative;
     width: min(100%, 730px);
@@ -304,7 +369,8 @@ const categories = [
     container-type: inline-size;
   }
   .map img, .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .map svg { color: #547a82; }
+  .map svg { color: #fffdf2; filter: drop-shadow(0 1px 3px #08253088); }
+  .map img { filter: drop-shadow(0 6px 18px #031a275c); }
   text { font: 16px var(--font-display); fill: currentColor; stroke: none; }
   .pin {
     position: absolute;
@@ -357,8 +423,28 @@ const categories = [
   .pin.active { z-index: 1; }
   .pin.active .marker { background: var(--ink); }
   .pin.active .tip { visibility: visible; }
-  .map-footer { text-align: center; color: #526b6c; }
-  .map-footer small { font-size: 11px; }
+  .map-footer { position: relative; text-align: center; color: white; }
+  .map-footer select { background: var(--ink); }
+  .map-sources { position: absolute; bottom: 0; left: 0; }
+  .map-sources summary {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    list-style: none;
+    filter: drop-shadow(0 1px 3px #031c2c);
+  }
+  .map-sources summary::-webkit-details-marker { display: none; }
+  .map-sources small {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: min(240px, 75vw);
+    padding: 12px;
+    background: var(--ink);
+    border-radius: 8px;
+    line-height: 1.6;
+  }
   dialog button { display: flex; align-items: center; justify-content: center; }
   small { font-size: 12px; }
   small a { text-decoration: underline; text-underline-offset: 2px; }
@@ -383,10 +469,13 @@ const categories = [
     .count { font-size: 12px; }
   }
   @media (max-width: 800px) {
+    .scenery::after {
+      background: linear-gradient(#051d29e6, #082530bf 42%, #09273166 69%, #092731bd);
+    }
     .layout { grid-template-columns: 100%; max-width: 620px; gap: 24px; text-align: center; }
     p { font-size: 15px; }
     .categories { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0; }
-    .category { border: 1px solid #10253626; padding: 12px 8px; gap: 8px; font-size: clamp(18px, 5vw, 23px); }
+    .category { border: 1px solid #ffffff55; padding: 12px 8px; gap: 8px; font-size: clamp(18px, 5vw, 23px); }
     .category svg { width: 19px; height: 19px; }
     .count, .category svg:last-child { display: none; }
     .map { max-width: 450px; }
