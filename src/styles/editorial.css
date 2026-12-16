@@ -161,22 +161,18 @@ h3, h4 {
 }
 .promises-section,
 .inner-page .bg-slate-50,
-.about-values-section,
 .service-options {
   background: var(--sand);
 }
-.promise-card,
-.about-value {
+.promise-card {
   border-top: 1px solid #10253630;
   padding: 26px 0;
   background: none;
 }
-.promise-icon,
-.about-value svg {
+.promise-icon {
   color: var(--color-brand-primary);
 }
-.promise-card h3,
-.about-value h3 {
+.promise-card h3 {
   font-size: 26px;
 }
 .packages-section,
@@ -194,9 +190,7 @@ h3, h4 {
     article,
     figure,
     aside,
-    .service-options,
-    .about-stat,
-    .about-value
+    .service-options
   ) {
   box-shadow: none;
 }
@@ -311,20 +305,6 @@ body:has(.floating-actions.is-visible) .social-speed-dial {
   color: white;
 }
 @media (min-width: 1024px) {
-  .company-story .about-copy {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 42px 7vw;
-  }
-  .company-story .about-body {
-    margin-top: 0;
-  }
-  .company-story .about-stats {
-    grid-column: 1/-1;
-  }
-  .company-story .site-button {
-    margin: 0;
-  }
   .services-index .page-card:first-child {
     grid-column: 1/-1;
     border-bottom: 1px solid #10253630;
