@@ -5,12 +5,17 @@ import { ArrowDown, ArrowUpRight } from "@lucide/astro";
 
 <Navbar />
 <section class="film" id="hero-wrapper">
+  <img
+    class="film-poster"
+    src="/videos/sri-lanka-poster.webp"
+    alt=""
+    fetchpriority="high"
+  />
   <video
     muted
     playsinline
     loop
     preload="none"
-    poster="/videos/sri-lanka-poster.webp"
     aria-hidden="true"
   >
     <source src="/videos/srilanka-video-compressed.mp4" type="video/mp4" />
@@ -51,6 +56,8 @@ import { ArrowDown, ArrowUpRight } from "@lucide/astro";
     }
   }
 
+  video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
+
   motion.addEventListener("change", syncPlayback);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -64,6 +71,14 @@ import { ArrowDown, ArrowUpRight } from "@lucide/astro";
     background: #102536;
     color: white;
   }
+  video {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  video.is-playing {
+    opacity: 1;
+  }
+  .film-poster,
   video,
   .film::before {
     position: absolute;
