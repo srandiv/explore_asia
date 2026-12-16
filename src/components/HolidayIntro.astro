@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { ArrowUpRight } from "@lucide/astro";
+import galle from "../assets/images/ hero/chathura-indika-laj-xlhp6rs-unsplash.webp";
 import guests from "../assets/images/gallery/gallery-14.webp";
 import welcome from "../assets/images/gallery/gallery-1.webp";
 import director from "../assets/images/about/gallery-19.webp";
@@ -14,19 +15,23 @@ const photos = [
 ];
 ---
 
-<section id="introduction" class="site-section section-container story">
-  <div class="gallery" role="radiogroup" aria-label="Explore Asia photos" data-animate="media">
-    {photos.map(({ src, alt, position }, index) => (
-      <label class="panel">
-        <input type="radio" name="story-photo" checked={index === 0} aria-label={alt} />
-        <Image src={src} width={800} alt="" style={{ objectPosition: position }} />
-      </label>
-    ))}
+<section id="introduction" aria-labelledby="holiday-intro-title" class="site-section section-container story">
+  <div class="gallery">
+    <Image class="landscape" src={galle} width={1100} alt="Tuk-tuks along a Sri Lankan street at sunset" />
+    <div class="portraits" role="radiogroup" aria-label="Explore Asia photos">
+      {photos.map(({ src, alt, position }, index) => (
+        <label style={{ "--position": position }}>
+          <input type="radio" name="story-photo" checked={index === 0} aria-label={alt} />
+          <Image class="thumbnail" src={src} width={112} alt="" />
+          <Image class="portrait" src={src} width={600} alt="" />
+        </label>
+      ))}
+    </div>
   </div>
-  <div class="story-copy" data-reveal-group>
-    <header data-reveal-group>
+  <div class="story-copy">
+    <header>
       <p class="kicker">Explore Asia Travels Pvt Ltd</p>
-      <h2 id="holiday-intro-title">Personalized journeys <span>across Asia</span></h2>
+      <h2 id="holiday-intro-title"><span>Personalized journeys</span> <span>across Asia</span></h2>
     </header>
     <div class="story-body">
       <p>
@@ -44,6 +49,69 @@ const photos = [
     </a>
   </div>
 </section>
+<script>
+  import { gsap } from "gsap";
+
+  const story = document.querySelector<HTMLElement>("#introduction");
+  if (story && "IntersectionObserver" in window) {
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      // Trigger each row at the viewport edge, including the stacked mobile gallery.
+      const entrances = new Map<Element, gsap.core.Timeline>();
+      const observer = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          entrances.get(target)?.play();
+        }
+      }, { rootMargin: "0px 0px -6% 0px" });
+
+      function reveal(selector: string) {
+        const row = story!.querySelector(selector)!;
+        const timeline = gsap.timeline({
+          paused: true,
+          defaults: { duration: 1, ease: "power3.out" },
+        });
+        entrances.set(row, timeline);
+        observer.observe(row);
+        return timeline;
+      }
+
+      const select = gsap.utils.selector(story);
+      reveal(".landscape").from(select(".landscape"), {
+        clipPath: "inset(0% 100% 0% 0%)", duration: 1.35, ease: "power3.inOut",
+      });
+      reveal(".portrait").from(select(".portrait"), {
+        y: 48, clipPath: "inset(100% 0% 0% 0%)", duration: 1.1, delay: 0.22,
+      });
+      reveal(".portraits").from(select(".thumbnail"), {
+        y: 24, scale: 0, stagger: 0.09, duration: 0.7, delay: 0.25,
+      });
+      reveal("header")
+        .from(select(".kicker"), { opacity: 0, x: -28 })
+        .from(select("h2 span"), {
+          y: 40, clipPath: "inset(0% 0% 100% 0%)", stagger: 0.16,
+        }, 0.16);
+      reveal(".story-body").from(select(".story-body p"), {
+        opacity: 0, y: 32, stagger: 0.15, delay: 0.25,
+      });
+      reveal(".trip-button").from(select(".trip-button"), {
+        opacity: 0, y: 24, delay: 0.45,
+      });
+
+      function finish() {
+        observer.disconnect();
+        entrances.forEach((timeline) => timeline.progress(1));
+      }
+      if (story.matches(":focus-within")) finish();
+      story.addEventListener("focusin", finish, { once: true });
+      return () => {
+        observer.disconnect();
+        story.removeEventListener("focusin", finish);
+      };
+    });
+  }
+</script>
+
 <style>
   .story {
     display: grid;
@@ -52,46 +120,83 @@ const photos = [
     gap: clamp(40px, 6vw, 100px);
   }
   .gallery {
-    display: flex;
-    aspect-ratio: 1.28;
-    gap: clamp(6px, 0.7vw, 12px);
-    min-width: 0;
-  }
-  .panel {
     position: relative;
-    flex: 1 1 0;
+    aspect-ratio: 1.12;
     min-width: 0;
-    overflow: hidden;
-    cursor: pointer;
-    transition: flex-grow 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .panel input {
-    position: absolute;
-    opacity: 0;
-  }
-  .panel img {
-    position: absolute;
-    width: 100%;
-    height: 100%;
+  .landscape {
+    width: 86%;
+    height: 82%;
     object-fit: cover;
   }
-  .panel:has(:checked) {
-    flex-grow: 4;
+  .portraits {
+    display: flex;
+    align-items: center;
+    width: 53%;
+    height: 18%;
+    gap: clamp(8px, 1vw, 16px);
+    padding-left: 4px;
   }
-  .panel:has(:focus-visible) {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
+  label {
+    display: grid;
+    width: min(19%, 52px);
+    aspect-ratio: 1;
+    cursor: pointer;
+  }
+  input, .thumbnail {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  input {
+    opacity: 0;
+    cursor: pointer;
+  }
+  .thumbnail, .portrait {
+    object-fit: cover;
+    object-position: var(--position, center);
+    transition: opacity 350ms ease;
+  }
+  .thumbnail {
+    object-position: center 35%;
+    opacity: 0.75;
+  }
+  input:checked + .thumbnail, label:hover .thumbnail {
+    opacity: 1;
+  }
+  input:checked + .thumbnail {
+    outline: 1px solid var(--color-brand-primary);
+    outline-offset: 3px;
+  }
+  input:focus-visible + .thumbnail {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .portrait {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 44%;
+    height: 61%;
+    border: solid var(--paper);
+    border-width: clamp(6px, 0.8vw, 14px) 0 0 clamp(6px, 0.8vw, 14px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  input:checked ~ .portrait {
+    opacity: 1;
   }
   @media (hover: hover) {
-    .gallery:has(.panel:hover) .panel:not(:hover) {
-      flex-grow: 1;
+    .portraits:has(label:hover) label:not(:hover) .portrait {
+      opacity: 0;
     }
-    .panel:hover {
-      flex-grow: 4;
+    label:hover .portrait {
+      opacity: 1;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .panel {
+    .portrait, .thumbnail {
       transition: none;
     }
   }
@@ -103,9 +208,12 @@ const photos = [
   #holiday-intro-title {
     font-size: clamp(2.125rem, 3.5vw, 3.625rem);
   }
-  @media (min-width: 420px) {
-    h2 span {
-      display: block;
+  h2 span {
+    display: block;
+  }
+  @media (max-width: 420px) {
+    #holiday-intro-title {
+      font-size: 8.5vw;
     }
   }
   .story-body {
