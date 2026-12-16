@@ -854,12 +854,22 @@
     }
   }
 
-  [data-animate],
-  .gsap-fade-up,
-  .gsap-fade-down,
-  .gsap-fade-left,
-  .gsap-fade-right {
-    will-change: transform, opacity;
+  /* Hold the first frame briefly. If the bundle fails, CSS releases it on its own. */
+  @keyframes hold-hero {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    html:not(.reveals-ready) [data-animate-trigger="load"]:not(:focus-within) {
+      animation: hold-hero 200ms ease 900ms backwards;
+    }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .reveal-pending {
+      opacity: 0;
+    }
   }
 
   .footer-copy p {

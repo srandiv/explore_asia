@@ -34,7 +34,7 @@ const offerPackages = packages
     </div>
     <div class="section-container collection">
       <div class="intro">
-        <div data-animate="fade-up">
+        <div data-reveal-group>
           <p class="kicker">India Traveller Special</p>
           <h2 id="india-title">Sri Lanka Tours for Indian Travellers</h2>
           <p class="description">Private journeys with local guides, island stays and special rates for guests from India.</p>
@@ -47,7 +47,7 @@ const offerPackages = packages
           </div>
         )}
       </div>
-      <div class="tours">
+      <div class="tours" data-reveal-group>
         {offerPackages.map((pkg, index) => (
           <a href={`/packages/${pkg.id}?market=india`} class:list={{ active: index === 0 }}>
             <span class="number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

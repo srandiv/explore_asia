@@ -9,7 +9,7 @@ interface Props {
 const { entries } = Astro.props;
 ---
 
-<div data-review-row>
+<div data-review-row data-animate="media">
   <div class="reviews">
     {entries.map(({ data }) => (
       <figure class:list={{ long: data.quote.length > 200 }}>

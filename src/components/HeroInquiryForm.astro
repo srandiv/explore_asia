@@ -14,7 +14,7 @@ const contacts = [
 
 <div class="section-container" data-hero-inquiry>
   <section id="inquiry" class="site-section" aria-labelledby="inquiry-heading">
-    <div class="intro">
+    <div class="intro" data-reveal-group>
       <p class="kicker">Booking inquiry</p>
       <h2 id="inquiry-heading">Let’s plan your next adventure</h2>
       <p class="description">
@@ -23,7 +23,7 @@ const contacts = [
       </p>
     </div>
 
-    <address>
+    <address data-reveal-group>
       {contacts.map(({ icon: Icon, href, text }) => (
         <a href={href}>
           <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
@@ -33,7 +33,7 @@ const contacts = [
       ))}
     </address>
 
-    <form action="/api/contact" method="post" data-hero-inquiry-form>
+    <form data-animate="media" action="/api/contact" method="post" data-hero-inquiry-form>
       <FormHoneypot id="hero-company" />
       <label>
         Full name

@@ -15,7 +15,7 @@ const places = [
     <Image src={railway} width={1920} alt="" loading="lazy" />
     {places.slice(1).map(({ photo }) => <img src={photo} alt="" loading="lazy" />)}
   </div>
-  <h2 id="destinations-title">Our destinations</h2>
+  <h2 data-animate="fade-up" id="destinations-title">Our destinations</h2>
   <a class="stage" href={places[0].href} aria-label="Explore Sri Lanka">
     <div class="deck" aria-hidden="true">
       {places.map(({ photo }) => <img src={photo} alt="" loading="lazy" draggable="false" />)}
@@ -27,7 +27,7 @@ const places = [
   <div class="explore-cursor" aria-hidden="true">
     Explore <ArrowUpRight size={18} />
   </div>
-  <div class="controls">
+  <div class="controls" data-animate="fade-up">
     <div class="choices">
       {places.map(({ name }, i) => (
         <button type="button" aria-pressed={i === 0}>

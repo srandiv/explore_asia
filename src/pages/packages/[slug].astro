@@ -178,8 +178,8 @@ const packageJsonLd = {
                   )}
                 </aside>
 
-                <article class="package-itinerary" data-animate="fade-up" data-animate-delay="0.14">
-                  <div class="section-heading" data-align="left">
+                <article class="package-itinerary">
+                  <div class="section-heading" data-align="left" data-reveal-group>
                     <p>Daily Itinerary</p>
                     <h2>How the journey unfolds</h2>
                     <p>
@@ -189,7 +189,7 @@ const packageJsonLd = {
                   </div>
 
                   {gallery.length > 0 && (
-                    <section class="package-gallery">
+                    <section class="package-gallery" data-animate="media">
                       <div class="swiper package-gallery-swiper">
                         <div class="swiper-wrapper">
                           {gallery.map((item) => (

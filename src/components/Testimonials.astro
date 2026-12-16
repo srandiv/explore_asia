@@ -13,7 +13,7 @@ const testimonials = (await getCollection("testimonials")).sort(
 
 <section id="testimonials" class="site-section" aria-labelledby="reviews-heading">
   <Image src={railway} format="webp" alt="" widths={[768, 1280, 1920]} sizes="100vw" class="landscape" />
-  <div class="section-container heading">
+  <div class="section-container heading" data-animate="fade-up">
     <h2 id="reviews-heading">In their words</h2>
     <button type="button" aria-label="Pause reviews" hidden>
       <Pause size={19} fill="currentColor" />
@@ -22,7 +22,7 @@ const testimonials = (await getCollection("testimonials")).sort(
   </div>
   <ReviewRow entries={testimonials.filter((_, i) => i % 2 === 0)} />
   <ReviewRow entries={testimonials.filter((_, i) => i % 2 === 1)} />
-  <div class="actions">
+  <div class="actions" data-animate="fade-up">
     <a href="https://www.google.com/maps/place/Explore+Asia+Travels+(Pvt)+Ltd/@6.8647997,79.9021116,17z/data=!4m8!3m7!1s0x3ae2515c3363ad67:0x7493bddf4e42526!8m2!3d6.8647997!4d79.9021116!9m1!1b1!16s%2Fg%2F11zc0rt2rs" target="_blank" rel="noopener noreferrer">
       Read all reviews on Google <ArrowUpRight size={18} />
     </a>

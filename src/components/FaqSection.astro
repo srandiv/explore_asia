@@ -10,14 +10,14 @@ const faqs = (await getCollection("faqs")).sort(
 
 <section id="faq" class="site-section" aria-labelledby="faq-title">
   <div class="section-container spread">
-    <div data-animate="fade-up">
+    <div data-reveal-group>
       <p class="kicker">FAQ</p>
       <h2 id="faq-title">
         Questions travelers ask most
       </h2>
-      <img src={coast.src} width="420" height="174" alt="" loading="lazy" />
+      <img data-animate="media" src={coast.src} width="420" height="174" alt="" loading="lazy" />
     </div>
-    <div data-animate="fade-up">
+    <div data-reveal-group>
       {faqs.map((faq, i) => (
         <details name="faq" open={i === 0}>
           <summary>

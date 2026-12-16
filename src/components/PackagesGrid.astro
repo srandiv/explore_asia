@@ -17,7 +17,7 @@ const packages = (await getCollection("packages")).sort((a, b) => a.data.order -
       </p>
     </div>
 
-    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3" data-animate="fade-up" data-animate-delay="0.12">
+    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3" data-reveal-group="media">
       {
         packages.map((pkg) => (
           <a href={`/packages/${pkg.id}`} class="package-showcase-card">

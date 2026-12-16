@@ -94,8 +94,8 @@ const contactDetails = [
     <section class="site-section">
       <div class="section-container">
         <div class="contact-layout">
-          <aside class="contact-intro" data-animate="fade-right">
-            <div class="section-heading" data-align="left">
+          <aside class="contact-intro">
+            <div class="section-heading" data-align="left" data-reveal-group>
               <p>Get In Touch</p>
               <h2>Start with a few trip details</h2>
               <p>
@@ -138,7 +138,7 @@ const contactDetails = [
             </div>
           </aside>
 
-          <form id="contact-form" class="contact-form" action="/api/contact" method="post" data-contact-form>
+          <form data-animate="media" id="contact-form" class="contact-form" action="/api/contact" method="post" data-contact-form>
             <FormHoneypot id="contact-company" />
             <div class="contact-form-heading">
               <Send aria-hidden="true" />

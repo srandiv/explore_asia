@@ -91,7 +91,7 @@ const categories = [
     })}
   </div>
   <div class="section-container layout">
-    <div>
+    <div data-reveal-group>
       <h2 id="atlas-title">Explore Sri Lanka</h2>
       <p>Choose an interest, then select a pin to see a photo.</p>
       <div class="categories" role="group" aria-label="Filter destinations by interest">
@@ -106,7 +106,7 @@ const categories = [
       </div>
       <span class="sr-only" role="status"></span>
     </div>
-    <div>
+    <div data-animate="media">
       <div class="map" id="island-pins">
         <img src={island.src} width="480" height="520" alt="" />
         <svg viewBox="0 0 480 520" aria-hidden="true">

@@ -15,7 +15,7 @@ const photos = [
 ---
 
 <section id="introduction" class="site-section section-container story">
-  <div class="gallery" role="radiogroup" aria-label="Explore Asia photos" data-animate="fade-up">
+  <div class="gallery" role="radiogroup" aria-label="Explore Asia photos" data-animate="media">
     {photos.map(({ src, alt, position }, index) => (
       <label class="panel">
         <input type="radio" name="story-photo" checked={index === 0} aria-label={alt} />
@@ -23,8 +23,8 @@ const photos = [
       </label>
     ))}
   </div>
-  <div class="story-copy" data-animate="fade-up">
-    <header>
+  <div class="story-copy" data-reveal-group>
+    <header data-reveal-group>
       <p class="kicker">Explore Asia Travels Pvt Ltd</p>
       <h2 id="holiday-intro-title">Personalized journeys <span>across Asia</span></h2>
     </header>

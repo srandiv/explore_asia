@@ -1,135 +1,88 @@
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-type AnimationName = "fade-up" | "fade-down" | "fade-left" | "fade-right";
-
-const animationClassMap: Record<AnimationName, string> = {
-  "fade-up": "gsap-fade-up",
-  "fade-down": "gsap-fade-down",
-  "fade-left": "gsap-fade-left",
-  "fade-right": "gsap-fade-right",
-};
-
-const animationOffsets: Record<AnimationName, { x: number; y: number }> = {
-  "fade-up": { x: 0, y: 42 },
-  "fade-down": { x: 0, y: -42 },
-  "fade-left": { x: 42, y: 0 },
-  "fade-right": { x: -42, y: 0 },
-};
-
-const animationSelector = [
+// Observe individual rows so stacked mobile layouts reveal at their own pace.
+const groups = "[data-reveal-group], .section-heading[data-animate]";
+const targets = [
   "[data-animate]",
-  ".gsap-fade-up",
-  ".gsap-fade-down",
-  ".gsap-fade-left",
-  ".gsap-fade-right",
+  `:is(${groups}) > :not(.sr-only, [hidden])`,
 ].join(", ");
 
-const animatedElements = new WeakSet<HTMLElement>();
+function initReveals() {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduced.matches || !("IntersectionObserver" in window)) return;
 
-const isAnimationName = (value: string | undefined): value is AnimationName =>
-  value === "fade-up" ||
-  value === "fade-down" ||
-  value === "fade-left" ||
-  value === "fade-right";
+  // A slow download may have already exposed the hero. Avoid replaying it.
+  const heroCopy = document.querySelector('[data-animate-trigger="load"]');
+  const heroVisible = heroCopy && Number(getComputedStyle(heroCopy).opacity) > 0;
+  const pending = new Set<HTMLElement>();
+  const active = new Map<HTMLElement, gsap.core.Tween>();
+  const observer = new IntersectionObserver((entries) => {
+    // Stagger siblings only when they enter together, with a short cap for long lists.
+    const counts = new Map<Element, number>();
+    for (const entry of entries) {
+      const element = entry.target as HTMLElement;
+      if (!entry.isIntersecting || !pending.delete(element)) continue;
+      observer.unobserve(element);
+      element.classList.remove("reveal-pending");
 
-const readNumber = (
-  element: HTMLElement,
-  key: keyof HTMLElement["dataset"],
-  fallback: number,
-) => {
-  const value = element.dataset[key];
-  const parsedValue = value ? Number(value) : Number.NaN;
+      const parent = element.parentElement!;
+      const hero = element.closest('[data-animate-trigger="load"]');
+      const group = hero || parent;
+      const index = counts.get(group) ?? 0;
+      counts.set(group, index + 1);
 
-  return Number.isFinite(parsedValue) ? parsedValue : fallback;
-};
-
-const getAnimationName = (element: HTMLElement): AnimationName => {
-  if (isAnimationName(element.dataset.animate)) {
-    return element.dataset.animate;
-  }
-
-  const classMatch = Object.entries(animationClassMap).find(([, className]) =>
-    element.classList.contains(className),
-  );
-
-  return classMatch ? classMatch[0] : "fade-up";
-};
-
-const initGsapAnimations = () => {
-  const elements = Array.from(
-    document.querySelectorAll<HTMLElement>(animationSelector),
-  ).filter((element) => !animatedElements.has(element));
-
-  if (elements.length === 0) return;
-
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  if (prefersReducedMotion) {
-    gsap.set(elements, { autoAlpha: 1, clearProps: "transform,visibility" });
-    return;
-  }
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  elements.forEach((element) => {
-    animatedElements.add(element);
-
-    const animationName = getAnimationName(element);
-    const distance = readNumber(element, "animateDistance", 42);
-    const duration = readNumber(element, "animateDuration", 0.85);
-    const delay = readNumber(element, "animateDelay", 0);
-    const trigger = element.dataset.animateTrigger || "scroll";
-    const start = element.dataset.animateStart || "top 84%";
-    const once = element.dataset.animateOnce !== "false";
-    const offset = animationOffsets[animationName];
-
-    const animationProps = {
-      autoAlpha: 1,
-      x: 0,
-      y: 0,
-      delay,
-      duration,
-      ease: "power3.out",
-    };
-
-    if (trigger === "load") {
-      gsap.fromTo(
-        element,
-        {
-          autoAlpha: 0,
-          x: offset.x === 0 ? 0 : Math.sign(offset.x) * distance,
-          y: offset.y === 0 ? 0 : Math.sign(offset.y) * distance,
+      const media = (element.dataset.animate || parent.dataset.revealGroup) === "media";
+      const mobile = window.innerWidth < 768;
+      const delay = Number(element.dataset.animateDelay ?? index * (hero ? 0.105 : 0.075));
+      const direction = element.dataset.animate;
+      const x = mobile ? 0 : direction === "fade-left" ? 16 : direction === "fade-right" ? -16 : 0;
+      const tween = gsap.from(element, {
+        opacity: 0,
+        y: mobile ? 14 : hero ? 28 : 22,
+        x,
+        ...(media ? {} : { filter: `blur(${mobile ? 5 : hero ? 10 : 7}px)` }),
+        duration: hero ? 1.15 : media ? 1 : 0.9,
+        delay: Math.min(delay, hero ? 0.35 : mobile ? 0.12 : 0.24),
+        ease: "power2.out",
+        onComplete() {
+          active.delete(element);
+          tween.revert();
         },
-        animationProps,
-      );
-      return;
+      });
+      active.set(element, tween);
     }
-
-    gsap.fromTo(
-      element,
-      {
-        autoAlpha: 0,
-        x: offset.x === 0 ? 0 : Math.sign(offset.x) * distance,
-        y: offset.y === 0 ? 0 : Math.sign(offset.y) * distance,
-      },
-      {
-        ...animationProps,
-        scrollTrigger: {
-          trigger: element,
-          start,
-          once,
-        },
-      },
-    );
   });
 
-  ScrollTrigger.refresh();
-};
+  for (const element of document.querySelectorAll<HTMLElement>(targets)) {
+    if (element.matches(groups) || element.matches(":focus-within")) continue;
+    if (heroVisible && element.closest('[data-animate-trigger="load"]')) continue;
+    element.classList.add("reveal-pending");
+    pending.add(element);
+    observer.observe(element);
+  }
 
-if (typeof window !== "undefined") {
-  document.addEventListener("DOMContentLoaded", initGsapAnimations);
-  document.addEventListener("astro:page-load", initGsapAnimations);
+  document.documentElement.classList.add("reveals-ready");
+
+  // Keyboard navigation and motion preference changes take priority over entrances.
+  document.addEventListener("focusin", (event) => {
+    if (!(event.target instanceof Element)) return;
+    for (let node: HTMLElement | null = event.target.closest(targets); node; node = node.parentElement) {
+      if (pending.delete(node)) {
+        observer.unobserve(node);
+        node.classList.remove("reveal-pending");
+      }
+      active.get(node)?.revert();
+      active.delete(node);
+    }
+  });
+
+  reduced.addEventListener("change", () => {
+    observer.disconnect();
+    pending.forEach((element) => element.classList.remove("reveal-pending"));
+    pending.clear();
+    active.forEach((tween) => tween.revert());
+    active.clear();
+  }, { once: true });
 }
+
+initReveals();

@@ -21,7 +21,7 @@ const services = (await getCollection("services")).sort(
 ---
 
 <section class="site-section section-container spread services-section">
-  <div data-animate="fade-up">
+  <div data-reveal-group>
     <p class="kicker">{eyebrow}</p>
     <h2>{title}</h2>
     <p class="mb-7">{intro}</p>
@@ -32,7 +32,7 @@ const services = (await getCollection("services")).sort(
       </a>
     ))}
   </div>
-  <div class="service-photos" data-animate="fade-up">
+  <div class="service-photos" data-animate="media">
     {services.map((service, i) => (
       <img
         loading="lazy"

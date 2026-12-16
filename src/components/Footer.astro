@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
 <footer class="relative text-white">
   <div class:list={["section-container relative pb-20", compactTop ? "pt-[clamp(32px,4vw,48px)]" : "pt-20"]}>
     <div class="grid gap-10 xl:grid-cols-[1.2fr_3.2fr] lg:gap-12">
-      <div class="footer-copy space-y-5">
+      <div data-animate="fade-up" class="footer-copy space-y-5">
         <a href="/" class="inline-flex items-center" aria-label="Explore Asia home">
           <Image src={logo} width={220} alt="Explore Asia" class="h-20 w-auto object-contain sm:h-24" />
         </a>
@@ -34,7 +34,7 @@ const year = new Date().getFullYear();
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-5">
+      <div data-reveal-group class="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-5">
         <div class="footer-column">
           <h2>Quick Links</h2>
           <ul class="mt-5 space-y-3 text-sm text-white/82">
@@ -113,7 +113,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="footer-bottom mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+    <div data-animate="fade-up" class="footer-bottom mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
       <p>© {year} Explore Asia. All rights reserved.</p>
       <p>
         Powered by{" "}
