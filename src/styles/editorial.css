@@ -162,7 +162,6 @@ h3, h4 {
 .promises-section,
 .inner-page .bg-slate-50,
 .about-values-section,
-.contact-map-layout,
 .service-options {
   background: var(--sand);
 }
@@ -196,11 +195,8 @@ h3, h4 {
     figure,
     aside,
     .service-options,
-    .contact-form,
-    .contact-map-card,
     .about-stat,
-    .about-value,
-    .contact-note
+    .about-value
   ) {
   box-shadow: none;
 }
@@ -231,9 +227,6 @@ h3, h4 {
   letter-spacing: 0;
 }
 
-.contact-form {
-  border-radius: 16px;
-}
 .contact-field :is(input, textarea, select):where(:not(:focus, [aria-invalid="true"])) {
   border-color: #87959e;
 }
@@ -242,10 +235,6 @@ h3, h4 {
 }
 .contact-field label {
   font-size: 15px;
-}
-.contact-map-layout,
-.contact-form {
-  padding: clamp(22px, 4vw, 65px);
 }
 .inner-page .bg-slate-50 article {
   background: transparent;
@@ -308,9 +297,6 @@ body:has(.floating-actions.is-visible) .social-speed-dial {
   justify-content: center;
   flex-wrap: wrap;
   gap: 0 32px;
-}
-.contact-detail-card strong {
-  overflow-wrap: anywhere;
 }
 .content-body.mx-auto {
   max-width: 42rem;

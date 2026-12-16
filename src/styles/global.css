@@ -74,7 +74,6 @@
   .site-section,
   .welcome-section,
   .service-detail-section,
-  .contact-map-section,
   footer {
     inline-size: 100%;
   }
@@ -84,7 +83,6 @@
     .site-section,
     .welcome-section,
     .service-detail-section,
-    .contact-map-section,
     footer {
       inline-size: 100dvw;
     }
@@ -500,70 +498,6 @@
     @apply right-3;
   }
 
-  .contact-layout {
-    @apply grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(26rem,1.05fr)] lg:items-start;
-  }
-
-  .contact-intro {
-    @apply min-w-0;
-  }
-
-  .contact-detail-grid {
-    @apply mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-1;
-  }
-
-  .contact-detail-card {
-    @apply flex items-center gap-4 border-t border-slate-300 py-5 text-brand-dark hover:text-brand-primary;
-  }
-
-  .contact-detail-icon {
-    @apply grid h-10 w-10 shrink-0 place-items-center text-brand-primary;
-  }
-
-  .contact-detail-icon svg {
-    @apply h-5 w-5;
-  }
-
-  .contact-detail-card [data-role="label"] {
-    @apply block text-sm font-medium text-brand-primary;
-  }
-
-  .contact-detail-card strong {
-    @apply mt-1 block text-base font-medium text-slate-800;
-  }
-
-  .contact-note {
-    @apply mt-5 flex gap-3 bg-slate-50 p-5;
-  }
-
-  .contact-note svg {
-    @apply mt-1 h-5 w-5 shrink-0 text-brand-primary;
-  }
-
-  .contact-note p {
-    @apply text-base text-slate-600;
-  }
-
-  .contact-form {
-    @apply grid gap-5 bg-white p-6 shadow-[0_22px_55px_rgba(15,23,42,0.1)] sm:p-8 lg:p-10;
-  }
-
-  .contact-form-heading {
-    @apply mb-1 flex items-start gap-4 border-b border-slate-200 pb-6;
-  }
-
-  .contact-form-heading svg {
-    @apply mt-1 h-8 w-8 shrink-0 text-brand-secondary;
-  }
-
-  .contact-form-heading h2 {
-    @apply text-slate-900;
-  }
-
-  .contact-form-heading p {
-    @apply mt-2 text-base text-slate-600;
-  }
-
   .contact-field {
     @apply grid gap-2;
   }
@@ -610,22 +544,6 @@
 
   .contact-popup button {
     @apply -mt-2 ml-auto h-8 w-8 shrink-0 cursor-pointer border-0 bg-transparent text-2xl leading-none text-slate-400 transition hover:text-slate-700;
-  }
-
-  .contact-map-section {
-    @apply pb-16 sm:pb-20 lg:pb-24;
-  }
-
-  .contact-map-layout {
-    @apply grid gap-8 bg-slate-50 p-6 sm:p-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:p-10;
-  }
-
-  .contact-map-card {
-    @apply min-h-[24rem] overflow-hidden bg-slate-200 shadow-[0_22px_55px_rgba(15,23,42,0.12)];
-  }
-
-  .contact-map-card iframe {
-    @apply h-full min-h-[24rem] w-full border-0;
   }
 
   .section-heading {
