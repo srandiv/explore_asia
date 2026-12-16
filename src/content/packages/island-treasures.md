@@ -2,7 +2,7 @@
 title: Island Treasures
 description: A 6 day route through Kandy, Nuwara Eliya, Bentota, Galle, Colombo, and Sri Lanka's most scenic island stops.
 image: /images/travel/island-treasures.webp
-imageAlt: Sunlit tropical beach with bright blue water
+imageAlt: Leopard drinking from a pool in Sri Lanka
 order: 2
 duration: 6 Days / 5 Nights
 price:
@@ -25,7 +25,7 @@ complimentary:
   - Honeymoon freebies
 gallery:
   - image: /images/travel/island-treasures.webp
-    imageAlt: Sunlit tropical beach with bright blue water
+    imageAlt: Leopard drinking from a pool in Sri Lanka
   - image: https://images.unsplash.com/photo-1775189632564-9a089ed5d0b5?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
     imageAlt: Sigiriya rock fortress rising above the Sri Lankan forest
   - image: https://images.unsplash.com/photo-1566299589192-bdf059d4b0be?q=80&w=727&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D

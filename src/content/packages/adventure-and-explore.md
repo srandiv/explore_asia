@@ -2,7 +2,7 @@
 title: Adventure & Explore
 description: A 7 day adventure route with Wilpattu safari, ancient cities, hot air ballooning, waterfall trekking, rafting, and Colombo.
 image: /images/travel/adventure-and-explore.webp
-imageAlt: Adventurous mountain road and landscape
+imageAlt: Surfer riding a wave off the Sri Lankan coast
 order: 6
 duration: 7 Days / 6 Nights
 price:

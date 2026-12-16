@@ -1,5 +1,8 @@
 ---
 import { getCollection } from "astro:content";
+import { ArrowUpRight, Clock } from "@lucide/astro";
+import { getImage } from "astro:assets";
+import bridge from "../../assets/images/ hero/nine-arch-2.webp";
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import PageHeader from "../../components/PageHeader.astro";
@@ -11,6 +14,8 @@ import {
   websiteJsonLd,
 } from "../../lib/seo";
 
+const hero = await getImage({ src: bridge, width: 1800, format: "webp" });
+const heroAlt = "Train crossing Nine Arch Bridge in Ella, Sri Lanka";
 const packages = (await getCollection("packages")).sort((a, b) => a.data.order - b.data.order);
 const title = "Sri Lanka Tour Packages and Private Itineraries";
 const description =
@@ -21,12 +26,12 @@ const description =
   title={title}
   description={description}
   canonicalPath="/packages"
-  image={packages[0].data.image}
-  imageAlt={packages[0].data.imageAlt}
+  image={hero.src}
+  imageAlt={heroAlt}
   jsonLd={[
     organizationJsonLd(),
     websiteJsonLd(),
-    webpageJsonLd({ title, description, path: "/packages", image: packages[0].data.image }),
+    webpageJsonLd({ title, description, path: "/packages", image: hero.src }),
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
       { name: "Packages", path: "/packages" },
@@ -44,59 +49,45 @@ const description =
   <Navbar />
 
   <PageHeader
+    booking="catalogue"
+    explore="View tours"
     eyebrow="Tour Packages"
     title="Sri Lanka journeys with room to explore"
     subtitle="Browse flexible routes across beaches, culture, wildlife, hill country, and slower hidden corners of the island."
-    image={packages[0].data.image}
-    imageAlt={packages[0].data.imageAlt}
-  />
+    image={hero.src}
+    imageAlt={heroAlt}
+  >
+    <main id="overview" class="inner-page tour-main">
+      <div class="section-heading" data-align="left" data-animate="fade-up">
+        <p>Our Packages</p>
+        <h2>Choose your style of escape</h2>
+        <p>Start with a route you like, then we adjust the pace, stays, and experiences around you.</p>
+      </div>
 
-  <main class="inner-page">
-    <section class="site-section">
-      <div class="section-container">
-        <div class="section-heading" data-animate="fade-up">
-          <p>Our Packages</p>
-          <h2>Choose your style of escape</h2>
-          <p>
-            Start with a route you like, then we adjust the pace, stays, and experiences around you.
-          </p>
-        </div>
-
-        <div class="catalogue-links" data-animate="fade-up">
-          <a href="/sri-lanka-tour-packages" class="underlink">Sri Lanka tour planning</a>
-          <a href="/b2b-sri-lanka-dmc" class="underlink">
-            B2B DMC support
-          </a>
-        </div>
-
-        <div class="page-grid mt-10 packages-index">
-        {
-          packages.map((pkg, index) => (
-            <a
-              href={`/packages/${pkg.id}`}
-              class="page-card"
-              data-animate="fade-up"
-              data-animate-delay={Math.min(index, 5) * 0.08}
-            >
-              <article>
-                <div class="page-card-media">
-                  <img
-                    src={pkg.data.image}
-                    alt={pkg.data.imageAlt}
-                    loading="lazy"
-                  />
-                </div>
-                <div class="page-card-content">
-                  <p data-role="eyebrow">{pkg.data.duration ?? "Tour Package"}</p>
-                  <h2>{pkg.data.title}</h2>
-                  <p>{pkg.data.description}</p>
-                </div>
-              </article>
+      <div class="packages-index">
+        {packages.map(({ id, data }) => (
+          <article class="tour-row" data-animate="fade-up">
+            <a class="tour-photo" href={`/packages/${id}`} aria-label={data.title}>
+              <img src={data.image} alt={data.imageAlt} loading="lazy" />
             </a>
-          ))
-        }
+            <div class="tour-copy">
+              <p class="duration"><Clock size={16} />{data.duration ?? "Tour Package"}</p>
+              <h3><a href={`/packages/${id}`}>{data.title}</a></h3>
+              <p>{data.description}</p>
+              {data.price && <p class="tour-rate">From <strong>{data.price.amount}</strong> {data.price.note}</p>}
+              <div class="tour-actions">
+                <a href={`/packages/${id}`} class="underlink">View itinerary <ArrowUpRight size={16} /></a>
+                <a href="#quick-booking" data-booking={data.title} class="trip-button"
+                  aria-label={`Select tour ${data.title}`}>Select tour</a>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
+      <div class="catalogue-links" data-animate="fade-up">
+        <a href="/sri-lanka-tour-packages" class="underlink">Sri Lanka tour planning</a>
+        <a href="/b2b-sri-lanka-dmc" class="underlink">B2B DMC support</a>
       </div>
-    </section>
-  </main>
+    </main>
+  </PageHeader>
 </Layout>

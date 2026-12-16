@@ -14,8 +14,7 @@ import {
 
 const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
 
-const headerImage =
-  "https://images.unsplash.com/photo-1623595289196-007a22dd8560?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
+const headerImage = "/images/travel/professional-guides.webp";
 const title = "Sri Lanka Travel Services, B2B DMC Support and Ground Handling";
 const description =
   "Explore Sri Lanka travel services including B2B DMC support, hotels, private transport, sightseeing, guides, food experiences, visa support, and custom trip planning.";
@@ -26,7 +25,7 @@ const description =
   description={description}
   canonicalPath="/services"
   image={headerImage}
-  imageAlt="Elephant close-up in Sri Lanka"
+  imageAlt="Train winding through the Sri Lankan hill country"
   jsonLd={[
     organizationJsonLd(),
     websiteJsonLd(),
@@ -48,15 +47,17 @@ const description =
   <Navbar />
 
   <PageHeader
+    booking="custom"
+    explore="Our services"
     eyebrow="Our Services"
     title="Thoughtful travel support across Sri Lanka"
     subtitle="From airport pickups and private guides to hotels, dining, sightseeing, and visa support, we shape each detail around the way you want to travel."
     image={headerImage}
-    imageAlt="Elephant close-up in Sri Lanka"
+    imageAlt="Train winding through the Sri Lankan hill country"
     imagePosition="center 42%"
   />
 
-  <main class="inner-page">
+  <main id="overview" class="inner-page">
     <section class="site-section">
       <div class="section-container">
         <div class="section-heading" data-animate="fade-up">
@@ -92,7 +93,7 @@ const description =
                   />
                 </div>
                 <div class="page-card-content">
-                  <p data-role="eyebrow">Service</p>
+                  <p data-role="eyebrow">Service {String(index + 1).padStart(2, "0")}</p>
                   <h2>{service.data.title}</h2>
                   <p>{service.data.description}</p>
                 </div>

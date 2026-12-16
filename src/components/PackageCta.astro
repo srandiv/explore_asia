@@ -1,52 +1,96 @@
 ---
-import { ClipboardPenLine } from "@lucide/astro";
+import { ArrowUp } from "@lucide/astro";
 import { siWhatsapp } from "simple-icons";
+import { primaryPhone } from "../lib/seo";
 
 interface Props {
   packageTitle: string;
   image: string;
-  class?: string;
+  imageAlt: string;
 }
 
-const { packageTitle, image, class: className = "" } = Astro.props;
+const { packageTitle, image, imageAlt } = Astro.props;
 const whatsappText = encodeURIComponent(
   `Hello Explore Asia Travels, I'm interested in the ${packageTitle} package. Please share more details about this tour.`,
 );
-const whatsappHref = `https://wa.me/94703272700?text=${whatsappText}`;
+const whatsappHref = `https://wa.me/${primaryPhone.slice(1)}?text=${whatsappText}`;
 ---
 
-<section
-  class:list={["package-cta", className]}
-  style={`--package-cta-image: url('${image}');`}
-  data-animate="fade-up"
->
-  <div>
-    <p data-role="eyebrow">Ready to plan?</p>
-    <h2>Start your {packageTitle} inquiry</h2>
-    <p>
-      Tell us your dates, group size, and travel style. We will help shape the route
-      around you.
-    </p>
-  </div>
-
-  <div class="package-cta-actions">
-    <a href={whatsappHref} class="site-button" target="_blank" rel="noreferrer">
-      Inquire on WhatsApp
-      <span class="site-button-icon" aria-hidden="true">
-        <svg class="site-button-icon-angle" viewBox="0 0 24 24">
-          <path d={siWhatsapp.path} fill="currentColor" />
-        </svg>
-        <svg class="site-button-icon-straight" viewBox="0 0 24 24">
-          <path d={siWhatsapp.path} fill="currentColor" />
-        </svg>
-      </span>
-    </a>
-    <a href="/contact" class="site-button package-cta-secondary">
-      Contact Form
-      <span class="site-button-icon" aria-hidden="true">
-        <ClipboardPenLine class="site-button-icon-angle" />
-        <ClipboardPenLine class="site-button-icon-straight" />
-      </span>
-    </a>
+<section class="section-container package-cta" aria-labelledby="package-cta-title">
+  <div class="invitation">
+    <div class="photo" data-animate="media">
+      <img src={image} alt={imageAlt} loading="lazy" />
+    </div>
+    <div class="copy" data-reveal-group>
+      <p class="kicker">Your journey, your way</p>
+      <h2 id="package-cta-title">Make {packageTitle} your own</h2>
+      <p class="description">
+        Want an extra night by the sea or a different hotel?
+        Tell our Colombo team what you’d change and we’ll tailor the itinerary.
+      </p>
+      <div class="actions">
+        <a href={whatsappHref} class="trip-button" target="_blank" rel="noreferrer">
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <path d={siWhatsapp.path} fill="currentColor" />
+          </svg>
+          Chat on WhatsApp
+        </a>
+        <a href="#quick-booking" class="underlink">
+          Back to booking <ArrowUp size={18} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
   </div>
 </section>
+
+<style>
+  .package-cta { padding-bottom: clamp(48px, 7vw, 112px); }
+  @media (min-width: 960px) {
+    .package-cta { padding-top: clamp(32px, 3vw, 52px); }
+  }
+  .invitation {
+    display: grid;
+    grid-template-columns: 45% minmax(0, 1fr);
+    overflow: hidden;
+    background: var(--sand);
+    border-radius: 22px;
+  }
+  .photo { position: relative; }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .copy { padding: clamp(36px, 5vw, 84px); }
+  h2 {
+    max-width: 17ch;
+    font-size: clamp(36px, 4vw, 68px);
+    line-height: 1.07;
+    color: var(--ink);
+  }
+  .description {
+    margin-top: 20px;
+    max-width: 46ch;
+    font-size: 17px;
+    color: #374c5a;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    margin-top: 30px;
+  }
+  .trip-button { gap: 10px; font-size: 15px; padding: 15px 22px; }
+  .underlink { margin: 0; gap: 10px; font-size: 15px; font-weight: 500; }
+  .underlink:hover :global(svg) { transform: translateY(-3px); }
+  @media (max-width: 900px) {
+    .invitation { grid-template-columns: minmax(0, 1fr); }
+    .photo { height: clamp(180px, 49vw, 340px); }
+    .copy { padding: clamp(24px, 6vw, 48px); }
+    .description { font-size: 16px; }
+    .actions { margin-top: 24px; gap: 20px; }
+  }
+</style>

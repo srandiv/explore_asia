@@ -29,14 +29,6 @@ if (!entry) {
 }
 
 const { Content } = await render(entry);
-const hasPackageDetails = Boolean(
-  entry.data.duration ||
-    entry.data.price ||
-    entry.data.inclusions?.length ||
-    entry.data.complimentary?.length ||
-    entry.data.itinerary?.length ||
-    entry.data.gallery?.length,
-);
 const gallery = entry.data.gallery ?? [];
 const indiaMarketPrice = entry.data.price ? getIndiaMarketPrice(entry.data.price.amount) : undefined;
 const canonicalPath = `/packages/${entry.id}`;
@@ -115,162 +107,131 @@ const packageJsonLd = {
   <Navbar />
 
   <PageHeader
+    booking="tour"
+    explore="View itinerary"
     eyebrow="Tour Package"
     title={entry.data.title}
     subtitle={entry.data.description}
     image={entry.data.image}
     imageAlt={entry.data.imageAlt}
-  />
+  >
+    <div slot="facts" class="tour-facts">
+      {entry.data.duration && <p>{entry.data.duration}</p>}
+      {entry.data.price && (
+        <div
+          class="package-price"
+          data-discount-market="india"
+          data-standard-price={entry.data.price.amount}
+          data-discount-price={indiaMarketPrice}
+        >
+          {indiaMarketPrice && (
+            <span data-role="market-offer" hidden>India traveller special price</span>
+          )}
+          <p>{entry.data.price.label}</p>
+          {indiaMarketPrice && (
+            <span data-role="standard-price" hidden>{entry.data.price.amount}</span>
+          )}
+          <strong data-role="price-amount">{entry.data.price.amount}</strong>
+          {entry.data.price.note && <span>{entry.data.price.note}</span>}
+        </div>
+      )}
+    </div>
+    <main id="overview" class="inner-page tour-main">
+      <article class="package-itinerary">
+        <div class="section-heading" data-align="left" data-reveal-group>
+          <p>Daily Itinerary</p>
+          <h2>How the journey unfolds</h2>
+          <p>
+            A clear day-by-day route with arrivals, sightseeing, beach time, and departure
+            planning already mapped out.
+          </p>
+        </div>
 
-  <main class="inner-page">
-    <section class="site-section">
-      <div class="section-container">
-        {
-          hasPackageDetails ? (
-            <>
-              <div class="package-detail-layout">
-                <aside class="package-summary-card" data-animate="fade-right" data-animate-delay="0.08">
-                  <div class="package-summary-heading">
-                    <p data-role="eyebrow">Tour Package</p>
-                    <h2>{entry.data.title}</h2>
-                    {entry.data.duration && <p data-role="duration">{entry.data.duration}</p>}
-                  </div>
-
-                  {entry.data.price && (
-                    <div
-                      class="package-price"
-                      data-discount-market="india"
-                      data-standard-price={entry.data.price.amount}
-                      data-discount-price={indiaMarketPrice}
-                    >
-                      {indiaMarketPrice && (
-                        <span data-role="market-offer" hidden>India traveller special price</span>
-                      )}
-                      <p>{entry.data.price.label}</p>
-                      {indiaMarketPrice && (
-                        <span data-role="standard-price" hidden>{entry.data.price.amount}</span>
-                      )}
-                      <strong data-role="price-amount">{entry.data.price.amount}</strong>
-                      {entry.data.price.note && <span>{entry.data.price.note}</span>}
-                    </div>
-                  )}
-
-                  {entry.data.inclusions?.length && (
-                    <div class="package-list-block">
-                      <h3>Included</h3>
-                      <ul>
-                        {entry.data.inclusions.map((item) => (
-                          <li>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {entry.data.complimentary?.length && (
-                    <div class="package-list-block" data-accent="secondary">
-                      <h3>Complimentary from us</h3>
-                      <ul>
-                        {entry.data.complimentary.map((item) => (
-                          <li>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </aside>
-
-                <article class="package-itinerary">
-                  <div class="section-heading" data-align="left" data-reveal-group>
-                    <p>Daily Itinerary</p>
-                    <h2>How the journey unfolds</h2>
-                    <p>
-                      A clear day-by-day route with arrivals, sightseeing, beach time, and departure
-                      planning already mapped out.
-                    </p>
-                  </div>
-
-                  {gallery.length > 0 && (
-                    <section class="package-gallery" data-animate="media">
-                      <div class="swiper package-gallery-swiper">
-                        <div class="swiper-wrapper">
-                          {gallery.map((item) => (
-                            <figure class="swiper-slide package-gallery-slide">
-                              <img src={item.image} alt={item.imageAlt} loading="lazy" />
-                            </figure>
-                          ))}
-                        </div>
-
-                        {gallery.length > 1 && (
-                          <>
-                            <button
-                              type="button"
-                              class="package-gallery-prev package-gallery-arrow"
-                              aria-label="Previous package image"
-                            >
-                              <ArrowLeft class="h-4 w-4" aria-hidden="true" />
-                            </button>
-                            <button
-                              type="button"
-                              class="package-gallery-next package-gallery-arrow"
-                              aria-label="Next package image"
-                            >
-                              <ArrowRight class="h-4 w-4" aria-hidden="true" />
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    </section>
-                  )}
-
-                  {entry.data.itinerary?.length ? (
-                    <div class="package-day-list">
-                      {entry.data.itinerary.map((day, index) => (
-                        <section
-                          class="package-day-card"
-                          data-animate="fade-left"
-                          data-animate-delay={Math.min(index, 5) * 0.08}
-                        >
-                          <div class="package-day-label">
-                            <span>{day.day}</span>
-                          </div>
-                          <div class="package-day-copy">
-                            <h3>{day.route}</h3>
-                            <p>{day.description}</p>
-                            {day.stay && <p data-role="stay">{day.stay}</p>}
-                            {day.note && <p data-role="note">{day.note}</p>}
-                          </div>
-                        </section>
-                      ))}
-                    </div>
-                  ) : (
-                    <div class="content-body">
-                      <Content />
-                    </div>
-                  )}
-                </article>
+        {gallery.length > 0 && (
+          <section class="package-gallery" data-animate="media">
+            <div class="swiper package-gallery-swiper">
+              <div class="swiper-wrapper">
+                {gallery.map((item) => (
+                  <figure class="swiper-slide package-gallery-slide">
+                    <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                  </figure>
+                ))}
               </div>
 
-              <PackageCta packageTitle={entry.data.title} image={entry.data.image} />
+              {gallery.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    class="package-gallery-prev package-gallery-arrow"
+                    aria-label="Previous package image"
+                  >
+                    <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    class="package-gallery-next package-gallery-arrow"
+                    aria-label="Next package image"
+                  >
+                    <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </>
+              )}
+            </div>
+          </section>
+        )}
 
-            </>
-          ) : (
-            <>
-              <article class="content-panel mx-auto max-w-4xl" data-animate="fade-up">
-                <div class="content-body">
-                  <Content />
+        {entry.data.itinerary?.length ? (
+          <div class="package-day-list">
+            {entry.data.itinerary.map((day, index) => (
+              <section
+                class="package-day-card"
+                data-animate="fade-left"
+                data-animate-delay={Math.min(index, 5) * 0.08}
+              >
+                <div class="package-day-label">
+                  <span>{day.day}</span>
                 </div>
-              </article>
+                <div class="package-day-copy">
+                  <h3>{day.route}</h3>
+                  <p>{day.description}</p>
+                  {day.stay && <p data-role="stay">{day.stay}</p>}
+                  {day.note && <p data-role="note">{day.note}</p>}
+                </div>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div class="content-body">
+            <Content />
+          </div>
+        )}
+      </article>
+      <section class="tour-inclusions" aria-label="Package benefits">
+        {entry.data.inclusions?.length && (
+          <div class="package-list-block">
+            <h3>Included</h3>
+            <ul>
+              {entry.data.inclusions.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
-              <PackageCta
-                packageTitle={entry.data.title}
-                image={entry.data.image}
-                class="mx-auto mt-10 max-w-4xl"
-              />
-            </>
-          )
-        }
-      </div>
-    </section>
-  </main>
+        {entry.data.complimentary?.length && (
+          <div class="package-list-block" data-accent="secondary">
+            <h3>Complimentary from us</h3>
+            <ul>
+              {entry.data.complimentary.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    </main>
+  </PageHeader>
+  <PackageCta packageTitle={entry.data.title} image={entry.data.image} imageAlt={entry.data.imageAlt} />
 
   <script>
     import Swiper from "swiper";
@@ -305,7 +266,6 @@ const packageJsonLd = {
       const offerNote = packagePrice.querySelector("[data-role='market-offer']");
 
       if (isIndiaMarketOffer && discountPrice && priceAmount) {
-        packagePrice.classList.add("is-market-offer");
         priceAmount.textContent = discountPrice;
 
         if (standardPrice) {

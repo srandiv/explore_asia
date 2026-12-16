@@ -2,7 +2,7 @@
 title: Best of Ceylon
 description: A 7 day island route through Sigiriya, Polonnaruwa, Kandy, Nuwara Eliya, Yala, Galle, Bentota, and Colombo.
 image: /images/travel/best-of-ceylon.webp
-imageAlt: Aerial view of a lush coastal area
+imageAlt: Temple of the Sacred Tooth Relic in Kandy
 order: 3
 duration: 7 Days / 6 Nights
 price:
@@ -25,7 +25,7 @@ complimentary:
   - Honeymoon freebies
 gallery:
   - image: /images/travel/best-of-ceylon.webp
-    imageAlt: Aerial view of a lush coastal area
+    imageAlt: Temple of the Sacred Tooth Relic in Kandy
   - image: https://images.unsplash.com/photo-1621847473222-d85c022cbf07?w=1400&auto=format&fit=crop&q=80&ixlib=rb-4.1.0
     imageAlt: Sunlit tropical beach with bright blue water
   - image: https://images.unsplash.com/photo-1566299589192-bdf059d4b0be?q=80&w=727&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D

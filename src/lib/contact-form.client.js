@@ -21,6 +21,7 @@ export function bindContactForm(form, options = {}) {
     popupTitle.textContent = title;
     popupMessage.textContent = message;
     popup.hidden = false;
+    if (form.contains(popup)) popup.scrollIntoView({ block: "nearest" });
 
     window.clearTimeout(popupTimer);
     popupTimer = window.setTimeout(() => {

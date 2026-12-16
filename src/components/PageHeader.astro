@@ -1,5 +1,10 @@
 ---
+import { ArrowDown } from "@lucide/astro";
+import QuickBooking from "./QuickBooking.astro";
+
 interface Props {
+  booking?: "catalogue" | "tour" | "custom";
+  explore?: string;
   eyebrow?: string;
   title: string;
   subtitle?: string;
@@ -9,6 +14,8 @@ interface Props {
 }
 
 const {
+  booking,
+  explore,
   eyebrow,
   title,
   subtitle,
@@ -18,22 +25,102 @@ const {
 } = Astro.props;
 ---
 
-<section class="page-header">
-  <img
-    src={image}
-    alt={imageAlt}
-    class="page-header-image"
-    style={`object-position: ${imagePosition};`}
-  />
-  <div class="page-header-overlay"></div>
+<div class:list={{ "booking-layout": booking, "tour-layout": booking && booking !== "custom" }}>
+  <section class="page-header">
+    <img
+      fetchpriority="high"
+      src={image}
+      alt={imageAlt}
+      class="page-header-image"
+      style={`object-position: ${imagePosition};`}
+    />
+    <div class="page-header-overlay"></div>
 
-  <div
-    class="page-header-content section-container"
-    data-reveal-group
-    data-animate-trigger="load"
-  >
-    {eyebrow && <p data-role="eyebrow">{eyebrow}</p>}
-    <h1>{title}</h1>
-    {subtitle && <p data-role="subtitle">{subtitle}</p>}
-  </div>
-</section>
+    <div
+      class="page-header-content section-container"
+      data-reveal-group
+      data-animate-trigger="load"
+    >
+      {eyebrow && <p data-role="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {subtitle && <p data-role="subtitle">{subtitle}</p>}
+      <slot name="facts" />
+      {explore && (
+        <a class="explore" href="#overview">{explore} <ArrowDown size={17} /></a>
+      )}
+    </div>
+  </section>
+
+  {booking && <QuickBooking context={title} tour={booking === "tour" ? title : undefined} catalogue={booking === "catalogue"} />}
+
+  <slot />
+</div>
+
+<style>
+  .page-header {
+    min-height: clamp(480px, 71svh, 820px);
+    padding-block: clamp(124px, 11vw, 184px) clamp(52px, 6vw, 100px);
+  }
+  .page-header-content [data-role="eyebrow"] { color: white; }
+  h1 {
+    max-width: 21ch;
+    font-size: clamp(2.65rem, 5.65vw, 6rem);
+    line-height: 1.04;
+    margin-top: 12px;
+  }
+  [data-role="subtitle"] {
+    max-width: 53ch;
+    margin-top: 18px;
+    font-size: clamp(17px, 1.3vw, 21px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 26px;
+    padding: 13px 21px;
+    border-radius: 99px;
+    color: var(--ink);
+    background: white;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .explore:hover { background: var(--color-brand-primary); color: white; }
+  @media (min-width: 960px) {
+    .booking-layout {
+      --side: clamp(354px, 30vw, 438px);
+      --space: clamp(32px, 5vw, 88px);
+      --edge: max(var(--gutter), (100% - 1680px) / 2 + var(--gutter));
+      display: grid;
+      grid-template-columns: var(--edge) minmax(0, 1fr) var(--side) var(--edge);
+      grid-template-rows: auto;
+    }
+    .tour-layout { grid-template-rows: auto auto; }
+    .booking-layout .page-header {
+      grid-area: 1 / 1 / 2 / -1;
+      min-height: max(726px, 80svh);
+      align-items: center;
+      padding-block: 136px 72px;
+    }
+    .tour-layout .page-header { min-height: clamp(520px, 67svh, 720px); }
+    .booking-layout .page-header-content {
+      padding-right: calc(var(--gutter) + var(--side) + var(--space));
+    }
+    .booking-layout h1 { font-size: clamp(48px, 5.3vw, 88px); }
+    .tour-layout :global(main) {
+      grid-area: 2 / 2 / 3 / 3;
+      margin-right: var(--space);
+      min-width: 0;
+    }
+  }
+  @media (max-width: 959px) {
+    .booking-layout .page-header { min-height: 0; padding-bottom: 68px; }
+    .tour-layout :global(main) { padding-inline: var(--gutter); }
+  }
+  @media (max-width: 600px) {
+    .page-header { min-height: 64svh; }
+    h1 { font-size: clamp(36px, 10.7vw, 54px); }
+  }
+</style>
